@@ -1416,7 +1416,7 @@
     }
   },
   "2026/11/bao-braisert-svinenakke": {
-    "title": "Bao with braised pork shoulder, tangy cabbage and radish",
+    "title": "Bao with braised pork shoulder, tangy radish and carrot",
     "tags": [
       "Pork",
       "Asian",
@@ -1425,7 +1425,7 @@
     ],
     "time": "3 h 45 min",
     "servings": "Serves 4",
-    "note": "Boneless pork shoulder has enough fat to become juicy and tender after long braising, and can be made the day before. Tangy cabbage and radish cut through the fat, while herbs and peanuts add freshness and crunch. The bao is made separately: see [bao buns](2026/11/bao-boller).",
+    "note": "Boneless pork shoulder has enough fat to become juicy and tender after long braising, and can be made the day before. Tangy radish and carrot cut through the fat, while herbs and sesame seeds add freshness and crunch. The bao is made separately: see [bao buns](2026/11/bao-boller).",
     "groups": [
       {
         "name": "Pork shoulder",
@@ -1446,10 +1446,10 @@
         ]
       },
       {
-        "name": "Tangy cabbage and radish",
+        "name": "Tangy radish and carrot",
         "items": [
-          "150 g pointed cabbage, thinly shredded",
-          "½ bunch radishes, thinly sliced",
+          "1 bunch radishes, in thin strips",
+          "1 carrot, in thin strips",
           "1.5 tbsp rice vinegar",
           "Juice of ½–1 lime",
           "1 pinch flaky salt"
@@ -1461,7 +1461,8 @@
           "8 bao buns (see the bao recipe)",
           "½ bunch coriander",
           "½ bunch mint",
-          "40 g toasted, unsalted peanuts, coarsely chopped"
+          "2 spring onions, in thin strips",
+          "1 tbsp toasted sesame seeds"
         ]
       }
     ],
@@ -1473,14 +1474,14 @@
       "Return the meat. Dissolve the stock cube in the hot water and pour it in so it covers about two thirds of the meat. Bring to a boil and skim.",
       "Put on the lid and leave the pot in the oven for 2.5–3 hours, until the meat gives way without resistance and pulls apart easily with two forks.",
       "Lift out the meat and cover with foil. Strain the liquid into a pan, skim off the fat and reduce for 10 minutes to a glossy glaze that coats the back of a spoon.",
-      "Mix the cabbage, radish, rice vinegar, lime and salt 20–30 minutes before serving.",
-      "Shred the meat into rough pieces and toss it in the hot glaze. Toast the peanuts in a dry pan until golden, and pick the leaves of the coriander and mint.",
-      "Steam the bao for 6–8 minutes until fluffy and warm. Fill with meat, cabbage and radish, herbs and peanuts, and serve at once. Bao recipe: [bao buns](2026/11/bao-boller).",
+      "Mix the radish, carrot, rice vinegar, lime and salt 20–30 minutes before serving.",
+      "Shred the meat into rough pieces and toss it in the hot glaze. Toast the sesame seeds in a dry pan until golden, and pick the leaves of the coriander and mint.",
+      "Steam the bao for 6–8 minutes until fluffy and warm. Fill with meat, radish and carrot, herbs, spring onion and sesame seeds, and serve at once. Bao recipe: [bao buns](2026/11/bao-boller).",
       "Tip: If you braise the day before and let the meat cool in the liquid, you can lift off the set fat layer before reducing the glaze."
     ],
     "seo": {
-      "t": "Bao with braised pork shoulder, tangy cabbage and radish",
-      "d": "Soft bao filled with pork shoulder braised in soy, rice wine and five-spice, with tangy cabbage, radish, herbs and peanuts. Easy to make ahead for a crowd."
+      "t": "Bao with braised pork shoulder, radish and carrot",
+      "d": "Soft bao filled with pork shoulder braised in soy, rice wine and five-spice, with tangy radish and carrot, herbs and sesame. Easy to make ahead."
     }
   },
   "2026/11/bao-boller": {
