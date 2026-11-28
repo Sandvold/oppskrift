@@ -2,6 +2,10 @@
   'use strict';
   var KEY = 'oppskrift_favs_v1';
   var root = document.documentElement.dataset.root || './';
+  var EN = document.documentElement.lang === 'en';
+  function L(nb, en) { return EN ? en : nb; }
+  // Språkvalg: lagres og overstyrer automatisk videresending
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-lang]'); if (a) { try { localStorage.setItem('oppskrift_lang', a.dataset.lang); } catch (x) {} } });
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
@@ -14,13 +18,13 @@
     var nav = $('#favNav'); if (nav) nav.classList.toggle('on', favs.length > 0);
     $$('[data-fav]').forEach(function (b) {
       var on = favs.indexOf(b.dataset.fav) > -1; b.setAttribute('aria-pressed', on);
-      var l = $('.fav-label', b); if (l) l.textContent = on ? 'Lagret' : 'Lagre';
+      var l = $('.fav-label', b); if (l) l.textContent = on ? L('Lagret', 'Saved') : L('Lagre', 'Save');
     });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fav]'); if (!b) return;
     e.preventDefault(); var id = b.dataset.fav, i = favs.indexOf(id);
-    if (i > -1) { favs.splice(i, 1); toast('Fjernet fra favoritter'); } else { favs.push(id); toast('Lagret i favoritter'); }
+    if (i > -1) { favs.splice(i, 1); toast(L('Fjernet fra favoritter', 'Removed from favorites')); } else { favs.push(id); toast(L('Lagret i favoritter', 'Saved to favorites')); }
     save(); if ($('#grid')) applyFilters();
   });
   refreshFavs();
@@ -52,12 +56,12 @@
       c.hidden = !ok; if (ok) n++;
     });
     var arr = cards.slice();
-    if (st.sort === 'alpha') arr.sort(function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, 'nb'); });
+    if (st.sort === 'alpha') arr.sort(function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, EN ? 'en' : 'nb'); });
     else if (st.sort === 'quickest') arr.sort(function (a, b) { return a.dataset.min - b.dataset.min; });
     else if (st.sort === 'newest') arr.sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); });
-    else arr.sort(function (a, b) { return a.dataset.date.localeCompare(b.dataset.date) || a.dataset.title.localeCompare(b.dataset.title, 'nb'); });
+    else arr.sort(function (a, b) { return a.dataset.date.localeCompare(b.dataset.date) || a.dataset.title.localeCompare(b.dataset.title, EN ? 'en' : 'nb'); });
     arr.forEach(function (c) { grid.appendChild(c); });
-    $('#counter').textContent = 'Viser ' + n + ' av ' + cards.length + ' oppskrifter';
+    $('#counter').textContent = L('Viser ' + n + ' av ' + cards.length + ' oppskrifter', 'Showing ' + n + ' of ' + cards.length + ' recipes');
     var any = st.q || st.cat !== 'all' || st.quick || st.fav;
     $('#reset').hidden = !any; $('#empty').hidden = n > 0;
     $('#quick').setAttribute('aria-pressed', st.quick); $('#onlyFav').setAttribute('aria-pressed', st.fav);
@@ -82,9 +86,9 @@
     function fmt(n) {
       if (Number.isInteger(n)) return String(n);
       var r = Math.round(n * 100) / 100;
-      if (Math.abs(r - .25) < .01) return '1/4'; if (Math.abs(r - .5) < .01) return '0,5'; if (Math.abs(r - .75) < .01) return '3/4';
+      if (Math.abs(r - .25) < .01) return '1/4'; if (Math.abs(r - .5) < .01) return L('0,5', '0.5'); if (Math.abs(r - .75) < .01) return '3/4';
       if (Math.abs(r - .33) < .02) return '1/3'; if (Math.abs(r - .67) < .02) return '2/3'; if (Math.abs(r - 1.33) < .02) return '1 1/3';
-      return String(Number(r.toFixed(1))).replace('.', ',');
+      return String(Number(r.toFixed(1))).replace('.', L(',', '.'));
     }
     function scale(s, m) {
       if (m === 1) return s;
@@ -103,9 +107,9 @@
       });
     });
     $('#copyList').addEventListener('click', function () {
-      var text = 'Handleliste: ' + $('h1').textContent + '\n' + ings.map(function (el) { return '• ' + el.textContent; }).join('\n');
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast('Handleliste kopiert'); }, function () { toast('Kunne ikke kopiere'); });
-      else toast('Kunne ikke kopiere');
+      var text = L('Handleliste: ', 'Shopping list: ') + $('h1').textContent + '\n' + ings.map(function (el) { return '• ' + el.textContent; }).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(L('Handleliste kopiert', 'Shopping list copied')); }, function () { toast(L('Kunne ikke kopiere', 'Could not copy')); });
+      else toast(L('Kunne ikke kopiere', 'Could not copy'));
     });
     function toggleStep(s) { var d = s.classList.toggle('done'); s.setAttribute('aria-checked', d); var n = $('.num', s); n.textContent = d ? '✓' : n.dataset.n; }
     $$('.step').forEach(function (s) {
@@ -117,8 +121,8 @@
     var wake = null;
     var ck = $('#cook'); if (ck) ck.addEventListener('click', async function () {
       var on = document.body.classList.toggle('cook'); this.setAttribute('aria-pressed', on);
-      this.textContent = on ? '☀ Kokkemodus på' : '☀ Kokkemodus';
-      if (on) { toast('Kokkemodus: større skrift, skjermen blir på'); if (navigator.wakeLock) { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} } }
+      this.textContent = on ? L('☀ Kokkemodus på', '☀ Cook mode on') : L('☀ Kokkemodus', '☀ Cook mode');
+      if (on) { toast(L('Kokkemodus: større skrift, skjermen blir på', 'Cook mode: larger text, screen stays on')); if (navigator.wakeLock) { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} } }
       else if (wake) { try { await wake.release(); } catch (e) {} wake = null; }
     });
   }

@@ -209,3 +209,9 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 @media (max-width:520px){.kb-thumb{width:88px;height:88px}.kb-left{padding:22px}}
 @media print{.kb-spread{border:0;box-shadow:none;grid-template-columns:1fr 1fr}.kb-left{border-right:1px solid #ccc}.kb-mast,.kb-top{display:none}}
 .btn{white-space:nowrap}
+
+/* språkvelger */
+.lang{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12px;font-weight:700;letter-spacing:.04em;background:#fff}
+.lang a,.lang span{padding:7px 10px;line-height:1;text-decoration:none}
+.lang .lang-on{background:var(--ink,#1e1d1b);color:#fff}
+.lang .lang-off{color:inherit}.lang .lang-off:hover{background:var(--cream)}

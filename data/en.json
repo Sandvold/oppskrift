@@ -1,0 +1,331 @@
+{
+"2017/12/dorado-med-tomatsalsa": {
+ "title": "Dorado with tomato salsa", "time": "30 min", "servings": "Serves 2", "note": "", "tags": ["Fish", "Mediterranean"],
+ "groups": [
+  {"name": "", "items": ["2 fillets of dorado (other white fish works well too)"]},
+  {"name": "Tomato salsa", "items": ["200 g cherry tomatoes", "60 g black olives", "A small bunch of coriander", "A small bunch of basil", "1 lemon"]}],
+ "steps": [
+  "Start with the tomato salsa. Heat a pan over medium heat and add 3 tablespoons of oil. Halve the tomatoes and add them. When the tomatoes start to soften, add the olives, quartered. Season with salt and pepper. Cook for another 1–2 minutes.",
+  "Chop the herbs and add them to the pan.",
+  "Squeeze the juice of 1 lemon over and set the pan aside.",
+  "Heat a second pan. Score a few lines in the skin of the dorado, then season with salt and pepper. Fry for 2–3 minutes.",
+  "When the skin is crispy, flip the fillet and cook for one more minute.",
+  "Spoon the tomato salsa onto a plate and place the fish on top, skin side up."],
+ "seo": {"t": "Dorado with tomato salsa – a quick fish dinner", "d": "Pan-fried dorado with a warm salsa of cherry tomatoes, olives, coriander and basil. Ready in 30 minutes and works with other white fish too."}
+},
+"2017/12/ishavsrye-med-salsa-verde": {
+ "title": "Arctic char with salsa verde", "time": "45 min", "servings": "Serves 4", "note": "", "tags": ["Mexican", "Fish"],
+ "groups": [
+  {"name": "Marinade", "items": ["1 tbsp oil", "4 fillets of Arctic char", "1 pinch of chili", "2 sprigs of thyme", "1 garlic clove", "1/2 lemon, with grated zest", "Salt and pepper"]},
+  {"name": "Salsa verde", "items": ["1/3 cup vinegar", "1/4 cup olive oil", "3 tbsp toasted pine nuts", "2 tbsp chopped dill", "1 tsp chili", "1 garlic clove", "1 bunch of parsley", "1 zucchini, seeds removed", "salt and pepper"]}],
+ "steps": [
+  "Marinate the fish for 20–30 minutes.",
+  "Heat a pan to high heat. Add oil and fry the fish for 3–4 minutes. Flip and fry for 1 more minute.",
+  "Salsa verde: mix everything together and serve at room temperature."],
+ "seo": {"t": "Arctic char with salsa verde and pine nuts", "d": "Pan-fried Arctic char with a tangy salsa verde of herbs, chili, lemon and vinegar. A simple fish recipe that is ready in 45 minutes."}
+},
+"2017/12/laks-med-rdbetesalsa": {
+ "title": "Salmon with beetroot salsa", "time": "15 min", "servings": "Serves 2", "note": "", "tags": ["Fish"],
+ "groups": [{"name": "", "items": ["200 g cooked or grilled beetroot", "70 g feta", "2 limes", "Salt and pepper", "2 salmon fillets"]}],
+ "steps": [
+  "Cut the beetroot into cubes. Grate the zest of one lime and then squeeze it. Mix with the feta and a little salt and pepper.",
+  "Heat a pan to high heat. Place the salmon in the pan skin side down. Fry for 4–5 minutes, then flip and cook for the last 2–3 minutes.",
+  "Serve with lime wedges."],
+ "seo": {"t": "Salmon with beetroot salsa and feta – in 15 min", "d": "Salmon fillet with a fresh salsa of cooked beetroot, feta and lime. Takes just 15 minutes and suits both weeknights and dinner guests."}
+},
+"2018/01/breiflabb-med-sitronvinaigrette": {
+ "title": "Monkfish with lemon vinaigrette", "time": "20 min", "servings": "Serves 2", "note": "", "tags": ["Fish"],
+ "groups": [{"name": "", "items": ["400 g monkfish", "2 tbsp five spice", "1 tbsp paprika", "salt and pepper", "1 green apple", "1 lemon", "1 spring onion", "1 handful of fresh tarragon (can be replaced with basil)", "1 tbsp white wine vinegar", "3 tbsp olive oil", "salt and pepper", "The fish:"]}],
+ "steps": [
+  "Mix the spices and roll the monkfish in them until well coated. Fry the fish in a hot pan with oil until it gets a nice crust, 2–3 minutes. Flip and repeat. For the last 3–4 minutes, spoon the oil from the pan over the fish.",
+  {"heading": "The salad"},
+  "Cut the peel off a lemon, squeeze the juice into a bowl, cut up the flesh and add it. Cut the apple, the lemon, the spring onion and the tarragon into small pieces and mix with the lemon. Add 1 tbsp white wine vinegar and 3 tbsp olive oil. Then mix in salt and pepper."],
+ "seo": {"t": "Monkfish with lemon vinaigrette and tarragon", "d": "Monkfish seasoned with five spice and served with a fresh vinaigrette of green apple, lemon, spring onion and tarragon. Ready in 20 minutes."}
+},
+"2018/01/cacciatore": {
+ "title": "Cacciatore", "time": "2 hours", "servings": "Serves 4", "note": "", "tags": ["Chicken", "Italian"],
+ "groups": [
+  {"name": "", "items": ["4 chicken thighs", "2 chopped onions", "2 chopped shallots", "1 chicken stock cube, dissolved in 1–2 dl water.", "1 can of chopped tomatoes", "3 cloves of garlic", "1 tbsp tomato purée", "1 chopped bell pepper", "1 chicken stock cube", "2–3 bay leaves"]},
+  {"name": "Marinade", "items": ["1 tbsp chili, dried or fresh", "2 cloves of garlic", "1 tsp cumin", "1 tsp paprika", "2 tbsp Worcestershire sauce", "2 tbsp oil", "Salt and pepper"]}],
+ "steps": [
+  "Marinate the chicken for at least 1 hour.",
+  "First brown the chicken in a pot. Take the chicken out when all sides are nicely browned.",
+  "Add the onion, shallots and garlic and sweat until they start to soften. In the last 3–4 minutes of sweating, add the bell pepper.",
+  "Stir in a tablespoon of tomato purée, then deglaze with the chicken stock. Then add a can of chopped tomatoes.",
+  "Put it in the oven, uncovered, at 200 °C. Leave it for 40 minutes to 1 hour. Feel free to turn the chicken over about halfway through for crispier skin.",
+  "If the sauce gets too thick, add a little water along the way.",
+  "Serve with either rice or pasta."],
+ "seo": {"t": "Chicken cacciatore – Italian chicken stew", "d": "Chicken thighs simmered in tomato, bell pepper, onion and garlic until tender. An Italian stew of about 2 hours, great with pasta or bread."}
+},
+"2018/01/steinbit-med-varlk-og-chili": {
+ "title": "Wolffish with spring onion and chili", "time": "30 min", "servings": "Serves 2", "note": "", "tags": ["Fish"],
+ "groups": [
+  {"name": "", "items": ["400 g wolffish", "4 spring onions", "0.5 chili"]},
+  {"name": "Sauce", "items": ["1 tbsp grated ginger", "2 cloves of garlic", "0.5 chili", "1 tsp paprika powder", "2 dl water", "0.5 dl soy sauce", "1 tbsp honey", "salt and pepper"]}],
+ "steps": [
+  "Sweat the ginger, garlic and chili in a pan. After a few minutes, add the rest of the sauce ingredients.",
+  "Steam the spring onions and the chili very briefly.",
+  "Season the wolffish with salt and pepper, then either fry it in a pan for about 10 minutes, or let it simmer in the sauce for 8–10 minutes.",
+  "Serve with rice."],
+ "seo": {"t": "Wolffish with spring onion, ginger and chili", "d": "Wolffish with a bold sauce of ginger, chili, garlic, spring onion and soy sauce. A simple Asian-style fish dish ready in 30 minutes."}
+},
+"2018/02/kveite-med-squashmix": {
+ "title": "Halibut with zucchini mix", "time": "15 min", "servings": "Serves 2", "note": "", "tags": ["Fish"],
+ "groups": [{"name": "", "items": ["2 halibut fillets of about 200 g", "1.5 zucchini, preferably different types", "4 spring onions", "1 onion", "1 lemon"]}],
+ "steps": [
+  "Cut the onion into medium pieces and sauté over medium heat for 5 minutes.",
+  "Then add the zucchini and spring onions, cut into pieces of about 2 cm. Fry in the same pan for 3 minutes. At the very end, squeeze the juice of a lemon over. Salt and pepper to taste.",
+  "Fry the halibut over medium-high heat for 5 minutes, skin side down. Turn it over and keep cooking for 2 more minutes."],
+ "seo": {"t": "Halibut with zucchini mix, spring onion and lemon", "d": "Pan-fried halibut with a light mix of zucchini, spring onion and lemon. A quick and light fish dinner for two, ready in 15 minutes."}
+},
+"2018/02/larb-moo-asiatisk-svinekjtt": {
+ "title": "Larb moo (Asian pork)", "time": "30 min", "servings": "Serves 2–3", "note": "", "tags": ["Thai", "Pork"],
+ "groups": [{"name": "", "items": ["300 g minced pork", "1–2 tbsp dried chili", "1 tbsp fish sauce", "2 limes", "4 shallots", "3–4 spring onions", "20 mint leaves", "some coriander", "a little sugar"]}],
+ "steps": [
+  "Fry the minced pork until cooked through.",
+  "Add the chili, fish sauce and the juice of two limes. Cook for 1–2 minutes.",
+  "Add the rest of the ingredients and stir until everything is well combined."],
+ "seo": {"t": "Larb moo – Thai pork salad", "d": "Larb moo is a fresh Thai salad with minced pork, lime, fish sauce, mint and chili. Sharp, tangy and ready in 30 minutes."}
+},
+"2018/02/pad-kra-pao-spicy-kjttdeig_27": {
+ "title": "Pad kra pao (spicy minced meat)", "time": "30 min", "servings": "Serves 3–4", "note": "", "tags": ["Thai", "Meat"],
+ "groups": [{"name": "", "items": ["400 g minced meat (can be replaced with other types of meat)", "5 cloves of garlic", "5 chilies", "1 tbsp fish sauce", "2 tbsp oyster sauce", "2 tsp soy sauce", "1 tbsp palm sugar", "20 leaves of holy basil"]}],
+ "steps": [
+  "Heat oil and add the chili and garlic. Fry for 3–4 minutes.",
+  "Then add the minced meat and fry until cooked through.",
+  "When the meat is ready, add the fish sauce, oyster sauce, soy sauce and palm sugar. Mix until all the meat is coated.",
+  "Add the holy basil and fry for 30 seconds."],
+ "seo": {"t": "Pad kra pao – spicy Thai minced meat", "d": "Pad kra pao with minced meat, lots of garlic and chili, oyster sauce and holy basil. Thailand's favorite everyday dish, ready in 30 minutes."}
+},
+"2018/02/pico-de-gallo": {
+ "title": "Pico de gallo", "time": "5 min", "servings": "Serves 4 as a side", "note": "Good as a side for many dishes", "tags": ["Side dish", "Mexican"],
+ "groups": [{"name": "", "items": ["4 good tomatoes", "1 onion, finely chopped", "2 jalapeños", "Juice of two limes", "Coriander", "1 tsp garlic powder", "Salt and pepper"]}],
+ "steps": [
+  "Chop the tomatoes and the onion.",
+  "Remove the seeds from the fresh jalapeños and chop them finely.",
+  "Squeeze the juice of two limes.",
+  "Mix everything together. It is nice to let it sit overnight."],
+ "seo": {"t": "Pico de gallo – fresh Mexican tomato salsa", "d": "Pico de gallo made from chopped tomatoes, onion, jalapeño, coriander and lime. A fresh salsa for tacos, nachos and grilled food in 5 minutes."}
+},
+"2018/02/rask-syltet-kal": {
+ "title": "Quick pickled cabbage", "time": "4 hours", "servings": "Serves 4 as a side", "note": "Can be done faster", "tags": ["Side dish", "Mexican"],
+ "groups": [{"name": "", "items": ["1/2 head of cabbage", "1/2 cup apple cider vinegar", "1/4 cup water", "2 tsp salt", "2 cloves of garlic", "1 chili, cut into pieces", "1–2 bay leaves"]}],
+ "steps": [
+  "Cut the cabbage into thin strips, crush two cloves of garlic and cut the chili into pieces.",
+  "Mix everything together and leave for preferably four hours, but a couple of days is fine too.",
+  "Very good with tacos."],
+ "seo": {"t": "Quick pickled cabbage with apple cider vinegar and chili", "d": "Pickled cabbage with apple cider vinegar, garlic and chili that is ready after a few hours. A crunchy, sour side dish for tacos and carnitas."}
+},
+"2018/02/som-tam-grnn-papayasalat": {
+ "title": "Som tam (green papaya salad)", "time": "20 min", "servings": "Serves 2", "note": "", "tags": ["Salad", "Side dish", "Thai"],
+ "groups": [{"name": "", "items": ["1 handful of green papaya, cut into thin strips (can be replaced with cabbage)", "2 tbsp toasted peanuts", "1 tbsp palm sugar", "2 limes", "5–6 cherry tomatoes", "2 tbsp fish sauce", "2 cloves of garlic", "5–6 chilies", "Green beans on the side"]}],
+ "steps": [
+  "Make a marinade/dressing from the fish sauce, the juice of two limes, palm sugar, garlic and chili.",
+  "Cut up the other ingredients and mix everything together. It can happily marinate in the sauce for a couple of hours."],
+ "seo": {"t": "Som tam – Thai green papaya salad", "d": "Thai green papaya salad with lime, fish sauce, palm sugar, chili and peanuts. Can be made with cabbage instead of papaya. 20 minutes."}
+},
+"2018/02/thai-omelett": {
+ "title": "Thai omelet", "time": "10 min", "servings": "Serves 1–2", "note": "", "tags": ["Egg", "Thai"],
+ "groups": [{"name": "", "items": ["3 eggs", "2 tbsp soy sauce", "2 tbsp pork"]}],
+ "steps": [
+  "Mix everything together and whisk very well, until the eggs are ready to pour into the pan.",
+  "Use a very hot pan and add plenty of oil (almost deep-fried).",
+  "Pour in the eggs. The omelet should start to bubble from the heat. As soon as it is firm enough, fold it over and flip it. Fry for 1–2 more minutes before it is ready to serve."],
+ "seo": {"t": "Thai omelet with soy sauce and pork", "d": "A super simple Thai omelet with eggs, soy sauce and pork. Crispy at the edges and ready in 10 minutes. Great with rice."}
+},
+"2018/03/sei-med-paprika-og-spinat": {
+ "title": "Pollock with bell pepper and spinach", "time": "30 min", "servings": "Serves 4", "note": "", "tags": ["Pollock", "Fish"],
+ "groups": [{"name": "", "items": ["500 g pollock fillet", "2 bell peppers", "4 cups of spinach", "3 shallots", "1 lemon", "1 bunch of parsley", "2 tbsp oil", "salt and pepper"]}],
+ "steps": [
+  "Start by charring the bell peppers, either on the grill or in a grill pan. Try to char them as much as possible, and peel off the burnt layer. About 15 minutes.",
+  "Place a pot over medium-high heat, finely chop the shallots and add them to the pot. Chop the bell peppers into fairly large pieces and add them to the same pot. Fry for about 5 minutes. Add the spinach in 3–4 batches, cooking it for 1–2 minutes at a time. At the end, add salt, pepper and the juice from 1/4 of the lemon.",
+  "Heat the pan to medium-high heat and add plenty of oil. Season the pollock with salt and pepper. Fry for about 5 minutes skin side down, then flip the fillet and continue for about 2 minutes. Spoon the oil over the fish if you like. It is important not to move the fish except when turning it.",
+  "Make a quick herb sauce: put a bunch of parsley in a hand blender, add a little salt and pepper, oil and the rest of the lemon juice."],
+ "seo": {"t": "Pollock with charred bell pepper and spinach – a light fish dinner", "d": "Pollock fillet fried with bell pepper, spinach, shallots, lemon and parsley. A light and affordable fish dinner that is ready in 30 minutes."}
+},
+"2018/04/rdspette-med-ingefr-og-soya": {
+ "title": "Plaice with ginger and soy", "time": "40 min", "servings": "Amounts per person", "note": "", "tags": ["Asian", "Fish", "Thai", "Plaice"],
+ "groups": [{"name": "", "items": ["300 g plaice fillet after filleting", "20 thin slices of ginger", "1 carrot", "2 shallots", "20 ml soy sauce", "1 tsp fish sauce", "1 tsp ponzu sauce (if available)", "1 lemon", "1 bunch of Thai basil", "1 bunch of watercress or arugula", "1 chili"]}],
+ "steps": [
+  "Fillet the plaice and remove the skin. Cut the ginger, carrot and shallots into julienne (thin strips).",
+  "Place the plaice on baking paper, put the carrot, ginger, shallots and a lemon cut into wedges on top. Pour the soy sauce, fish sauce and ponzu over. Fold the baking paper so that it forms an airtight seal.",
+  "Bake in a 180 °C oven (preferably with steam) for 15–20 minutes.",
+  "When it is done, place it on a plate and top with basil, watercress and chili."],
+ "seo": {"t": "Plaice with ginger and soy – baked in the oven", "d": "Plaice baked in parchment with ginger, carrot, soy sauce, lemon and Thai basil. A delicate Asian-style fish dish ready in 40 minutes."}
+},
+"2018/04/isgalt-med-gulerotpure-og-sopp": {
+ "title": "Roughhead grenadier (isgalt) with carrot purée and mushrooms", "time": "45 min", "servings": "Serves 2", "note": "", "tags": ["Roughhead grenadier", "Fish"],
+ "groups": [{"name": "", "items": ["400 g roughhead grenadier (isgalt)", "150 g shiitake mushrooms (or button mushrooms)", "400 g carrots", "100 g potato", "4 tbsp butter", "4 sprigs of thyme", "4 cloves of garlic", "1 onion", "1 tbsp ginger", "1/2 lime", "5 tbsp of the water the carrots were boiled in"]}],
+ "steps": [
+  "Fry the onion in butter over medium-high heat. Turn it when it gets some color. Season with salt and pepper.",
+  "Fry the mushrooms in butter until they get crispy. Add 2 sprigs of thyme and 2 cloves of garlic.",
+  "Peel the carrots, chop them into pieces and boil until tender. Add the thyme and the juice from half a lime. Add 5 tbsp of the water the carrots were boiled in. You can also add a tablespoon of butter.",
+  "Fry the fish over medium-high heat in oil. When it has a nice color on the skin side, turn the fish and add 2 tbsp butter, 2 sprigs of thyme and 2 cloves of garlic. Spoon the butter over the fish until it is cooked through (50 °C at the core, or until it flakes)."],
+ "seo": {"t": "Roughhead grenadier with carrot purée and shiitake", "d": "Grenadier fried in butter and served with silky carrot purée, potato and shiitake mushrooms. A restaurant-style fish dish for two in 45 minutes."}
+},
+"2018/07/maissalat-til-taco": {
+ "title": "Corn salad for tacos", "time": "30 min", "servings": "Serves 6–8", "note": "", "tags": ["Mexican", "Side dish", "Taco"],
+ "groups": [{"name": "", "items": ["3 limes", "8 corn on the cob", "3 tbsp mayonnaise"]}],
+ "steps": [
+  "2/3 cup feta/queso fresco/cotija or another fresh cheese",
+  "1/3 cup herbs, preferably chives",
+  "Season the corn on the cob with salt and pepper before grilling until done, about 15 minutes. A little charring is fine.",
+  "Cut the corn off the cob, break the cheese into pieces and finely chop the herbs. Mix this together with the juice of the limes. It can be served both lukewarm and cold."],
+ "seo": {"t": "Corn salad for tacos – Mexican grilled corn salad", "d": "Mexican corn salad made from grilled corn, lime and mayonnaise for tacos and grilled food. A simple side for 6–8 people in 30 minutes."}
+},
+"2018/08/pizzadeig": {
+ "title": "Pizza dough", "time": "40 min", "servings": "Serves 2 (one baking tray)", "note": "Can happily sit overnight", "tags": ["Pizza", "Italian"],
+ "groups": [{"name": "", "items": ["2.5 cups (about 300 g) flour, preferably tipo 00", "0.5 tbsp sugar", "1.5 tbsp salt", "1–2 tsp garlic powder (optional)", "1/2 packet of pizza yeast", "2 tbsp oil", "1 cup (235 ml) lukewarm water"]}],
+ "steps": [
+  "Mix all the dry ingredients together.",
+  "Add the oil and water. The dough will be quite wet and sticky at first, but just knead it until it becomes elastic, which can take 15–20 minutes.",
+  "Let the dough rise for at least 40 minutes. It can also be left to rise in the fridge overnight or for 24 hours."],
+ "seo": {"t": "Pizza dough for a baking tray – simple recipe", "d": "A simple pizza dough with flour, pizza yeast, oil and lukewarm water for one baking tray. Can sit overnight for extra flavor."}
+},
+"2018/08/pizzasaus-1-fersk": {
+ "title": "Pizza sauce 1 (fresh)", "time": "40 min–1 hour", "servings": "Enough for 3–4 pizzas", "note": "", "tags": ["Pizza", "Italian"],
+ "groups": [{"name": "", "items": ["1 pack of cherry tomatoes", "2 regular tomatoes, quartered", "1 whole head of garlic", "2 onions cut into large pieces", "1 bag of basil/oregano", "2 tsp cumin", "1 tsp chili flakes", "2 bay leaves", "Salt and pepper"]}],
+ "steps": [
+  "Heat a pan until smoking hot. Add a good amount of oil. Add the cherry tomatoes and let them sizzle.",
+  "After 2 minutes, add the whole garlic cloves, the chili flakes and the onions. Stir until the cherry tomatoes start to release liquid. When that happens, add the regular tomatoes.",
+  "When most of the tomatoes are soft or have broken down, turn down the heat and add about half of the bag of basil, the bay leaves and the cumin. Feel free to add a good amount of ground pepper too.",
+  "Let it simmer for at least 25 minutes. It can also sit longer.",
+  "In the last five minutes, add the rest of the herbs and a good pinch of salt. After five minutes, remove the garlic cloves, the onions and the bay leaves. Blend the remaining sauce with a hand blender until smooth. Taste whether it needs more salt and pepper.",
+  "If the sauce is too thick at the end or along the way, just add a little water.",
+  "The sauce keeps well for a week."],
+ "seo": {"t": "Pizza sauce from fresh tomatoes – simple recipe", "d": "Homemade pizza sauce from cherry tomatoes, tomatoes, garlic and onion with cumin and chili, simmered in a pan. Fresh and full of flavor."}
+},
+"2019/08/pasta-med-reker": {
+ "title": "Pasta with shrimp", "time": "20 min", "servings": "Serves 4", "note": "", "tags": ["Shrimp", "Pasta", "Mediterranean", "Italian"],
+ "groups": [{"name": "", "items": ["2 tbsp oil", "3 tbsp butter", "4 finely chopped cloves of garlic", "400 g peeled shrimp", "1/2 cup parmesan", "1 tbsp chili flakes", "Pasta", "Fresh herbs (preferably basil)", "Juice from half a lemon"]}],
+ "steps": [
+  "Cook the pasta until done. Take the pasta out and use the same pot.",
+  "Heat the oil over medium-high heat, then add 2 tbsp butter.",
+  "When the butter has melted, add the chopped garlic to the pot. Let it sizzle for 2–3 minutes.",
+  "Turn the heat down to low, add the shrimp, the pasta, 1 tbsp butter, the herbs and the parmesan, and squeeze the juice of half a lemon over. Stir until the butter and parmesan have melted."],
+ "seo": {"t": "Pasta with shrimp, garlic and chili – ready in 20 min", "d": "Quick pasta with shrimp, garlic, butter, parmesan, chili and lemon. A simple dish for weeknights or guests that is ready in 20 minutes."}
+},
+"2021/04/brownied": {
+ "title": "Brownies", "time": "35 min", "servings": "Makes 16 pieces", "note": "", "tags": ["Chocolate cake", "Brownies", "Dessert"],
+ "groups": [{"name": "", "items": ["250 g butter", "2 tbsp neutral oil", "260 g sugar", "200 g brown sugar", "4 large eggs", "1 tbsp vanilla extract", "1 tsp salt", "130 g flour", "100 g cocoa powder", "200 g baking chocolate"]}],
+ "steps": [
+  "Heat the oven to 175 °C.",
+  "Grease a pan of about 20x30 cm with butter, or use baking paper.",
+  "Melt the butter together with the oil, the sugar and the vanilla extract. When it has melted, whisk in the eggs until the mixture turns light brown.",
+  "Use a sieve to sprinkle the flour, cocoa and salt into the batter. Mix lightly, and stop as soon as it is combined.",
+  "Add 3/4 of the finely chopped baking chocolate. Mix lightly again.",
+  "Pour the batter into the ovenproof pan. Sprinkle the rest of the chocolate on top.",
+  "Bake for 25 minutes for a soft brownie. Bake at 35 degrees for a firm one.",
+  "Let it set in the pan for 15–20 minutes before taking it out."],
+ "seo": {"t": "Brownies – fudgy and moist chocolate brownies", "d": "Fudgy and moist brownies with cocoa powder, brown sugar and butter. A simple chocolate cake recipe that is ready in 35 minutes."}
+},
+"2021/04/carnitas": {
+ "title": "Carnitas", "time": "At least 6 hours", "servings": "Serves 2–3", "note": "", "tags": ["Mexican", "Pork", "Taco"],
+ "groups": [{"name": "", "items": ["1 pork hock (about 1.2 kg, salted or smoked)", "1 tbsp oregano", "1 tbsp cumin", "2 tsp paprika powder", "1 chicken stock cube", "2 onions", "8 crushed cloves of garlic", "2 juice of two oranges", "2 limes", "2 dl Coke (preferably Mexican Jarritos)", "2 bay leaves"]}],
+ "steps": [
+  "Start by soaking the hock in water, otherwise it is very easy for it to get too salty, at least an hour. Preferably overnight, then you just need to taste and adjust before serving.",
+  "Brown the meat in a cast-iron pot. Then add the onion and garlic. Let it sizzle for a few minutes. Add the spices before adding the orange juice, the juice of one lime and the Coke. Top up with water until a little more than half of the hock is covered.",
+  "Put the pot in the oven at 120 °C for about 5 hours, until the meat can easily be shredded. If you want to do it faster, raise the temperature to, for example, 140 °C for 4 hours. You can also do this at 90 °C for 8 hours.",
+  "It is also possible to put all the ingredients in the pot the day before and put it on in the morning.",
+  "When you have shredded the meat, put it in a cast-iron pan with some of the stock. Fry until it gets crispy. Add more stock for more flavor. I fry in about half.",
+  "Serve with pickled cabbage and onion, pico de gallo and corn salad in a taco tortilla."],
+ "seo": {"t": "Carnitas – juicy pork hock for tacos", "d": "Tender carnitas of pork hock with orange, lime, Coke and spices. Long cooking time and perfect in tortillas with salsa."}
+},
+"2021/04/deig-som-passer-til-alt-fra-burgerbrd": {
+ "title": "Dough that works for everything from burger buns to pizza rolls", "time": "2 hours", "servings": "Makes 4 large burger buns or 12 pizza swirls", "note": "", "tags": ["Pizza", "Hamburger buns", "Bread", "Pizza rolls", "Burger", "Pizza swirls"],
+ "groups": [{"name": "", "items": ["600 g flour", "1 packet of dry yeast", "1 tsp salt", "100 g butter", "4 dl milk"]}],
+ "steps": [
+  "Mix everything together. Knead the dough well until it is nice and elastic. 10 minutes in a stand mixer.",
+  "Let the dough rise for 1 hour.",
+  "Roll it out into the shape you want. Slightly flat buns for burger buns. Roll out into an oblong pizza of about 1 m for pizza swirls.",
+  "Let it rise again for 45 minutes.",
+  "Bake at 215 °C for about 15 minutes."],
+ "seo": {"t": "Basic dough for burger buns and pizza rolls", "d": "A versatile yeast dough for homemade burger buns, pizza rolls and pizza swirls. A simple recipe that gives light and soft bread."}
+},
+"2021/04/hjemmelaget-baguette": {
+ "title": "Homemade baguette", "time": "1 hour 20 min", "servings": "Makes 3 baguettes", "note": "", "tags": ["Bread", "French", "Baguette"],
+ "groups": [{"name": "", "items": ["500 g flour", "1 tsp sugar", "2 tsp salt", "1/2 packet of yeast", "300 ml lukewarm water"]}],
+ "steps": [
+  "Mix everything together, starting with the dry ingredients.",
+  "Knead everything into an elastic dough, about 10 minutes in a stand mixer.",
+  "Let it rise for 45 minutes.",
+  "Divide the dough into three and roll out into three logs.",
+  "Let it rise again for 30 minutes.",
+  "Bake at 200 °C for 20 minutes. Preferably with steam for the first five minutes.",
+  "It is of course best with a baguette pan, but works perfectly well on a baking tray."],
+ "seo": {"t": "Homemade baguette – simple recipe", "d": "Crispy homemade baguette from just flour, yeast, salt and water. A simple recipe that gives three baguettes in 1 hour and 20 minutes."}
+},
+"2021/04/hjemmelaget-pasta": {
+ "title": "Homemade pasta", "time": "40 min", "servings": "Serves 4", "note": "", "tags": ["Pasta", "Italian"],
+ "groups": [{"name": "", "items": ["4 cups flour", "1 tsp salt", "4 eggs", "2 tbsp water/2 egg yolks (I prefer egg yolk)"]}],
+ "steps": [
+  "This can be made by hand: pile the flour on the table, make a well in the flour and put the eggs in it. Then stir it together until it gets too thick to stir, then knead until you get a uniform dough. I recommend a stand mixer.",
+  {"heading": "Stand mixer"},
+  "Whisk the egg together with the salt. Use the flat beater.",
+  "Add the flour. Mix until it forms a ball of dough. If the dough is too dry, just add water one tablespoon at a time (it will be dry if the eggs are small). Knead for 2–3 minutes after that.",
+  "Knead the dough a little by hand to form a ball.",
+  "Let the dough rest for 30 minutes or up to a day in the fridge, wrapped in foil.",
+  "Either roll the dough out by hand (make sure to dust enough flour on the dough), or use a stand mixer with a pasta attachment.",
+  "Dust flour over the finished pieces.",
+  "Boil for about 4 minutes."],
+ "seo": {"t": "Homemade pasta with egg – basic recipe", "d": "Homemade fresh pasta made from flour, eggs and salt. A simple basic recipe by hand or machine that gives pasta for 4 people in 40 minutes."}
+},
+"2021/04/kanelboller-fungerer-egentlig-for-alle": {
+ "title": "Cinnamon rolls (works for any sweet dough)", "time": "2.5 hours", "servings": "Makes 12 rolls", "note": "", "tags": ["Rolls", "Cinnamon rolls", "Dessert", "Cinnamon swirls"],
+ "groups": [
+  {"name": "Dough", "items": ["3/4 cup milk", "2 tsp yeast", "1/4 cup sugar", "1 egg", "1 egg yolk", "1/4 cup butter", "3 cups flour", "1 tsp salt"]},
+  {"name": "Filling", "items": ["2/3 cup brown sugar", "2 tsp cinnamon", "1/4 cup butter"]},
+  {"name": "Frosting", "items": ["100 g cream cheese", "3 tbsp butter", "3/4 cup powdered sugar", "1/2 tsp vanilla extract"]}],
+ "steps": [
+  "Warm the milk and mix in the yeast.",
+  "Warm the sugar, the eggs, the sugar and the salt. Stir until well mixed.",
+  "Put the flour in a stand mixer, pour in the wet ingredients and mix for 10 minutes until the dough is elastic. If the dough sticks to the bottom, add a little flour until it releases.",
+  "Let it rise for 1–1.5 hours.",
+  "Roll the dough out to about 1 cm thick. Spread the butter over the dough (leave the edges untouched). Sprinkle over the brown sugar and the cinnamon. Roll into a log and cut it into 8 equal rolls.",
+  "I like to bake them in an ovenproof dish lined with baking paper. Use a dish big enough to leave a little free space around each of the rolls. Let them rise for about 1 hour. The rolls should then have risen so much that they have almost touched each other. If they are touching, it does not matter, they just get a little taller.",
+  "Bake at 180 °C for 20–25 minutes. Let them rest for 10 minutes before serving.",
+  "Extra good if you have salted caramel sauce at the bottom (recipe for that coming later), or a cheat with honey and salt.",
+  "Just mix the frosting together with a hand mixer. The butter can happily be at room temperature to get a nice and fluffy consistency.",
+  "*If it is made for children, it can be rolled a little thinner and cut into 16 pieces. Then bake for 15–18 minutes."],
+ "seo": {"t": "Cinnamon rolls – dough for all sweet rolls", "d": "Soft cinnamon rolls with brown sugar and butter. The basic dough works for all sweet yeast buns and gives nice, fluffy results."}
+},
+"2021/04/pitabrd": {
+ "title": "Pita bread", "time": "1 hour", "servings": "Makes 8 pitas", "note": "", "tags": ["Bread", "Greek", "Pita"],
+ "groups": [{"name": "", "items": ["500 g flour", "360 g lukewarm water", "1 packet of yeast", "1 tsp salt", "1 tsp sugar"]}],
+ "steps": [
+  "Knead everything together, about 10 minutes in a stand mixer.",
+  "Let it rise for 30 minutes.",
+  "Divide into 8 pieces.",
+  "Roll each into a round about 1 cm thick.",
+  "Preheat the oven to 220 °C. Preferably with a pizza stone, but a hot baking tray works fine.",
+  "It can also be done in a cast-iron pan.",
+  "Bake them until the pita puffs up, or starts to turn brown around the edges. About 3 minutes per bread.",
+  "Keep them warm under a kitchen towel."],
+ "seo": {"t": "Pita bread – simple recipe with yeast", "d": "Homemade pita bread from flour, yeast and water that puffs up and gets a pocket. A simple recipe that gives 8 breads in 1 hour."}
+},
+"2026/11/jordskokkpure": {
+ "title": "Jerusalem artichoke purée (with parsnip)", "time": "45 min", "servings": "Serves 10 as tapas", "note": "Parsnip in place of some of the Jerusalem artichoke gives a slightly sweeter and rounder purée. Serve it with secreto, côte de bœuf or fried mushrooms.", "tags": ["Side dish", "Purée", "Vegetables", "Jerusalem artichoke", "Parsnip", "Tapas"],
+ "groups": [{"name": "", "items": ["800 g Jerusalem artichokes", "300 g parsnip", "1 small onion", "Milk and water in equal parts, enough to cover", "100 g butter", "Salt", "Lemon"]}],
+ "steps": [
+  "Peel the Jerusalem artichokes and parsnip, and cut them into pieces of equal size.",
+  "Place them in a pot together with the onion, and pour over milk and water in equal parts, just enough to cover.",
+  "Boil until everything is completely tender.",
+  "Pour off most of the liquid, and save a little in case the purée gets too thick.",
+  "Blend finely together with 100 g butter. Thin with a little of the cooking liquid if needed.",
+  "Season with salt and a squeeze of lemon. Serve warm."],
+ "seo": {"t": "Jerusalem artichoke purée with parsnip and butter", "d": "Silky purée of Jerusalem artichoke and parsnip cooked in milk and water, blended with butter. Great with secreto, beef and fried mushrooms."}
+},
+"2026/11/havabbor-sashimi-soya-ingefaer-lime": {
+ "title": "Sea bass sashimi with soy, ginger and lime (or other firm white fish)", "time": "25 min", "servings": "Serves 10 as tapas", "note": "The fish is eaten raw and must be completely fresh. Also works with halibut, dorado, monkfish or sea trout. The soy dressing goes on right before serving.", "tags": ["Fish", "Sashimi", "Asian", "Sea bass", "Tapas"],
+ "groups": [
+  {"name": "Fish", "items": ["about 400 g sea bass fillet, skinless and boneless (or halibut, dorado or other firm white fish)"]},
+  {"name": "Soy dressing", "items": ["4 tbsp light soy sauce", "Juice of 1 lime (or yuzu)", "1 tbsp grated fresh ginger"]},
+  {"name": "To serve", "items": ["2 spring onions, thinly sliced", "A piece of fresh ginger, in fine strips", "1 red chili, in thin rings", "Lime wedges"]}],
+ "steps": [
+  "Tell the fishmonger that the fish will be eaten raw. Have it gutted and filleted, and pull off the skin. Keep the fillets cold at all times.",
+  "Mix the soy sauce, lime juice and grated ginger for the dressing.",
+  "Cut the fish thinly on the diagonal, about 4–5 mm, and lay the slices on a cold plate. If it has to wait, cover with plastic wrap pressed tight against the fish and keep it cold.",
+  "Right before serving: drizzle the soy dressing over, and sprinkle with spring onion, ginger strips and chili. Serve with lime wedges on the side."],
+ "seo": {"t": "Sea bass sashimi with soy, ginger and lime", "d": "Thin slices of raw sea bass with light soy, lime, ginger and spring onion. Ready in 25 minutes, and works with other firm white fish such as halibut."}
+}
+}
