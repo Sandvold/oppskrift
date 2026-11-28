@@ -32,26 +32,159 @@
             "nb": "Havabbor med lys soya, lime, vårløk og ingefær. Kveite med grapefrukt, pasjonsfrukt, olivenolje, flaksalt og chili.",
             "en": "Sea bass with light soy, lime, spring onion and ginger. Halibut with grapefruit, passion fruit, olive oil, flaky salt and chili."
           },
-          "links": [
-            {
-              "slug": "2026/11/havabbor-sashimi-soya-ingefaer-lime",
-              "label": {
-                "nb": "Sashimi",
-                "en": "Sashimi"
-              }
-            },
-            {
-              "slug": "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt",
-              "label": {
-                "nb": "Crudo",
-                "en": "Crudo"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Chablis (chardonnay) eller tørr riesling",
             "en": "Chablis (chardonnay) or dry Riesling"
-          }
+          },
+          "id": "sashimi-crudo",
+          "recipe": {
+            "serves": {
+              "nb": "10 tapasporsjoner",
+              "en": "Serves 10 as tapas"
+            },
+            "time": {
+              "nb": "45 minutter",
+              "en": "45 min"
+            },
+            "note": {
+              "nb": "Fisken spises rå og må være helt fersk. Sashimien passer også med kveite, dorade, breiflabb eller sjøørret. Soyadressingen og syren i crudoen kommer på rett før servering.",
+              "en": "The fish is eaten raw and must be perfectly fresh. The sashimi also works with halibut, sea bream, monkfish or sea trout. The soy dressing and the acid in the crudo go on just before serving."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Sashimi: Fisk",
+                  "en": "Sashimi: Fish"
+                },
+                "items": [
+                  {
+                    "nb": "ca. 400 g filet av havabbor, uten skinn og bein (eller kveite, dorade eller annen fast hvit fisk)",
+                    "en": "about 400 g sea bass fillet, skinless and boneless (or halibut, dorado or other firm white fish)"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Sashimi: Soyadressing",
+                  "en": "Sashimi: Soy dressing"
+                },
+                "items": [
+                  {
+                    "nb": "4 ss lys soya",
+                    "en": "4 tbsp light soy sauce"
+                  },
+                  {
+                    "nb": "Saften av 1 lime (eller yuzu)",
+                    "en": "Juice of 1 lime (or yuzu)"
+                  },
+                  {
+                    "nb": "1 ss revet fersk ingefær",
+                    "en": "1 tbsp grated fresh ginger"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Sashimi: Til servering",
+                  "en": "Sashimi: To serve"
+                },
+                "items": [
+                  {
+                    "nb": "2 vårløk, tynt skåret",
+                    "en": "2 spring onions, thinly sliced"
+                  },
+                  {
+                    "nb": "En bit fersk ingefær, i fine strimler",
+                    "en": "A piece of fresh ginger, in fine strips"
+                  },
+                  {
+                    "nb": "1 rød chili, i tynne ringer",
+                    "en": "1 red chili, in thin rings"
+                  },
+                  {
+                    "nb": "Lime i båter",
+                    "en": "Lime wedges"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Crudo",
+                  "en": "Crudo"
+                },
+                "items": [
+                  {
+                    "nb": "300 g kveitefilet, uten skinn og bein (eller havabbor, dorade eller annen fast hvit fisk)",
+                    "en": "300 g halibut fillet, skinless and boneless (or sea bass, dorado or other firm white fish)"
+                  },
+                  {
+                    "nb": "2 grapefrukt",
+                    "en": "2 grapefruits"
+                  },
+                  {
+                    "nb": "4 pasjonsfrukt",
+                    "en": "4 passion fruits"
+                  },
+                  {
+                    "nb": "1 rød chili",
+                    "en": "1 red chili"
+                  },
+                  {
+                    "nb": "Olivenolje",
+                    "en": "Olive oil"
+                  },
+                  {
+                    "nb": "Flaksalt",
+                    "en": "Flaky salt"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Sashimi: Si til fiskehandleren at fisken skal spises rå. Sløy og filetér, og dra av skinnet. Hold filetene kalde hele tiden.",
+                "en": "Sashimi: Tell the fishmonger that the fish will be eaten raw. Have it gutted and filleted, and pull off the skin. Keep the fillets cold at all times."
+              },
+              {
+                "nb": "Sashimi: Bland soya, limesaft og revet ingefær til dressingen.",
+                "en": "Sashimi: Mix the soy sauce, lime juice and grated ginger for the dressing."
+              },
+              {
+                "nb": "Sashimi: Skjær fisken tynt på skrå, ca. 4–5 mm, og legg skivene på et kaldt fat. Hvis den må vente, dekk med plastfolie tett mot fisken og sett den kaldt.",
+                "en": "Sashimi: Cut the fish thinly on the diagonal, about 4–5 mm, and lay the slices on a cold plate. If it has to wait, cover with plastic wrap pressed tight against the fish and keep it cold."
+              },
+              {
+                "nb": "Sashimi: Rett før servering: dryp soyadressingen over, og dryss på vårløk, ingefærstrimler og chili. Server med limebåter ved siden av.",
+                "en": "Sashimi: Right before serving: drizzle the soy dressing over, and sprinkle with spring onion, ginger strips and chili. Serve with lime wedges on the side."
+              },
+              {
+                "nb": "Crudo: Hold fisken kald hele tiden. Kjøp den fersk og si fra at den skal spises rå.",
+                "en": "Crudo: Keep the fish cold at all times. Buy it fresh and say that it will be eaten raw."
+              },
+              {
+                "nb": "Crudo: Fileter grapefruktene: skjær av skallet og all hvit hinne, og skjær ut båtene mellom hinnene.",
+                "en": "Crudo: Segment the grapefruits: cut off the peel and all the white pith, and cut out the segments between the membranes."
+              },
+              {
+                "nb": "Crudo: Skrap ut kjernene fra pasjonsfruktene i en skål. Skjær chilien i tynne ringer.",
+                "en": "Crudo: Scoop the seeds from the passion fruits into a bowl. Slice the chili into thin rings."
+              },
+              {
+                "nb": "Crudo: Skjær fisken i tynne skiver på tvers, ca. 4–5 mm, og legg dem på et kaldt fat. Hvis den må vente, dekk med plastfolie tett mot fisken og sett den kaldt.",
+                "en": "Crudo: Slice the fish thinly across the fillet, about 4–5 mm, and lay it on a cold plate. If it has to wait, press cling film tight against the fish and keep it cold."
+              },
+              {
+                "nb": "Crudo: Rett før servering: legg grapefruktbåtene mellom fiskeskivene, og fordel pasjonsfrukt og chili over. Drypp på olivenolje og dryss over flaksalt.",
+                "en": "Crudo: Right before serving: lay the grapefruit segments between the slices of fish, and spoon over the passion fruit and chili. Drizzle with olive oil and sprinkle with flaky salt."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/havabbor-sashimi-soya-ingefaer-lime",
+            "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt"
+          ],
+          "image": "havabbor-sashimi"
         },
         {
           "eyebrow": {
@@ -66,19 +199,94 @@
             "nb": "En varm kopp med lett dashi og tynne skiver dorade som gares av buljongen.",
             "en": "A warm cup of light dashi with thin slices of sea bream, cooked by the broth."
           },
-          "links": [
-            {
-              "slug": "2026/11/miso-dashi-dorade",
-              "label": {
-                "nb": "Oppskrift",
-                "en": "Recipe"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Chablis (chardonnay) eller tørr riesling",
             "en": "Chablis (chardonnay) or dry Riesling"
-          }
+          },
+          "id": "miso-dashi",
+          "recipe": {
+            "serves": {
+              "nb": "10 små kopper",
+              "en": "Serves 10 in small cups"
+            },
+            "time": {
+              "nb": "20 minutter",
+              "en": "20 min"
+            },
+            "note": {
+              "nb": "Dashien kan lages dagen før. Miso røres i først rett før servering og må ikke koke. Havabbor, kveite eller steinbit fungerer også.",
+              "en": "The dashi can be made the day before. Stir in the miso right before serving and never let it boil. Sea bass, halibut or catfish also work."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Fisk",
+                  "en": "Fish"
+                },
+                "items": [
+                  {
+                    "nb": "300 g doradefilet, uten skinn og bein (eller havabbor, kveite eller steinbit)",
+                    "en": "300 g sea bream fillet, skinless and boneless (or sea bass, halibut or catfish)"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Dashi",
+                  "en": "Dashi"
+                },
+                "items": [
+                  {
+                    "nb": "1,5 l dashi (instant eller hjemmelaget, gjerne med litt fiskekraft)",
+                    "en": "1.5 l dashi (instant or homemade, ideally with a little fish stock)"
+                  },
+                  {
+                    "nb": "4–5 ss hvit miso",
+                    "en": "4–5 tbsp white miso"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "2 vårløk, tynt skåret",
+                    "en": "2 spring onions, thinly sliced"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Hold fisken kald. Skjær den i tynne skiver, ca. 3–4 mm, og legg 3–4 skiver rå i hver av ti små kopper.",
+                "en": "Keep the fish cold. Slice it thinly, about 3–4 mm, and put 3–4 raw slices in each of ten small cups."
+              },
+              {
+                "nb": "Varm dashien til 65–70 °C. Den skal ikke koke.",
+                "en": "Heat the dashi to 65–70 °C. It must not boil."
+              },
+              {
+                "nb": "Rør misoen ut i en slev av den varme dashien, og rør den så inn i resten. Misoen mister aroma hvis den koker.",
+                "en": "Whisk the miso into a ladle of the hot dashi, then stir it into the rest. Miso loses its aroma if it boils."
+              },
+              {
+                "nb": "Hell dashien over fisken i koppene. La stå ca. 1 minutt, så er fisken akkurat gjennomstekt.",
+                "en": "Pour the dashi over the fish in the cups. Leave for about 1 minute, and the fish is just cooked through."
+              },
+              {
+                "nb": "Dryss over vårløk og server med en gang.",
+                "en": "Sprinkle with spring onion and serve at once."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/miso-dashi-dorade"
+          ],
+          "image": "miso-dashi-dorade"
         },
         {
           "eyebrow": {
@@ -93,19 +301,66 @@
             "nb": "San Daniele og ibérico bellota, tynt skåret og tempert.",
             "en": "San Daniele and ibérico bellota, thinly sliced and at room temperature."
           },
-          "links": [
-            {
-              "slug": "2026/11/skinkefat-san-daniele-iberico-bellota",
-              "label": {
-                "nb": "Oppskrift",
-                "en": "Recipe"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Moden hvit burgund (chardonnay) eller hvit Bordeaux (sauvignon blanc og sémillon)",
             "en": "Mature white Burgundy (chardonnay) or white Bordeaux (sauvignon blanc and sémillon)"
-          }
+          },
+          "id": "skinker",
+          "recipe": {
+            "serves": {
+              "nb": "10 tapasporsjoner",
+              "en": "Serves 10 as tapas"
+            },
+            "time": {
+              "nb": "15 minutter",
+              "en": "15 min"
+            },
+            "note": {
+              "nb": "Skinken smaker best når fettet er blankt og mykt, så ta den ut av kjøleskapet i god tid. Bellota er dyr, så ha mindre av den og la den stå for seg selv.",
+              "en": "The ham tastes best when the fat is glossy and soft, so take it out of the fridge in good time. Bellota is expensive, so serve less of it and let it stand alone."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "",
+                  "en": ""
+                },
+                "items": [
+                  {
+                    "nb": "ca. 300 g San Daniele, 24–30 måneder, tynt skåret",
+                    "en": "about 300 g San Daniele, 24–30 months, thinly sliced"
+                  },
+                  {
+                    "nb": "ca. 100 g ibérico bellota, tynt skåret",
+                    "en": "about 100 g ibérico bellota, thinly sliced"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Ta skinken ut av kjøleskapet 30–45 minutter før servering, så fettet blir blankt og mykt.",
+                "en": "Take the ham out of the fridge 30–45 minutes before serving, so the fat becomes glossy and soft."
+              },
+              {
+                "nb": "Legg San Daniele løst og i bølger på det ene fatet.",
+                "en": "Lay the San Daniele loosely in waves on one platter."
+              },
+              {
+                "nb": "Legg bellotaen på et eget lite fat, så smaken ikke drukner i San Danielen.",
+                "en": "Put the bellota on its own small plate, so its flavor is not drowned by the San Daniele."
+              },
+              {
+                "nb": "Server uten annet tilbehør enn eventuelt litt brød. Ta bellotaen sist.",
+                "en": "Serve with nothing but a little bread, if anything. Take the bellota last."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/skinkefat-san-daniele-iberico-bellota"
+          ],
+          "image": "skinkefat"
         },
         {
           "eyebrow": {
@@ -120,19 +375,90 @@
             "nb": "Comté, Parmigiano og Ossau-Iraty med honning og ristede valnøtter.",
             "en": "Comté, Parmigiano and Ossau-Iraty with honey and toasted walnuts."
           },
-          "links": [
-            {
-              "slug": "2026/11/ostefat-comte-parmigiano-ossau-iraty",
-              "label": {
-                "nb": "Oppskrift",
-                "en": "Recipe"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Moden hvit burgund (chardonnay) eller hvit Bordeaux (sauvignon blanc og sémillon)",
             "en": "Mature white Burgundy (chardonnay) or white Bordeaux (sauvignon blanc and sémillon)"
-          }
+          },
+          "id": "oster",
+          "recipe": {
+            "serves": {
+              "nb": "10 tapasporsjoner",
+              "en": "Serves 10 as tapas"
+            },
+            "time": {
+              "nb": "15 minutter",
+              "en": "15 min"
+            },
+            "note": {
+              "nb": "Tre lagrede oster i ulike stiler, med honning og valnøtter som eneste tilbehør. Ostene må være temperert, ellers smaker de lite.",
+              "en": "Three aged cheeses in different styles, with honey and walnuts as the only accompaniment. The cheeses must be at room temperature, or they taste of little."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Ost",
+                  "en": "Cheese"
+                },
+                "items": [
+                  {
+                    "nb": "ca. 250 g Comté, 24–36 måneder",
+                    "en": "about 250 g Comté, 24–36 months"
+                  },
+                  {
+                    "nb": "ca. 250 g Parmigiano Reggiano, 36 måneder",
+                    "en": "about 250 g Parmigiano Reggiano, 36 months"
+                  },
+                  {
+                    "nb": "ca. 250 g Ossau-Iraty",
+                    "en": "about 250 g Ossau-Iraty"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Tilbehør",
+                  "en": "To go with"
+                },
+                "items": [
+                  {
+                    "nb": "3 ss flytende honning",
+                    "en": "3 tbsp liquid honey"
+                  },
+                  {
+                    "nb": "100 g valnøtter",
+                    "en": "100 g walnuts"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Ta ostene ut av kjøleskapet ca. 1 time før servering.",
+                "en": "Take the cheeses out of the fridge about 1 hour before serving."
+              },
+              {
+                "nb": "Skjær Comté i tynne skiver eller flak. Brekk Parmigiano i ujevne biter med en spiss kniv, og skjær Ossau-Iraty i tynne trekanter.",
+                "en": "Slice the Comté thinly or into shavings. Break the Parmigiano into uneven pieces with a pointed knife, and cut the Ossau-Iraty into thin wedges."
+              },
+              {
+                "nb": "Legg ostene på et brett med god avstand mellom dem.",
+                "en": "Lay the cheeses on a board with space between them."
+              },
+              {
+                "nb": "Rist valnøttene i en tørr panne i noen minutter til de dufter, og legg dem ved siden av.",
+                "en": "Toast the walnuts in a dry pan for a few minutes until fragrant, and put them alongside."
+              },
+              {
+                "nb": "Server honningen i en liten skål, så hver gjest drypper selv.",
+                "en": "Serve the honey in a small bowl, so each guest can drizzle their own."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/ostefat-comte-parmigiano-ossau-iraty"
+          ],
+          "image": "ostefat"
         },
         {
           "eyebrow": {
@@ -147,26 +473,206 @@
             "nb": "Med jordskokkpuré, stekt sopp, karamellisert pære og druekompott.",
             "en": "With Jerusalem artichoke purée, fried mushrooms, caramelized pear and grape compote."
           },
-          "links": [
-            {
-              "slug": "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott",
-              "label": {
-                "nb": "Secreto",
-                "en": "Secreto"
-              }
-            },
-            {
-              "slug": "2026/11/jordskokkpure",
-              "label": {
-                "nb": "Jordskokkpuré",
-                "en": "Artichoke purée"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Pinot noir, gjerne rød burgund",
             "en": "Pinot noir, preferably red Burgundy"
-          }
+          },
+          "id": "secreto",
+          "recipe": {
+            "serves": {
+              "nb": "10 tapasporsjoner",
+              "en": "Serves 10 as tapas"
+            },
+            "time": {
+              "nb": "2 timer 45 minutter",
+              "en": "2 h 45 min"
+            },
+            "note": {
+              "nb": "Druekompotten og sjalottløken kan lages dagen før. Sjalottløk i rødvinseddik står i oppskriften på côte de bœuf. Pastinakk i stedet for en del av jordskokken gir en litt søtere og rundere puré.",
+              "en": "The grape compote and the shallots can be made the day before. The shallots in red wine vinegar are in the côte de bœuf recipe. Parsnip in place of some of the Jerusalem artichoke gives a slightly sweeter, rounder purée."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Secreto",
+                  "en": "Secreto"
+                },
+                "items": [
+                  {
+                    "nb": "ca. 1 kg secreto ibérico",
+                    "en": "about 1 kg secreto ibérico"
+                  },
+                  {
+                    "nb": "Salt og pepper",
+                    "en": "Salt and pepper"
+                  },
+                  {
+                    "nb": "2 ss smør",
+                    "en": "2 tbsp butter"
+                  },
+                  {
+                    "nb": "Noen kvister timian",
+                    "en": "A few sprigs of thyme"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Druekompott",
+                  "en": "Grape compote"
+                },
+                "items": [
+                  {
+                    "nb": "300 g røde druer, halvert",
+                    "en": "300 g red grapes, halved"
+                  },
+                  {
+                    "nb": "1 ss sukker",
+                    "en": "1 tbsp sugar"
+                  },
+                  {
+                    "nb": "2 ss sherryeddik",
+                    "en": "2 tbsp sherry vinegar"
+                  },
+                  {
+                    "nb": "1 ss smør",
+                    "en": "1 tbsp butter"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Karamellisert pære",
+                  "en": "Caramelized pear"
+                },
+                "items": [
+                  {
+                    "nb": "3 faste pærer, i båter",
+                    "en": "3 firm pears, in wedges"
+                  },
+                  {
+                    "nb": "2 ss smør",
+                    "en": "2 tbsp butter"
+                  },
+                  {
+                    "nb": "1 ss sukker",
+                    "en": "1 tbsp sugar"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Stekt sopp",
+                  "en": "Fried mushrooms"
+                },
+                "items": [
+                  {
+                    "nb": "400 g blandet sopp",
+                    "en": "400 g mixed mushrooms"
+                  },
+                  {
+                    "nb": "2 ss smør",
+                    "en": "2 tbsp butter"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Jordskokkpuré",
+                  "en": "Jerusalem artichoke purée"
+                },
+                "items": [
+                  {
+                    "nb": "800 g jordskokk",
+                    "en": "800 g Jerusalem artichokes"
+                  },
+                  {
+                    "nb": "300 g pastinakk",
+                    "en": "300 g parsnip"
+                  },
+                  {
+                    "nb": "1 liten løk",
+                    "en": "1 small onion"
+                  },
+                  {
+                    "nb": "Melk og vann i like deler, nok til å dekke",
+                    "en": "Milk and water in equal parts, enough to cover"
+                  },
+                  {
+                    "nb": "100 g smør",
+                    "en": "100 g butter"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  },
+                  {
+                    "nb": "Sitron",
+                    "en": "Lemon"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Dagen før: lag druekompotten. Kok druer, sukker og sherryeddik i en liten kjele på middels varme i ca. 10–15 minutter, til det er tykt og blankt. Rør inn smør og la det kjøle.",
+                "en": "The day before: make the grape compote. Simmer the grapes, sugar and sherry vinegar in a small pan over medium heat for about 10–15 minutes, until thick and glossy. Stir in the butter and let it cool."
+              },
+              {
+                "nb": "Salt secretoen og la den ligge i kjøleskapet. Ta den ut ca. 1 time før den skal i ovnen.",
+                "en": "Salt the secreto and keep it in the fridge. Take it out about 1 hour before it goes in the oven."
+              },
+              {
+                "nb": "Sett ovnen på 55 °C og legg secretoen inn i ca. 1 time, til kjernen er ca. 54 °C. Den kan stå lunken til den skal svises.",
+                "en": "Set the oven to 55 °C and put the secreto in for about 1 hour, until the core is about 54 °C. It can stay lukewarm until it is seared."
+              },
+              {
+                "nb": "Karamelliser pærene: smelt smør og sukker i en panne, og stek pæreklippene til de er gylne på begge sider. Stek soppen i smør til den er gyllen, og salt.",
+                "en": "Caramelize the pears: melt butter and sugar in a pan and fry the wedges until golden on both sides. Fry the mushrooms in butter until golden, and salt."
+              },
+              {
+                "nb": "Svis secretoen hardt i smør og timian, 1–2 minutter per side. Hvil i ca. 10 minutter.",
+                "en": "Sear the secreto hard in butter and thyme, 1–2 minutes per side. Rest for about 10 minutes."
+              },
+              {
+                "nb": "Jordskokkpuré: Skrell jordskokk og pastinakk, og skjær dem i like store biter.",
+                "en": "Jerusalem artichoke purée: Peel the Jerusalem artichokes and parsnip, and cut them into pieces of equal size."
+              },
+              {
+                "nb": "Jordskokkpuré: Legg dem i en kjele sammen med løken, og hell over melk og vann i like deler, akkurat nok til å dekke.",
+                "en": "Jerusalem artichoke purée: Place them in a pot together with the onion, and pour over milk and water in equal parts, just enough to cover."
+              },
+              {
+                "nb": "Jordskokkpuré: Kok til alt er helt mørt.",
+                "en": "Jerusalem artichoke purée: Boil until everything is completely tender."
+              },
+              {
+                "nb": "Jordskokkpuré: Hell av det meste av væsken, og ta vare på litt hvis puréen blir for tykk.",
+                "en": "Jerusalem artichoke purée: Pour off most of the liquid, and save a little in case the purée gets too thick."
+              },
+              {
+                "nb": "Jordskokkpuré: Blend fint sammen med 100 g smør. Tynn ut med litt av kokevæsken om nødvendig.",
+                "en": "Jerusalem artichoke purée: Blend finely together with 100 g butter. Thin with a little of the cooking liquid if needed."
+              },
+              {
+                "nb": "Jordskokkpuré: Smak til med salt og et sitronsprut. Server varm.",
+                "en": "Jerusalem artichoke purée: Season with salt and a squeeze of lemon. Serve warm."
+              },
+              {
+                "nb": "Skjær i skiver og server med jordskokkpuré, sopp, pære og druekompott.",
+                "en": "Slice and serve with Jerusalem artichoke purée, mushrooms, pear and grape compote."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott"
+          ],
+          "image": "secreto-iberico"
         },
         {
           "eyebrow": {
@@ -181,19 +687,154 @@
             "nb": "Saktegaret og svidd hardt, med brokkolini, sjalottløk i rødvinseddik og pannesaus.",
             "en": "Slow-cooked and seared hard, with broccolini, shallots in red wine vinegar and pan sauce."
           },
-          "links": [
-            {
-              "slug": "2026/11/cote-de-boeuf-brokkolini-sjalottlok",
-              "label": {
-                "nb": "Oppskrift",
-                "en": "Recipe"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Cabernet sauvignon og merlot, rød Bordeaux eller Californias Cabernet",
             "en": "Cabernet sauvignon and merlot, red Bordeaux or Californian Cabernet"
-          }
+          },
+          "id": "cote-de-boeuf",
+          "recipe": {
+            "serves": {
+              "nb": "10 tapasporsjoner",
+              "en": "Serves 10 as tapas"
+            },
+            "time": {
+              "nb": "3 timer",
+              "en": "3 h"
+            },
+            "note": {
+              "nb": "Oksen saltes kvelden før og tilberedes sakte i ovnen før den svises hardt. Server den med jordskokkpuré, sopp og druekompott fra secreto-retten.",
+              "en": "The beef is salted the evening before and cooked slowly in the oven before being seared hard. Serve it with the Jerusalem artichoke purée, mushrooms and grape compote from the secreto course."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Oksen",
+                  "en": "The beef"
+                },
+                "items": [
+                  {
+                    "nb": "2 côte de bœuf à 1,2–1,5 kg, gjerne tørrlagret",
+                    "en": "2 côte de bœuf of 1.2–1.5 kg each, preferably dry-aged"
+                  },
+                  {
+                    "nb": "Flaksalt",
+                    "en": "Flaky salt"
+                  },
+                  {
+                    "nb": "Pepper",
+                    "en": "Pepper"
+                  },
+                  {
+                    "nb": "3 ss smør",
+                    "en": "3 tbsp butter"
+                  },
+                  {
+                    "nb": "Noen kvister timian",
+                    "en": "A few sprigs of thyme"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Pannesaus",
+                  "en": "Pan sauce"
+                },
+                "items": [
+                  {
+                    "nb": "1 dl rødvin",
+                    "en": "1 dl red wine"
+                  },
+                  {
+                    "nb": "1 dl kraft",
+                    "en": "1 dl stock"
+                  },
+                  {
+                    "nb": "1 ss kald smør",
+                    "en": "1 tbsp cold butter"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Sjalottløk i rødvinseddik",
+                  "en": "Shallots in red wine vinegar"
+                },
+                "items": [
+                  {
+                    "nb": "8 sjalottløk, i tynne ringer",
+                    "en": "8 shallots, in thin rings"
+                  },
+                  {
+                    "nb": "1,5 dl rødvinseddik",
+                    "en": "1.5 dl red wine vinegar"
+                  },
+                  {
+                    "nb": "1 ss sukker",
+                    "en": "1 tbsp sugar"
+                  },
+                  {
+                    "nb": "1 ts salt",
+                    "en": "1 tsp salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Brokkolini",
+                  "en": "Broccolini"
+                },
+                "items": [
+                  {
+                    "nb": "500 g brokkolini",
+                    "en": "500 g broccolini"
+                  },
+                  {
+                    "nb": "1 sitron",
+                    "en": "1 lemon"
+                  },
+                  {
+                    "nb": "Smør og salt",
+                    "en": "Butter and salt"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Kvelden før: salt oksen kraftig på alle sider (ca. 10 g salt per kilo) og la den stå åpent i kjøleskapet.",
+                "en": "The evening before: salt the beef generously on all sides (about 10 g salt per kilo) and leave it uncovered in the fridge."
+              },
+              {
+                "nb": "Lag sjalottløken: kok rødvinseddik, sukker og salt og hell over løken i en krukke. La stå minst noen timer.",
+                "en": "Make the shallots: boil the vinegar, sugar and salt and pour over the shallots in a jar. Leave for at least a few hours."
+              },
+              {
+                "nb": "Ta oksen ut av kjøleskapet ca. 1 time før ovnen, og sett ovnen på 55 °C.",
+                "en": "Take the beef out of the fridge about 1 hour before the oven, and set the oven to 55 °C."
+              },
+              {
+                "nb": "Legg oksen i ovnen ca. 1 time, til kjernen er ca. 50 °C. Sjekk med stikktermometer.",
+                "en": "Put the beef in the oven for about 1 hour, until the core is about 50 °C. Check with a probe thermometer."
+              },
+              {
+                "nb": "Blanchér brokkolinien 1–2 minutter i kokende saltvann og avkjøl i isvann.",
+                "en": "Blanch the broccolini for 1–2 minutes in boiling salted water and cool in ice water."
+              },
+              {
+                "nb": "Svis oksen hardt i smør og timian, 1–2 minutter per side. Hvil 10 minutter. Skyll pannen med rødvin og kraft, kok inn og rør i kaldt smør.",
+                "en": "Sear the beef hard in butter and thyme, 1–2 minutes per side. Rest for 10 minutes. Deglaze the pan with red wine and stock, reduce, and whisk in cold butter."
+              },
+              {
+                "nb": "Stek brokkolinien i smør i en varm panne med sitronsaft og salt. Skjær oksen tynt mot fibrene og server med brokkolini, sjalottløk og pannesaus.",
+                "en": "Fry the broccolini in butter in a hot pan with lemon juice and salt. Slice the beef thinly against the grain and serve with broccolini, shallots and pan sauce."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/cote-de-boeuf-brokkolini-sjalottlok"
+          ],
+          "image": "cote-de-boeuf"
         },
         {
           "eyebrow": {
@@ -208,19 +849,69 @@
             "nb": "Mild og kremet blåmuggost, flytende honning og valnøtter.",
             "en": "Mild, creamy blue cheese, liquid honey and walnuts."
           },
-          "links": [
-            {
-              "slug": "2026/11/blamuggost-honning-valnott",
-              "label": {
-                "nb": "Oppskrift",
-                "en": "Recipe"
-              }
-            }
-          ],
+          "links": [],
           "wine": {
             "nb": "Søt hvit: riesling Auslese eller Sauternes (sémillon)",
             "en": "Sweet white: Riesling Auslese or Sauternes (sémillon)"
-          }
+          },
+          "id": "blamuggost",
+          "recipe": {
+            "serves": {
+              "nb": "10 tapasporsjoner",
+              "en": "Serves 10 as tapas"
+            },
+            "time": {
+              "nb": "10 minutter",
+              "en": "10 min"
+            },
+            "note": {
+              "nb": "En enkel avslutning når gjestene er mette. Velg en mild og kremet blåmuggost, så honningen får spille mot saltet.",
+              "en": "A simple ending when the guests are full. Choose a mild, creamy blue cheese, so the honey can play against the salt."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "",
+                  "en": ""
+                },
+                "items": [
+                  {
+                    "nb": "ca. 300 g mild blåmuggost (gorgonzola dolce eller Bleu d'Auvergne)",
+                    "en": "about 300 g mild blue cheese (gorgonzola dolce or Bleu d'Auvergne)"
+                  },
+                  {
+                    "nb": "3 ss flytende honning",
+                    "en": "3 tbsp liquid honey"
+                  },
+                  {
+                    "nb": "80 g valnøtter",
+                    "en": "80 g walnuts"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Ta osten ut av kjøleskapet ca. 1 time før servering.",
+                "en": "Take the cheese out of the fridge about 1 hour before serving."
+              },
+              {
+                "nb": "Rist valnøttene i en tørr panne i noen minutter til de dufter, og grovhakk dem.",
+                "en": "Toast the walnuts in a dry pan for a few minutes until fragrant, and chop them coarsely."
+              },
+              {
+                "nb": "Legg osten på et fat, og drypp honning over rett før servering.",
+                "en": "Put the cheese on a plate and drizzle with honey right before serving."
+              },
+              {
+                "nb": "Dryss over valnøttene og server med en gang.",
+                "en": "Sprinkle with the walnuts and serve at once."
+              }
+            ]
+          },
+          "blog": [
+            "2026/11/blamuggost-honning-valnott"
+          ]
         }
       ],
       "cover": "havabbor-sashimi",

@@ -92,6 +92,7 @@ def prep(lang):
 
 def prefix(depth): return '../' * depth
 def aprefix(depth): return '../' * (depth + EXTRA)
+FCANON = {}
 LINKRE = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 def LK(s, depth):
     """Escape + [tekst](slug) -> lenke til annen oppskrift."""
@@ -332,7 +333,7 @@ def page_recipe(r):
         {'@type': 'ListItem', 'position': 1, 'name': t('Oppskrifter', 'Recipes'), 'item': SITE + '/' + LANGDIR},
         {'@type': 'ListItem', 'position': 2, 'name': cat[1], 'item': f'{SITE}/{LANGDIR}kategori/{cat[0]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': r['h1']}]}
-    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article')
+    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else None))
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
@@ -472,7 +473,7 @@ def page_book(r):
     pn = ''
     pn += f'<a class="pn" href="{url("kokebok/" + prv["slug"] + ".html", depth)}"><small>{t('← Forrige i kapittelet','← Previous in the chapter')}</small><span class="serif">{E(prv["h1"])}</span></a>' if prv else '<span></span>'
     pn += f'<a class="pn right" href="{url("kokebok/" + nxt["slug"] + ".html", depth)}"><small>{t('Neste i kapittelet →','Next in the chapter →')}</small><span class="serif">{E(nxt["h1"])}</span></a>' if nxt else ''
-    h = head(f"{r['h1']} – {t('bokvisning','book view')} | {NAME}", seo['d'], path, depth, og_img=(local_img(r, 1200) or big), og_type='article', canon=f"{SITE}/{LANGDIR}{r['slug']}.html")
+    h = head(f"{r['h1']} – {t('bokvisning','book view')} | {NAME}", seo['d'], path, depth, og_img=(local_img(r, 1200) or big), og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else f"{SITE}/{LANGDIR}{r['slug']}.html"))
     return h + f'''
 <body class="kb kb-book" data-slug="{E(r['slug'])}">
 {header(depth, 'kokebok')}
@@ -526,6 +527,13 @@ def _recipe_html(rc):
     return f'''<p class="fest-rec-note">{E(rc['note'][L])}</p><div class="fest-rec-cols"><div><h3 class="serif">{t('Ingredienser', 'Ingredients')}</h3>{gs}</div><div><h3 class="serif">{t('Fremgangsmåte', 'Method')}</h3><ol>{st}</ol></div></div>'''
 
 
+def fest_canon():
+    """slug (bloggoppskrift) -> sti til tilsvarende Fest-side, så bloggsiden peker til Fest som kanonisk."""
+    out = {}
+    for _m in _fest_data()['menus']:
+        for _c in _m['courses']:
+            for _s in _c.get('blog', []): out.setdefault(_s, f'fest/{_m["id"]}/{_c["id"]}/')
+    return out
 def fest_abs(n, size):
     v = hashlib.md5((ROOT / f'src/img/{n}-{size}.jpg').read_bytes()).hexdigest()[:6]
     return f'{SITE}/img/{n}-{size}.jpg?v={v}'
@@ -741,6 +749,7 @@ for f in ['style.css', 'app.js', 'favicon.svg', 'logo.png']: shutil.copy(ROOT / 
 shutil.copytree(ROOT / 'src/img', DIST / 'img')
 for _lang in ('nb', 'en'):
     prep(_lang)
+    FCANON.clear(); FCANON.update(fest_canon())
     write('index.html', page_index())
     for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
     for r in recipes: write(r['slug'] + '.html', page_recipe(r))
@@ -756,7 +765,7 @@ prep('nb')
 if not PREVIEW:
     write('404.html', page_404())
     _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
-    rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes]
+    rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
     def entry(path, L):
         u = SITE + '/' + ('en/' if L == 'en' else '') + path
