@@ -86,12 +86,16 @@ def prep(lang):
         r['h1'], r['sub'] = (m.group(1), m.group(2)[0].upper() + m.group(2)[1:]) if m else (r['title'], '')
         r['credit'] = next((v for k, v in CREDIT.items() if k in r['slug']), '')
         r['flat'] = [i for g in r['groups'] for i in g['items']]
-        r['steps_text'] = [x for x in r['steps'] if isinstance(x, str)]
+        r['steps_text'] = [re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', x) for x in r['steps'] if isinstance(x, str)]
     by_slug = {r['slug']: r for r in recipes}
     site_order = sorted(recipes, key=lambda r: (r['published'], r['title']))
 
 def prefix(depth): return '../' * depth
 def aprefix(depth): return '../' * (depth + EXTRA)
+LINKRE = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+def LK(s, depth):
+    """Escape + [tekst](slug) -> lenke til annen oppskrift."""
+    return LINKRE.sub(lambda m: f'<a href="{url(m.group(2) + ".html", depth)}">{m.group(1)}</a>', E(s))
 def url(path, depth):
     """Relativ lenke til en sti på nettstedet. path er f.eks. '2021/04/carnitas.html' eller 'kategori/fisk-sjomat/' eller ''."""
     if path.endswith('/') or path == '': path = path + DIRIDX
@@ -336,7 +340,7 @@ def page_recipe(r):
     steps = ''; n = 0
     for s in r['steps']:
         if isinstance(s, dict): steps += f'<li class="step-head" role="presentation"><h3>{E(s["heading"])}</h3></li>'
-        else: n += 1; steps += f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(s)}</p></li>'
+        else: n += 1; steps += f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{LK(s, depth)}</p></li>'
     chips = f'<span class="chip">⏱ {E(r["time"])}</span>' + (f'<span class="chip">{E(r["servings"])}</span>' if r['servings'] else '')
     tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
     nav = ''
@@ -356,7 +360,7 @@ def page_recipe(r):
       <h1 class="serif">{E(r['h1'])}</h1>
       {f'<p class="r-sub">{E(r["sub"])}</p>' if r['sub'] else ''}
       <div class="chips">{chips}</div>
-      {f'<p class="r-note">{E(r["note"])}</p>' if r['note'] else ''}
+      {f'<p class="r-note">{LK(r["note"], depth)}</p>' if r['note'] else ''}
       <div class="tags">{tags}</div>
       <div class="r-actions no-print">
         <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ {t('Kokkemodus','Cook mode')}</button>
@@ -463,7 +467,7 @@ def page_book(r):
         if isinstance(s_, dict): steps += f'<h3 class="bk-sub">{E(s_["heading"])}</h3>'
         else:
             n += 1
-            steps += f'<p class="bk-first">{E(s_)}</p>' if n == 1 else f'<div class="bk-step"><span class="bk-n serif">{n}.</span><p>{E(s_)}</p></div>'
+            steps += f'<p class="bk-first">{LK(s_, depth)}</p>' if n == 1 else f'<div class="bk-step"><span class="bk-n serif">{n}.</span><p>{LK(s_, depth)}</p></div>'
     tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
     pn = ''
     pn += f'<a class="pn" href="{url("kokebok/" + prv["slug"] + ".html", depth)}"><small>{t('← Forrige i kapittelet','← Previous in the chapter')}</small><span class="serif">{E(prv["h1"])}</span></a>' if prv else '<span></span>'

@@ -1426,45 +1426,46 @@
       "Festmat",
       "Kjøtt"
     ],
-    "time": "4 t 30 min",
-    "minutes": 270,
-    "servings": "11 personer",
-    "note": "Benfri svinenakke har nok fett til å bli saftig og myk etter lang braisering, og kan lages dagen før. Syrlig kål og reddik skjærer gjennom fettet, og urter og peanøtter gir friskhet og sprøhet. Baoen lages for seg.",
+    "time": "3 t 45 min",
+    "minutes": 225,
+    "servings": "4 personer",
+    "note": "Benfri svinenakke har nok fett til å bli saftig og myk etter lang braisering, og kan lages dagen før. Syrlig kål og reddik skjærer gjennom fettet, og urter og peanøtter gir friskhet og sprøhet. Baoen lages for seg: se [baobrød](2026/11/bao-boller).",
     "groups": [
       {
         "name": "Svinenakke",
         "items": [
-          "2,3 kg benfri svinenakke, i 2–3 store stykker",
+          "850 g benfri svinenakke, i ett stykke",
           "Salt",
-          "2 ss nøytral olje",
-          "1–2 ss femkrydder",
-          "80 g fersk ingefær, i tykke skiver",
-          "1 hel hvitløk, delt på tvers",
-          "1 bunt vårløk, grovt kuttet",
-          "1,5 dl mørk soyasaus",
-          "1,5 dl Shaoxing-risvin",
-          "1 dl mirin",
-          "3 ss mørkt muscovadosukker",
-          "5–7 dl vann"
+          "1 ss nøytral olje",
+          "1 ss femkrydder",
+          "30 g fersk ingefær, i tykke skiver",
+          "½ hvitløk, delt på tvers",
+          "½ bunt vårløk, grovt kuttet",
+          "0,5 dl mørk soyasaus",
+          "0,5 dl Shaoxing-risvin",
+          "3 ss mirin",
+          "1 ss mørkt muscovadosukker",
+          "1 buljongterning (kylling eller grønnsaker)",
+          "3 dl vann"
         ]
       },
       {
         "name": "Syrlig kål og reddik",
         "items": [
-          "400 g spisskål, tynt strimlet",
-          "1 bunt reddiker, i tynne skiver",
-          "4 ss riseddik",
-          "Saften av 1–2 lime",
+          "150 g spisskål, tynt strimlet",
+          "½ bunt reddiker, i tynne skiver",
+          "1,5 ss riseddik",
+          "Saften av ½–1 lime",
           "1 klype flaksalt"
         ]
       },
       {
         "name": "Servering",
         "items": [
-          "22 bao-boller (egen oppskrift kommer)",
-          "1 stor bunt koriander",
-          "1 bunt mynte",
-          "100 g ristede, usaltede peanøtter, grovhakket"
+          "8 bao-boller (se oppskriften på baobrød)",
+          "½ bunt koriander",
+          "½ bunt mynte",
+          "40 g ristede, usaltede peanøtter, grovhakket"
         ]
       }
     ],
@@ -1473,13 +1474,54 @@
       "Brun kjøttet godt på alle sider i olje i en stor, tykkbunnet gryte med lokk. Ta det opp.",
       "Skru ned varmen. Rist femkrydderet i gryten i ca. 30 sekunder, og tilsett ingefær, hvitløk og vårløk. Fres i 2 minutter.",
       "Hell i risvinen og skrap løs det som har satt seg i bunnen. Tilsett soyasaus, mirin og sukker, og rør til sukkeret er løst.",
-      "Legg kjøttet tilbake og tilsett vann til det dekker ca. to tredjedeler av kjøttet. Kok opp og skum av.",
-      "Sett på lokk og la gryten stå i ovnen i 3–3,5 timer, til kjøttet gir etter uten motstand og lett kan dras fra hverandre med to gafler.",
-      "Ta kjøttet opp og dekk det med folie. Sil kraften i en kjele, skum av fettet og kok den inn i 10–15 minutter til en blank glasur som legger seg på baksiden av en skje.",
+      "Legg kjøttet tilbake. Løs opp buljongterningen i det varme vannet og hell det i, så det dekker ca. to tredjedeler av kjøttet. Kok opp og skum av.",
+      "Sett på lokk og la gryten stå i ovnen i 2,5–3 timer, til kjøttet gir etter uten motstand og lett kan dras fra hverandre med to gafler.",
+      "Ta kjøttet opp og dekk det med folie. Sil kraften i en kjele, skum av fettet og kok den inn i 10 minutter til en blank glasur som legger seg på baksiden av en skje.",
       "Bland kål, reddik, riseddik, lime og salt 20–30 minutter før servering.",
       "Riv kjøttet i grove biter og vend det i den varme glasuren. Rist peanøttene i en tørr panne til de er gylne, og plukk bladene av koriander og mynte.",
-      "Damp baoen i 6–8 minutter til den er luftig og varm. Fyll med kjøtt, kål og reddik, urter og peanøtter, og server med en gang.",
+      "Damp baoen i 6–8 minutter til den er luftig og varm. Fyll med kjøtt, kål og reddik, urter og peanøtter, og server med en gang. Oppskrift på bao: [baobrød](2026/11/bao-boller).",
       "Tips: Braiser du dagen før og lar kjøttet avkjøles i kraften, kan du ta av det stivnede fettlaget før du koker inn glasuren."
+    ]
+  },
+  {
+    "slug": "2026/11/bao-boller",
+    "published": "2026-11-28",
+    "image": "",
+    "title": "Dampede bao-boller",
+    "tags": [
+      "Asiatisk",
+      "Brød",
+      "boller"
+    ],
+    "time": "5 t 30 min",
+    "minutes": 330,
+    "servings": "18 boller",
+    "note": "Myke, luftige bao-boller som formes og etterheves på bakepapir og dampes i omganger. Perfekte til [braisert svinenakke](2026/11/bao-braisert-svinenakke).",
+    "groups": [
+      {
+        "name": "",
+        "items": [
+          "525 g hvetemel, pluss ekstra til utbaking",
+          "1½ ss finkornet sukker, pluss en klype",
+          "½ ts salt",
+          "1 ts tørrgjær",
+          "50 ml melk",
+          "200 ml vann, pluss 1 ss lunkent vann og litt ekstra ved behov",
+          "1 ss solsikkeolje, pluss ekstra til pensling",
+          "1 ss riseddik",
+          "1 ts bakepulver"
+        ]
+      }
+    ],
+    "steps": [
+      "Bland hvetemel, sukker og salt i en stor bolle. Løs opp tørrgjæren og en klype sukker i 1 ss lunkent vann, og hell det i melblandingen sammen med melk, solsikkeolje, riseddik og 200 ml vann. Elt sammen til en deig, og tilsett litt ekstra vann om nødvendig.",
+      "Elt deigen på en lett melet kjøkkenbenk i 10–15 minutter, til den er glatt og smidig. Legg den i en lett oljet bolle, dekk med et fuktig kjøkkenhåndkle og la den heve i 2 timer, eller til dobbel størrelse.",
+      "Hvelv deigen ut på en ren benkeplate og slå ut luften med knyttneven. Klem deigen flat, dryss bakepulveret jevnt over og elt i 5 minutter.",
+      "Rull deigen til en lang pølse på ca. 3 cm i tykkelse og skjær den i biter på ca. 3 cm. Du skal få 18 biter. Trill hver bit til en jevn bolle i håndflaten og la dem hvile i 2–3 minutter.",
+      "Kjevle hver bolle ut til en oval leiv på 3–4 mm. Pensle overflaten med olje, og pensle også litt olje på en spisepinne. Legg spisepinnen midt på ovalen, brett deigen over og trekk pinnen forsiktig ut.",
+      "Klipp 18 firkanter av bakepapir og legg én bao på hver. Legg dem på et stekebrett, dekk med et rent kjøkkenhåndkle og la dem etterheve på et lunt sted i 1 time og 30 minutter, eller til dobbel størrelse.",
+      "Varm opp en stor dampkoker på middels høy varme. Damp baoene i 8 minutter, til de har blåst seg opp og er luftige. Du må dampe dem i flere omganger.",
+      "Åpne hver bao forsiktig, fyll med fyll etter eget ønske og server mens de er varme."
     ]
   }
 ]
