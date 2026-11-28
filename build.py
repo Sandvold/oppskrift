@@ -312,7 +312,8 @@ def page_recipe(r):
 </body></html>'''
 
 
-ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+NUMW = ['', 'ett', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti']
 FEATURED = '2021/04/carnitas'
 def chap_of(r):
     return [c[0] for c in CATS].index(r['cat'])
@@ -335,14 +336,14 @@ def page_kokebok():
         chaps += f'''<section id="kapittel-{ROMAN[i]}" class="kb-chapter"><div class="kb-chap-head"><div><span class="kb-eyebrow">Kapittel {ROMAN[i]}</span><h2 class="serif">{E(c[1])}</h2><p>{E(c[2])}</p></div><span class="kb-count">{len(items)} oppskrifter</span></div><div class="kb-grid">{cards}</div></section>'''
     n = len(recipes)
     years = sorted({r['published'][:4] for r in recipes})
-    h = head('Kokeboken – oppskrifter samlet i fem kapitler | ' + NAME, f'Kokeboken samler {n} hjemmetestede oppskrifter i fem kapitler: fisk og sjømat, asiatisk og thai, taco, pasta og bakst. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.', 'kokebok/index.html', depth)
+    h = head(f'Kokeboken – oppskrifter samlet i {NUMW[len(CATS)]} kapitler | ' + NAME, f'Kokeboken samler {n} hjemmetestede oppskrifter i {NUMW[len(CATS)]} kapitler: ' + ', '.join(c[1].lower() for c in CATS) + '. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.', 'kokebok/index.html', depth)
     return h + f'''
 <body class="kb kb-index">
 {header(depth, 'kokebok')}
 <main>
 <div class="kb-mast"><div class="wrap">
   <div class="kb-strip"><span class="kb-strong">{n} utvalgte oppskrifter · Samlet utgave</span><span>{NAME} – kokebok</span><span>{years[0]} – {years[-1]}</span></div>
-  <div class="kb-title"><h1 class="serif">Kokeboken</h1><p class="serif">En kuratert samling av hverdagsfavoritter, langtidskokte klassikere og hjemmebakst, ordnet i fem kapitler.</p></div>
+  <div class="kb-title"><h1 class="serif">Kokeboken</h1><p class="serif">En kuratert samling av hverdagsfavoritter, langtidskokte klassikere og hjemmebakst, ordnet i {NUMW[len(CATS)]} kapitler.</p></div>
   <nav class="kb-jump" aria-label="Kapitler">{jump}</nav>
 </div></div>
 <div class="wrap kb-main">
