@@ -1981,7 +1981,8 @@
                 "en": "Add the radish slices and dill. Serve immediately."
               }
             ]
-          }
+          },
+          "image": "m3-kveite-crudo"
         },
         {
           "id": "kveite-sandefjordsmor",
@@ -2099,7 +2100,8 @@
                 "en": "Serve the halibut with the sauce around it."
               }
             ]
-          }
+          },
+          "image": "m3-kveite-sandefjordsmor"
         },
         {
           "id": "tomatconsomme",
@@ -2229,7 +2231,8 @@
                 "en": "Place the diced tomato in chilled bowls, pour the consommé over and add a few drops of oil."
               }
             ]
-          }
+          },
+          "image": "m3-tomatconsomme"
         },
         {
           "id": "bao-hoyrygg",
@@ -2411,7 +2414,8 @@
                 "en": "Slice the pork loin thinly. Fill the bao with hoisin, meat, cucumber, spring onion and coriander."
               }
             ]
-          }
+          },
+          "image": "m3-bao-hoyrygg"
         },
         {
           "id": "mont-dor",
@@ -2509,7 +2513,8 @@
                 "en": "Serve immediately, with warm potatoes, toasted bread and cornichons."
               }
             ]
-          }
+          },
+          "image": "m3-mont-dor"
         },
         {
           "id": "entrecote-kamskjell",
@@ -2631,7 +2636,8 @@
                 "en": "Slice the meat. Serve with the scallops and brown butter over."
               }
             ]
-          }
+          },
+          "image": "m3-entrecote-kamskjell"
         },
         {
           "id": "ost",
@@ -2717,7 +2723,8 @@
                 "en": "Arrange the cheese on a board with honey, nuts, fruit and bread."
               }
             ]
-          }
+          },
+          "image": "m3-ost"
         }
       ]
     }
