@@ -174,14 +174,14 @@
   "t": "Syltet rødløk – rask og enkel",
   "d": "Syltet rødløk av eplecidereddik, sukker og salt. Klar etter en time og god på taco, burgere og salater."
  },
- "2026/11/kveite-sashimi-grapefrukt-pasjonsfrukt": {
-  "t": "Kveite-sashimi med grapefrukt og pasjonsfrukt",
-  "d": "Tynne skiver rå kveite med grapefrukt, pasjonsfrukt, chili, olivenolje og flaksalt. Ferdig på 20 minutter, og fungerer med annen fast hvit fisk.",
-  "y": "10 tapasporsjoner"
- },
  "2026/11/jordskokkpure": {
   "t": "Jordskokkpuré med pastinakk",
   "d": "Silkemyk puré av jordskokk og pastinakk kokt i melk og vann, blendet med smør. God til secreto, oksekjøtt og stekt sopp.",
+  "y": "10 tapasporsjoner"
+ },
+ "2026/11/havabbor-sashimi-soya-ingefaer-lime": {
+  "t": "Sashimi av havabbor med soya, ingefær og lime",
+  "d": "Tynne skiver rå havabbor med lys soya, lime, ingefær og vårløk. Ferdig på 25 minutter, og fungerer med annen fast hvit fisk som kveite.",
   "y": "10 tapasporsjoner"
  }
 }

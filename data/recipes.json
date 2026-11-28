@@ -1026,42 +1026,6 @@
   ]
  },
  {
-  "slug": "2026/11/kveite-sashimi-grapefrukt-pasjonsfrukt",
-  "title": "Kveite-sashimi med grapefrukt og pasjonsfrukt (eller annen fast hvit fisk)",
-  "published": "2026-11-21",
-  "tags": [
-   "Fisk",
-   "Sashimi",
-   "Kveite",
-   "Tapas"
-  ],
-  "image": "",
-  "time": "20 min",
-  "minutes": 20,
-  "servings": "10 tapasporsjoner",
-  "note": "Fisken spises rå og må være helt fersk. Syren fra grapefrukt og pasjonsfrukt trekker i fisken, så den kommer på rett før servering.",
-  "groups": [
-   {
-    "name": "",
-    "items": [
-     "300 g kveitefilet, uten skinn og bein (eller annen fast hvit fisk, f.eks. havabbor eller dorade)",
-     "2 grapefrukt",
-     "4 pasjonsfrukt",
-     "1 rød chili",
-     "Olivenolje",
-     "Flaksalt"
-    ]
-   }
-  ],
-  "steps": [
-   "Hold fisken kald hele tiden. Kjøp den fersk og si at den skal spises rå.",
-   "Fileter grapefruktene: skjær av skallet og all hvit hinne, og skjær ut båtene mellom hinnene.",
-   "Skrap ut kjernene fra pasjonsfruktene i en skål. Skjær chilien i tynne ringer.",
-   "Skjær fisken i tynne skiver på tvers, ca. 4–5 mm, og legg dem på et kaldt fat. Hvis den må vente, dekk med plastfolie tett mot fisken og sett den kaldt.",
-   "Rett før servering: legg grapefruktbåtene mellom fiskeskivene, og fordel pasjonsfrukt og chili over. Drypp på olivenolje og dryss over flaksalt."
-  ]
- },
- {
   "slug": "2026/11/jordskokkpure",
   "title": "Jordskokkpuré (med pastinakk)",
   "published": "2026-11-21",
@@ -1096,6 +1060,53 @@
    "Hell av det meste av væsken, og ta vare på litt hvis puréen blir for tykk.",
    "Blend fint sammen med 100 g smør. Tynn ut med litt av kokevæsken om nødvendig.",
    "Smak til med salt og et sitronsprut. Server varm."
+  ]
+ },
+ {
+  "slug": "2026/11/havabbor-sashimi-soya-ingefaer-lime",
+  "title": "Sashimi av havabbor med soya, ingefær og lime (eller annen fast hvit fisk)",
+  "published": "2026-11-21",
+  "tags": [
+   "Fisk",
+   "Sashimi",
+   "Havabbor",
+   "Tapas"
+  ],
+  "image": "",
+  "time": "25 min",
+  "minutes": 25,
+  "servings": "10 tapasporsjoner",
+  "note": "Fisken spises rå og må være helt fersk. Passer også med kveite, dorade, breiflabb eller sjøørret. Soyadressingen kommer på rett før servering.",
+  "groups": [
+   {
+    "name": "Fisk",
+    "items": [
+     "ca. 400 g filet av havabbor, uten skinn og bein (eller kveite, dorade eller annen fast hvit fisk)"
+    ]
+   },
+   {
+    "name": "Soyadressing",
+    "items": [
+     "4 ss lys soya",
+     "Saften av 1 lime (eller yuzu)",
+     "1 ss revet fersk ingefær"
+    ]
+   },
+   {
+    "name": "Til servering",
+    "items": [
+     "2 vårløk, tynt skåret",
+     "En bit fersk ingefær, i fine strimler",
+     "1 rød chili, i tynne ringer",
+     "Lime i båter"
+    ]
+   }
+  ],
+  "steps": [
+   "Si til fiskehandleren at fisken skal spises rå. Sløy og filetér, og dra av skinnet. Hold filetene kalde hele tiden.",
+   "Bland soya, limesaft og revet ingefær til dressingen.",
+   "Skjær fisken tynt på skrå, ca. 4–5 mm, og legg skivene på et kaldt fat. Hvis den må vente, dekk med plastfolie tett mot fisken og sett den kaldt.",
+   "Rett før servering: dryp soyadressingen over, og dryss på vårløk, ingefærstrimler og chili. Server med limebåter ved siden av."
   ]
  }
 ]
