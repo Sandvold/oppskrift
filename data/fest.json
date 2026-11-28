@@ -194,7 +194,8 @@
       }
      ]
     }
-   ]
+   ],
+   "cover": "havabbor-sashimi"
   },
   {
    "id": "moderne-kjokken",
@@ -370,7 +371,9 @@
         "en": "Brush the blini with teriyaki, add a dollop of crème fraîche and top with yuzu caviar right before serving."
        }
       ]
-     }
+     },
+     "id": "blini",
+     "image": "m7-blini"
     },
     {
      "eyebrow": {
@@ -443,7 +446,9 @@
         "en": "Right before serving: scatter over the fennel and fronds, grate over a little lemon zest, drizzle with lemon juice and olive oil, and finish with flaky salt and pepper."
        }
       ]
-     }
+     },
+     "id": "carpaccio",
+     "image": "m7-carpaccio"
     },
     {
      "eyebrow": {
@@ -469,8 +474,8 @@
        "en": "1 hour"
       },
       "note": {
-       "nb": "Maisskummet lages i en espumaflaske og holdes varmt i vannbad. Currysausen og maispureen kan lages dagen før.",
-       "en": "The corn foam is made in a siphon and kept warm in a water bath. The curry sauce and corn purée can be made the day before."
+       "nb": "Maisskummet lages i en espumaflaske og holdes varmt i vannbad. Currysausen kan lages dagen før.",
+       "en": "The corn foam is made in a siphon and kept warm in a water bath. The curry sauce can be made the day before."
       },
       "groups": [
        {
@@ -576,7 +581,9 @@
         "en": "To serve: curry in the bottom, foam on top and the quail breast alongside."
        }
       ]
-     }
+     },
+     "id": "vaktel",
+     "image": "m7-vaktel"
     },
     {
      "eyebrow": {
@@ -665,7 +672,9 @@
         "en": "Serve with lime wedges."
        }
       ]
-     }
+     },
+     "id": "sjokreps",
+     "image": "m7-sjokreps"
     },
     {
      "eyebrow": {
@@ -754,7 +763,9 @@
         "en": "Pour the soup into warm cups and top with a crouton."
        }
       ]
-     }
+     },
+     "id": "loksuppe",
+     "image": "m7-loksuppe"
     },
     {
      "eyebrow": {
@@ -879,7 +890,9 @@
         "en": "Cut the racks into chops and lay them on the asparagus, with the mint salad alongside."
        }
       ]
-     }
+     },
+     "id": "lam",
+     "image": "m7-lam"
     },
     {
      "eyebrow": {
@@ -980,9 +993,12 @@
         "en": "Slice thinly against the grain and serve with the jus."
        }
       ]
-     }
+     },
+     "id": "okse",
+     "image": "m7-okse"
     }
-   ]
+   ],
+   "cover": "m7-lam"
   }
  ]
 }
