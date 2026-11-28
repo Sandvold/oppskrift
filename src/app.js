@@ -58,8 +58,8 @@
     var arr = cards.slice();
     if (st.sort === 'alpha') arr.sort(function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, EN ? 'en' : 'nb'); });
     else if (st.sort === 'quickest') arr.sort(function (a, b) { return a.dataset.min - b.dataset.min; });
-    else if (st.sort === 'newest') arr.sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); });
-    else arr.sort(function (a, b) { return a.dataset.date.localeCompare(b.dataset.date) || a.dataset.title.localeCompare(b.dataset.title, EN ? 'en' : 'nb'); });
+    else if (st.sort === 'oldest') arr.sort(function (a, b) { return b.dataset.ord - a.dataset.ord; });
+    else arr.sort(function (a, b) { return a.dataset.ord - b.dataset.ord; });
     arr.forEach(function (c) { grid.appendChild(c); });
     $('#counter').textContent = L('Viser ' + n + ' av ' + cards.length + ' oppskrifter', 'Showing ' + n + ' of ' + cards.length + ' recipes');
     var any = st.q || st.cat !== 'all' || st.quick || st.fav;

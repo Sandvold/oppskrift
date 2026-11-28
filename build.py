@@ -67,10 +67,10 @@ CREDIT = {'laks-med': 'Foto: BBC', 'ishavsrye': 'Foto: Food Network'}
 
 RAW = json.load(open(ROOT / 'data/recipes.json'))
 EN = json.load(open(ROOT / 'data/en.json', encoding='utf-8'))
-recipes = []; by_slug = {}; site_order = []
+recipes = []; by_slug = {}; site_order = []; new_first = []
 def prep(lang):
     """Setter globale data (oppskrifter, SEO, kategorier) for valgt språk."""
-    global LANG, EXTRA, LANGDIR, NAME, recipes, by_slug, site_order, SEO, CATS, CATMAP
+    global LANG, EXTRA, LANGDIR, NAME, recipes, by_slug, site_order, new_first, SEO, CATS, CATMAP
     LANG = lang; EXTRA = 1 if lang == 'en' else 0; LANGDIR = 'en/' if lang == 'en' else ''
     NAME = 'Recipes' if lang == 'en' else 'Oppskrift'
     CATS = CATS_EN if lang == 'en' else CATS_NB; CATMAP = {c[0]: c for c in CATS}
@@ -89,6 +89,7 @@ def prep(lang):
         r['steps_text'] = [re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', x) for x in r['steps'] if isinstance(x, str)]
     by_slug = {r['slug']: r for r in recipes}
     site_order = sorted(recipes, key=lambda r: (r['published'], r['title']))
+    new_first = sorted(reversed(recipes), key=lambda r: r['published'], reverse=True)  # nyeste først (ved lik dato: sist lagt til først)
 
 def prefix(depth): return '../' * depth
 def aprefix(depth): return '../' * (depth + EXTRA)
@@ -230,7 +231,7 @@ def card(r, depth):
     prev = ', '.join(r['flat'][:3]) + (' …' if len(r['flat']) > 3 else '')
     search = ' '.join([r['title'], ' '.join(r['tags']), ' '.join(CATMAP[x][1] for x in r['cats']), ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
     im = local_img(r, 640, depth) or img_url(r['image'], 640)
-    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
+    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-ord="{new_first.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
   <div class="card-img img-box"><img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="{t('Lagre','Save')} {E(r['title'])} {t('i favoritter','to favorites')}">{fav_svg()}</button>
   <div class="card-body">
@@ -269,7 +270,7 @@ def page_index():
         <button type="button" class="btn btn-outline" id="quick" aria-pressed="false">⚡ {t('Under 30 min','Under 30 min')}</button>
         <button type="button" class="btn btn-outline" id="onlyFav" aria-pressed="false"><span class="heart">♥</span> {t('Kun favoritter','Favorites only')}</button>
         <label class="sr" for="sort">{t('Sorter','Sort')}</label>
-        <select id="sort" class="select"><option value="default">{t('Standard rekkefølge','Default order')}</option><option value="alpha">{t('Alfabetisk (A–Å)','Alphabetical (A–Z)')}</option><option value="quickest">{t('Raskest først','Quickest first')}</option><option value="newest">{t('Nyeste først','Newest first')}</option></select>
+        <select id="sort" class="select"><option value="default">{t('Nyeste først','Newest first')}</option><option value="oldest">{t('Eldste først','Oldest first')}</option><option value="alpha">{t('Alfabetisk (A–Å)','Alphabetical (A–Z)')}</option><option value="quickest">{t('Raskest først','Quickest first')}</option></select>
       </div>
     </div>
     <div class="pills no-print" id="pills" role="group" aria-label="{t('Kjøkken','Cuisine')}">{pills}</div>
@@ -278,7 +279,7 @@ def page_index():
 <section class="wrap results" id="oppskrifter">
   <div class="results-bar"><p id="counter" aria-live="polite">{t(f'Viser {n} av {n} oppskrifter', f'Showing {n} of {n} recipes')}</p><button type="button" class="link-btn" id="reset" hidden>{t('Nullstill alle filtre','Reset all filters')}</button></div>
   <div class="grid" id="grid">
-{chr(10).join(card(r, depth) for r in site_order)}
+{chr(10).join(card(r, depth) for r in new_first)}
   </div>
   <div class="empty" id="empty" hidden><h2 class="serif">{t('Ingen oppskrifter funnet','No recipes found')}</h2><p>{t('Prøv å fjerne et filter eller søke på en annen ingrediens.','Try removing a filter or searching for a different ingredient.')}</p><button type="button" class="btn btn-primary" id="empty-reset">{t(f'Vis alle {n} oppskrifter', f'Show all {n} recipes')}</button></div>
   <p class="intro-bottom">{t('Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.','Here you will find everyday recipes for fish and seafood, Thai and Asian food, tacos and Mexican, pasta and Italian, plus homemade bread and dessert. Every recipe has a cooking time, quantities you can scale and a method you can tick off as you go.')}</p>
@@ -294,7 +295,7 @@ def page_index():
 
 def page_category(c):
     depth = 2; slug, name, intro = c
-    items = [r for r in site_order if slug in r['cats']]
+    items = [r for r in new_first if slug in r['cats']]
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name + ' – ' + NAME, 'url': f'{SITE}/{LANGDIR}kategori/{slug}/',
           'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f"{SITE}/{LANGDIR}{r['slug']}.html"} for r in items]}
     h = head(f"{name} – {t('oppskrifter','recipes')} | {NAME}", f"{intro} {len(items)} {t('oppskrifter','recipes')}.", f'kategori/{slug}/index.html', depth,
