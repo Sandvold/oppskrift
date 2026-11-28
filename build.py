@@ -361,6 +361,13 @@ if not PREVIEW:
     for r in recipes:
         for t in r['tags']: labels.setdefault(t, {}).setdefault(r['cat'], 0); labels[t][r['cat']] += 1
     red = ''.join(f'Redirect 301 /search/label/{t} /kategori/{max(v, key=v.get)}/\n' for t, v in sorted(labels.items()))
+    # GitHub Pages: ingen .htaccess, så gamle Blogger-adresser får små videresendingssider
+    (DIST / 'CNAME').write_text('oppskrift.sandvold.as\n')
+    def redirect_page(to):
+        full = SITE + to
+        return f'<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>Flyttet</title><meta name="robots" content="noindex"><link rel="canonical" href="{full}"><meta http-equiv="refresh" content="0; url={full}"></head><body><p>Siden har flyttet: <a href="{full}">{full}</a></p><script>location.replace({json.dumps(full)})</script></body></html>'
+    for t, v in labels.items(): write(f'search/label/{t}.html', redirect_page(f'/kategori/{max(v, key=v.get)}/'))
+    write('search/label.html', redirect_page('/'))
     write('.htaccess', f'''# Genereres av build.py
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
