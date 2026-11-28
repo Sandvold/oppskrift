@@ -165,7 +165,7 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
     if not PREVIEW and path != '404.html':
         redir = ("<script>(function(){try{var d=document.documentElement,en=d.lang==='en',s=localStorage.getItem('oppskrift_lang'),U={en:%s,nb:%s};"
                  "if(s==='en'||s==='nb'){if((s==='en')!==en)location.replace(U[s]+location.hash);return;}"
-                 "if(en||/bot|crawl|spider|slurp|lighthouse|mediapartners|adsbot|preview|headless/i.test(navigator.userAgent))return;"
+                 "if(en||/bot|crawl|spider|slurp|lighthouse|mediapartners|adsbot|preview|headless|google|inspection|facebookexternalhit|bing|yandex|duckduck|baidu|pinterest/i.test(navigator.userAgent))return;"
                  "var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
                  "if(l&&!/^(nb|nn|no)(-|$)/.test(l))location.replace(U.en+location.hash);}catch(e){}})();</script>\n") % (json.dumps(pub('en')), json.dumps(pub('nb')))
     return f'''<!doctype html>
