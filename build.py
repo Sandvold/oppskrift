@@ -49,6 +49,11 @@ def url(path, depth):
 def img_url(u, size):
     if not u: return ''
     return re.sub(r'/(s\d+|w\d+-h\d+)/([^/]+)$', r'/s%d/\2' % size, u) if 'googleusercontent' in u else u
+LOCAL = json.loads((ROOT / 'data/images.json').read_text(encoding='utf-8'))
+def local_img(r, size, depth=None):
+    n = LOCAL.get(r['slug'])
+    if not n: return None
+    return (SITE + '/' if depth is None else '../' * depth) + f'img/{n}-{size}.jpg'
 def iso_dur(mn): h, m = divmod(mn, 60); return 'PT' + (f'{h}H' if h else '') + (f'{m}M' if m else ('' if h else '0M'))
 def fav_svg(): return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
 ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>'
@@ -137,7 +142,7 @@ def card(r, depth):
     link = url(r['slug'] + '.html', depth)
     prev = ', '.join(r['flat'][:3]) + (' …' if len(r['flat']) > 3 else '')
     search = ' '.join([r['title'], ' '.join(r['tags']), CATMAP[r['cat']][1], ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
-    im = img_url(r['image'], 640)
+    im = local_img(r, 640, depth) or img_url(r['image'], 640)
     return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-min="{r['minutes']}" data-date="{r['published']}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
   <div class="card-img img-box"><img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="Lagre {E(r['title'])} i favoritter">{fav_svg()}</button>
@@ -227,20 +232,21 @@ def page_recipe(r):
     same = [x for x in site_order if x['cat'] == r['cat']]
     i = same.index(r); prv = same[i - 1] if i > 0 else None; nxt = same[i + 1] if i < len(same) - 1 else None
     related = [x for x in same if x is not r][:3]
-    big = img_url(r['image'], 1000)
+    big = local_img(r, 1200, depth) or img_url(r['image'], 1000)
+    bigabs = local_img(r, 1200) or big
     seo = SEO[r['slug']]; desc = seo['d']
     if seo.get('y') and not r['servings']: r['servings'] = seo['y']
     ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['title'], 'datePublished': r['published'], 'inLanguage': 'nb',
           'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': cat[1],
           'keywords': ', '.join(r['tags']), 'recipeIngredient': r['flat'],
           'recipeInstructions': [{'@type': 'HowToStep', 'text': s} for s in r['steps_text']]}
-    if big: ld['image'] = [big]
+    if bigabs: ld['image'] = [bigabs]
     if r['servings']: ld['recipeYield'] = r['servings']
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Oppskrifter', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': cat[1], 'item': f'{SITE}/kategori/{cat[0]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': r['h1']}]}
-    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>', og_img=big, og_type='article')
+    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article')
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
@@ -262,7 +268,7 @@ def page_recipe(r):
   <nav class="crumbs no-print" aria-label="Brødsmulesti"><a href="{url('', depth)}">Oppskrifter</a><span>/</span><a href="{url('kategori/' + cat[0] + '/', depth)}">{E(cat[1])}</a><span>/</span><span>{E(r['h1'])}</span></nav>
   <article>
   <div class="r-top">
-    <figure class="r-img img-box">{f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''}{f'<figcaption>{E(r["credit"])}</figcaption>' if r['credit'] else ''}</figure>
+    <figure class="r-img img-box">{f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''}{f'<figcaption>{E(r["credit"])}</figcaption>' if r['credit'] and r['slug'] not in LOCAL else ''}</figure>
     <div class="r-head">
       <a class="cat-pill" href="{url('kategori/' + cat[0] + '/', depth)}">{E(cat[1])}</a>
       <h1 class="serif">{E(r['h1'])}</h1>
@@ -333,6 +339,7 @@ def write(path, content):
 if DIST.exists(): shutil.rmtree(DIST)
 DIST.mkdir()
 for f in ['style.css', 'app.js', 'favicon.svg', 'logo.png']: shutil.copy(ROOT / 'src' / f, DIST / f)
+shutil.copytree(ROOT / 'src/img', DIST / 'img')
 write('index.html', page_index())
 for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
 for r in recipes: write(r['slug'] + '.html', page_recipe(r))
