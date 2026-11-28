@@ -18,7 +18,6 @@ CATS = [
  ('asiatisk-thai', 'Asiatisk & Thai', 'Raske, aromatiske hverdagsretter med lime, chili, fiskesaus og friske urter, klare på 10 til 30 minutter.'),
  ('meksikansk-taco', 'Meksikansk & taco', 'Alt til et komplett tacobord: langtidskokt carnitas, grillet maissalat, syrlig kål og fersk pico de gallo.'),
  ('italiensk-pasta', 'Italiensk & pasta', 'Hjemmelaget pasta, fersk pizzasaus, sprø pizzabunn, reker i hvitløkssmør og klassisk kylling cacciatore.'),
- ('kylling-tilbehor', 'Kylling & tilbehør', 'Kylling fra grillen og ovnen, og tilbehøret som gjør middagen komplett: potetmos, potetsalat og ovnsstekte eller grillede grønnsaker.'),
  ('bakst-dessert', 'Bakst & dessert', 'Luftige pitabrød, sprø baguetter, saftige kanelboller med kremostglasur og mørk, konfektaktig brownie.'),
 ]
 CATMAP = {c[0]: c for c in CATS}
@@ -28,7 +27,6 @@ def classify(tags):
     if any(t in l for t in ['thai', 'asiatisk']): return 'asiatisk-thai'
     if any(t in l for t in ['meksikansk', 'taco']): return 'meksikansk-taco'
     if any(t in l for t in ['italiensk', 'pasta']): return 'italiensk-pasta'
-    if any(t in l for t in ['hverdag', 'kylling']): return 'kylling-tilbehor'
     return 'bakst-dessert'
 CREDIT = {'laks-med': 'Foto: BBC', 'ishavsrye': 'Foto: Food Network'}
 
