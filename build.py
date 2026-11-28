@@ -502,27 +502,58 @@ def page_book(r):
 <script src="{aprefix(depth)}app.js" defer></script>
 </body></html>'''
 
+def _fest_data(): return json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
+
+def _recipe_html(rc):
+    L = LANG
+    gs = ''
+    for g in rc['groups']:
+        nm = g['name'][L]
+        gs += (f'<h4>{E(nm)}</h4>' if nm else '') + '<ul>' + ''.join(f'<li>{E(i[L])}</li>' for i in g['items']) + '</ul>'
+    st = ''.join(f'<li>{E(x[L])}</li>' for x in rc['steps'])
+    return f'''<details class="fest-rec"><summary>{t('Oppskrift', 'Recipe')} · {E(rc['serves'][L])} · {E(rc['time'][L])}</summary>
+<div class="fest-rec-in"><p class="fest-rec-note">{E(rc['note'][L])}</p><div class="fest-rec-cols"><div><h3 class="serif">{t('Ingredienser', 'Ingredients')}</h3>{gs}</div><div><h3 class="serif">{t('Fremgangsmåte', 'Method')}</h3><ol>{st}</ol></div></div></div></details>'''
+
 def page_fest():
+    """Oversikt over festmenyene."""
     depth = 1
-    F = json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
-    secs = ''
+    F = _fest_data()
+    cards = ''
     for m in F['menus']:
-        items = ''
-        for i, c in enumerate(m['courses'], 1):
-            rs = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]
-            im = next((local_img(r, 1200, depth) for r in rs if local_img(r, 1200, depth)), None)
-            pic = f'<a class="fest-pic img-box" href="{url(rs[0]["slug"] + ".html", depth)}" tabindex="-1" aria-hidden="true"><img src="{E(im)}" alt="" loading="lazy"></a>' if im and rs else ''
-            lk = ''.join(f'<a href="{url(l["slug"] + ".html", depth)}">{E(l["label"][LANG])}</a>' for l in c['links'] if l['slug'] in by_slug)
-            items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1]}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p><div class="fest-links">{lk}</div></div></li>'
-        secs += f'''<section class="fest-menu">
-  <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])} · {E(m["date"][LANG])}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
-  <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p></div>
-</section>'''
-    h = head(t('Fest – ', 'Feast – ') + F['menus'][0]['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter, med oppskrifter.', 'A seven-course feast menu, with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+        dt = m['date'][LANG]
+        cards += f'<a class="fest-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-kicker-d">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h2 class="serif">{E(m["title"][LANG])}</h2><p>{E(m["intro"][LANG])}</p><span class="fest-go">{t("Se menyen", "See the menu")} →</span></a>'
+    h = head(t('Fest – menyer | ', 'Feast – menus | ') + NAME, t('Festmenyer med oppskrifter.', 'Feast menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
-<main>{secs}</main>
+<main>
+  <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{t('Menyer til de store middagene', 'Menus for the big dinners')}</span><h1 class="serif">{t('Fest', 'Feast')}</h1><span class="fest-orn" aria-hidden="true"></span></div></div>
+  <div class="wrap fest-wrap"><div class="fest-cards">{cards}</div></div>
+</main>
+{footer(depth)}
+<script src="{aprefix(depth)}app.js" defer></script>
+</body></html>'''
+
+def page_fest_menu(m):
+    depth = 2
+    items = ''
+    for i, c in enumerate(m['courses'], 1):
+        rs = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]
+        im = next((local_img(r, 1200, depth) for r in rs if local_img(r, 1200, depth)), None)
+        pic = f'<a class="fest-pic img-box" href="{url(rs[0]["slug"] + ".html", depth)}" tabindex="-1" aria-hidden="true"><img src="{E(im)}" alt="" loading="lazy"></a>' if im and rs else ''
+        lk = ''.join(f'<a href="{url(l["slug"] + ".html", depth)}">{E(l["label"][LANG])}</a>' for l in c['links'] if l['slug'] in by_slug)
+        rec = _recipe_html(c['recipe']) if c.get('recipe') else ''
+        items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1]}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p><div class="fest-links">{lk}</div>{rec}</div></li>'
+    dt = m['date'][LANG]
+    sec = f'''<section class="fest-menu">
+  <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
+  <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
+</section>'''
+    h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+    return h + f'''
+<body class="kb">
+{header(depth, 'fest')}
+<main>{sec}</main>
 {footer(depth)}
 <script src="{aprefix(depth)}app.js" defer></script>
 </body></html>'''
@@ -586,6 +617,7 @@ for _lang in ('nb', 'en'):
     write('personvern/index.html', page_privacy())
     write('kokebok/index.html', page_kokebok())
     write('fest/index.html', page_fest())
+    for _m in _fest_data()['menus']: write(f'fest/{_m["id"]}/index.html', page_fest_menu(_m))
     for r in recipes: write('kokebok/' + r['slug'] + '.html', page_book(r))
 prep('nb')
 if not PREVIEW:

@@ -239,3 +239,22 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .fest-links a:hover{background:var(--forest);color:#fff}
 .fest-end{text-align:center;font-style:italic;font-size:26px;color:var(--terra-d);margin:36px 0 0}
 @media (min-width:900px){.fest-course.has-pic{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;text-align:left}.fest-course.has-pic:nth-child(even) .fest-pic{order:2}.fest-course.has-pic .fest-pic{margin:0}.fest-course.has-pic p{margin:0}.fest-course.has-pic .fest-links{justify-content:flex-start}.fest-wrap{max-width:980px}}
+.fest-cards{display:grid;gap:22px;max-width:760px;margin:0 auto}
+.fest-card{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:36px 34px;text-align:center;transition:transform .25s,box-shadow .25s}
+.fest-card:hover{transform:translateY(-3px);box-shadow:0 20px 44px -26px rgba(30,29,27,.5)}
+.fest-kicker-d{display:block;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fest-card h2{font-size:clamp(30px,5vw,44px);font-style:italic;font-weight:500;margin:0 0 10px}
+.fest-card p{color:var(--muted);margin:0 auto 14px;max-width:520px}
+.fest-go{font-weight:700;font-size:14px;color:var(--terra-d)}
+.fest-back{text-align:center;margin-top:28px;font-weight:700}
+.fest-rec{margin-top:18px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.fest-rec summary{cursor:pointer;list-style:none;padding:13px 18px;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--forest)}
+.fest-rec summary::-webkit-details-marker{display:none}
+.fest-rec summary::after{content:'+';float:right;font-size:18px;line-height:1}
+.fest-rec[open] summary::after{content:'–'}
+.fest-rec-in{padding:4px 20px 22px;border-top:1px solid var(--line)}
+.fest-rec-note{color:var(--muted);font-size:14.5px;margin:14px 0 18px!important;max-width:none!important}
+.fest-rec-cols{display:grid;gap:26px}
+.fest-rec h3{font-size:18px;margin:0 0 8px}.fest-rec h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.fest-rec ul,.fest-rec ol{margin:0;padding-left:20px;font-size:15px;line-height:1.6}.fest-rec li{margin-bottom:6px}
+@media (min-width:760px){.fest-rec-cols{grid-template-columns:5fr 7fr}}
