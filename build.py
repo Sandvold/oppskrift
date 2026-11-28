@@ -18,6 +18,7 @@ CATS = [
  ('asiatisk-thai', 'Asiatisk & Thai', 'Raske, aromatiske hverdagsretter med lime, chili, fiskesaus og friske urter, klare på 10 til 30 minutter.'),
  ('meksikansk-taco', 'Meksikansk & taco', 'Alt til et komplett tacobord: langtidskokt carnitas, grillet maissalat, syrlig kål og fersk pico de gallo.'),
  ('italiensk-pasta', 'Italiensk & pasta', 'Hjemmelaget pasta, fersk pizzasaus, sprø pizzabunn, reker i hvitløkssmør og klassisk kylling cacciatore.'),
+ ('kylling-tilbehor', 'Kylling & tilbehør', 'Kylling fra grillen og ovnen, og tilbehøret som gjør middagen komplett: potetmos, potetsalat og ovnsstekte eller grillede grønnsaker.'),
  ('bakst-dessert', 'Bakst & dessert', 'Luftige pitabrød, sprø baguetter, saftige kanelboller med kremostglasur og mørk, konfektaktig brownie.'),
 ]
 CATMAP = {c[0]: c for c in CATS}
@@ -27,6 +28,7 @@ def classify(tags):
     if any(t in l for t in ['thai', 'asiatisk']): return 'asiatisk-thai'
     if any(t in l for t in ['meksikansk', 'taco']): return 'meksikansk-taco'
     if any(t in l for t in ['italiensk', 'pasta']): return 'italiensk-pasta'
+    if any(t in l for t in ['hverdag', 'kylling']): return 'kylling-tilbehor'
     return 'bakst-dessert'
 CREDIT = {'laks-med': 'Foto: BBC', 'ishavsrye': 'Foto: Food Network'}
 
@@ -159,7 +161,7 @@ def page_index():
     n = len(recipes)
     pills = '<button type="button" class="pill active" data-cat="all">Alle <span>%d</span></button>' % n + ''.join(
         f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if r["cat"] == c[0])}</span></button>' for c in CATS)
-    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{['I','II','III','IV','V'][i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if r["cat"] == c[0])} oppskrifter →</span></a>''' for i, c in enumerate(CATS))
+    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{['I','II','III','IV','V','VI'][i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if r["cat"] == c[0])} oppskrifter →</span></a>''' for i, c in enumerate(CATS))
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': 'nb',
           'description': 'Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'author': {'@type': 'Person', 'name': AUTHOR}}
     h = head('Oppskrifter: fisk, taco, thai og pasta – testet hjemme | Oppskrift', 'Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'index.html', depth,
