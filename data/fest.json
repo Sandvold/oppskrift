@@ -1,8 +1,8 @@
 {
  "menus": [
   {
-   "id": "arvegods",
-   "title": {"nb": "Arvegods", "en": "Heirloom"},
+   "id": "elegant-tapas",
+   "title": {"nb": "Elegant tapas", "en": "Elegant tapas"},
    "kicker": {"nb": "Syv retter", "en": "Seven courses"},
    "date": {"nb": "21. november 2026", "en": "21 November 2026"},
    "intro": {"nb": "Fra rå fisk og modne skinker til oksen, og til slutt en ost med honning. Få råvarer, ingen hast, og mye som er gjort i forkant.", "en": "From raw fish and cured hams to the beef, and a cheese with honey to finish. A few good ingredients, no rush, and most of it done ahead."},
