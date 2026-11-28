@@ -319,3 +319,8 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .fc-big{grid-column:span 2;grid-row:span 2}
 .fc-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .fest-card:hover .fc-cell img{transform:scale(1.06)}
+.fest-more-menus{background:var(--cream);border-top:1px solid var(--line);padding:56px 0 48px}
+.fest-more-menus h2{text-align:center;font-size:clamp(26px,4vw,36px);font-style:italic;font-weight:500;margin:0 0 26px}
+.fest-more-menus .fest-cards{max-width:520px;margin:0 auto}
+.fest-more-menus .fest-back{margin-top:30px}
+.th-modern .fest-more-menus h2{font-family:var(--mg);font-style:normal;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(20px,3vw,26px)}

@@ -518,23 +518,24 @@ def _recipe_html(rc):
     st = ''.join(f'<li>{E(x[L])}</li>' for x in rc['steps'])
     return f'''<p class="fest-rec-note">{E(rc['note'][L])}</p><div class="fest-rec-cols"><div><h3 class="serif">{t('Ingredienser', 'Ingredients')}</h3>{gs}</div><div><h3 class="serif">{t('Fremgangsmåte', 'Method')}</h3><ol>{st}</ol></div></div>'''
 
+def _fest_card(m, depth):
+    ims = []
+    for c in m['courses']:
+        u = fest_img(c['image'], 640, depth) if c.get('image') else None
+        if not u:
+            for l in c['links']:
+                r = by_slug.get(l['slug'])
+                if r and local_img(r, 640, depth): u = local_img(r, 640, depth); break
+        ims.append(u)
+    cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img src="{E(u)}" alt="" loading="lazy">' if u else '') + '</span>' for k, u in enumerate(ims[:7]))
+    cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
+    return f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-collage">{cells}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
+
 def page_fest():
     """Oversikt over festmenyene: klikkbare kort."""
     depth = 1
     F = _fest_data()
-    cards = ''
-    for m in F['menus']:
-        ims = []
-        for c in m['courses']:
-            u = fest_img(c['image'], 640, depth) if c.get('image') else None
-            if not u:
-                for l in c['links']:
-                    r = by_slug.get(l['slug'])
-                    if r and local_img(r, 640, depth): u = local_img(r, 640, depth); break
-            ims.append(u)
-        cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img src="{E(u)}" alt="" loading="lazy">' if u else '') + '</span>' for k, u in enumerate(ims[:7]))
-        cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
-        cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-collage">{cells}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
+    cards = ''.join(_fest_card(m, depth) for m in F['menus'])
     h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT)
     return h + f'''
 <body class="kb">
@@ -563,9 +564,11 @@ def page_fest_menu(m):
         wine = f'<p class="fest-wine"><span>{t("Vin", "Wine")}</span>{E(c["wine"][LANG])}</p>' if c.get('wine') else ''
         items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1] if th == 'tapas' else f'{i:02d}'}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
+    others = ''.join(_fest_card(x, depth) for x in _fest_data()['menus'] if x['id'] != m['id'])
     sec = f'''<section class="fest-menu">
   <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
-  <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
+  <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p></div>
+  <div class="fest-more-menus"><div class="wrap fest-wide"><h2 class="serif">{t('Flere menyer', 'More menus')}</h2><div class="fest-cards">{others}</div><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div></div>
 </section>'''
     h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
     return h + f'''
