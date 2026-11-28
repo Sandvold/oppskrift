@@ -524,8 +524,17 @@ def page_fest():
     F = _fest_data()
     cards = ''
     for m in F['menus']:
-        im = fest_img(m['cover'], 640, depth) if m.get('cover') else ''
-        cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-card-img img-box">{f"<img src={chr(34)}{E(im)}{chr(34)} alt={chr(34)}{chr(34)} loading={chr(34)}lazy{chr(34)}>" if im else ""}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
+        ims = []
+        for c in m['courses']:
+            u = fest_img(c['image'], 640, depth) if c.get('image') else None
+            if not u:
+                for l in c['links']:
+                    r = by_slug.get(l['slug'])
+                    if r and local_img(r, 640, depth): u = local_img(r, 640, depth); break
+            ims.append(u)
+        cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img src="{E(u)}" alt="" loading="lazy">' if u else '') + '</span>' for k, u in enumerate(ims[:7]))
+        cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
+        cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-collage">{cells}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
     h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT)
     return h + f'''
 <body class="kb">
