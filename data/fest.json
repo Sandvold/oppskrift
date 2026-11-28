@@ -1,0 +1,20 @@
+{
+ "menus": [
+  {
+   "id": "vinarv",
+   "title": {"nb": "Vinarv", "en": "Vinarv"},
+   "date": {"nb": "21. november 2026 · 10 gjester", "en": "21 November 2026 · 10 guests"},
+   "intro": {"nb": "Syv retter bygget rundt få, gode råvarer: først fisk, så modne oster og skinke, så rødt kjøtt, og til slutt noe søtt og salt.", "en": "Seven courses built around a few good ingredients: fish first, then cured ham and aged cheese, then red meat, and something sweet and salty to finish."},
+   "link": "https://sandvold.github.io/ggourmet/",
+   "courses": [
+    {"nb": ["Sashimi av havabbor", "Tynne skiver med lys soya, lime, vårløk og ingefær."], "en": ["Yellowtail sashimi", "Thin slices with light soy, lime, spring onion and ginger."], "slug": "2026/11/havabbor-sashimi-soya-ingefaer-lime"},
+    {"nb": ["Crudo av kveite", "Grapefrukt, pasjonsfrukt, olivenolje, flaksalt og litt chili."], "en": ["Halibut crudo", "Grapefruit, passion fruit, olive oil, flaky salt and a little chili."]},
+    {"nb": ["Miso-dashi med dorade", "En varm kopp med lett buljong og tynne skiver fisk."], "en": ["Miso dashi with sea bream", "A warm cup of light broth with thin slices of fish."]},
+    {"nb": ["Skinke og ost", "San Daniele, ibérico bellota, Comté, Parmigiano og Ossau-Iraty med honning og valnøtter."], "en": ["Ham and cheese", "San Daniele, ibérico bellota, Comté, Parmigiano and Ossau-Iraty with honey and walnuts."]},
+    {"nb": ["Secreto ibérico", "Med jordskokkpuré, stekt sopp, karamellisert pære og druekompott."], "en": ["Secreto ibérico", "With Jerusalem artichoke purée, fried mushrooms, caramelized pear and grape compote."], "slug": "2026/11/jordskokkpure", "linknote": {"nb": "Oppskrift: jordskokkpuré", "en": "Recipe: Jerusalem artichoke purée"}},
+    {"nb": ["Côte de bœuf", "Med samme tilbehør, brokkolini og sjalottløk i rødvinseddik."], "en": ["Côte de bœuf", "With the same sides, broccolini and shallots in red wine vinegar."], "slug": "2026/11/jordskokkpure", "linknote": {"nb": "Oppskrift: jordskokkpuré", "en": "Recipe: Jerusalem artichoke purée"}},
+    {"nb": ["Blåmuggost med honning", "Mild blåmuggost, flytende honning og valnøtter."], "en": ["Blue cheese with honey", "Mild blue cheese, liquid honey and walnuts."]}
+   ]
+  }
+ ]
+}

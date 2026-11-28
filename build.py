@@ -181,13 +181,14 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
 def header(depth, active='overview'):
     ao = ' aria-current="page"' if active == 'overview' else ''
     ak = ' aria-current="page"' if active == 'kokebok' else ''
+    af = ' aria-current="page"' if active == 'fest' else ''
     other = other_lang_url(depth)
     if LANG == 'en': sw = f'<span class="lang-on" aria-current="true" lang="en">EN</span><a class="lang-off" href="{other}" data-lang="nb" hreflang="nb" lang="nb" title="Norsk">NO</a>'
     else: sw = f'<span class="lang-on" aria-current="true" lang="nb">NO</span><a class="lang-off" href="{other}" data-lang="en" hreflang="en" lang="en" title="English">EN</a>'
     return f'''<header class="site-header no-print">
   <div class="wrap bar">
     <a class="brand" href="{url('', depth)}"><span class="brand-mark">{ICON_BOOK}</span><span><span class="brand-name">{NAME}</span><span class="brand-sub">{t('Oppskrifter inspirert av alt mulig','Recipes inspired by all sorts')}</span></span></a>
-    <nav class="tabs" aria-label="{t('Visning','View')}"><a class="tab" href="{url('', depth)}"{ao}>{t('Oversikt','Overview')}</a><a class="tab tab-book" href="{url('kokebok/', depth)}"{ak}>{t('Kokebok','Cookbook')}</a></nav>
+    <nav class="tabs" aria-label="{t('Visning','View')}"><a class="tab" href="{url('', depth)}"{ao}>{t('Oversikt','Overview')}</a><a class="tab tab-book" href="{url('kokebok/', depth)}"{ak}>{t('Kokebok','Cookbook')}</a><a class=\"tab tab-fest\" href=\"{url('fest/', depth)}\"{af}>{t('Fest','Feast')}</a></nav>
     <nav class="bar-actions" aria-label="{t('Hovedmeny','Main menu')}">
       <span class="lang" role="group" aria-label="Språk / Language">{sw}</span>
       <button type="button" class="btn btn-ghost" id="favNav" title="{t('Vis lagrede favoritter','Show saved favorites')}">{fav_svg()}<span class="hide-sm">{t('Favoritter','Favorites')}</span><span class="count" id="favCount">0</span></button>
@@ -497,6 +498,33 @@ def page_book(r):
 <script src="{aprefix(depth)}app.js" defer></script>
 </body></html>'''
 
+def page_fest():
+    depth = 1
+    F = json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
+    L_ = LANG
+    secs = ''
+    for m in F['menus']:
+        items = ''
+        for i, c in enumerate(m['courses'], 1):
+            nm, ds = c[L_]
+            lk = ''
+            if c.get('slug') and c['slug'] in by_slug:
+                lk = f'<a class="fest-link" href="{url(c["slug"] + ".html", depth)}">{E(c["linknote"][L_]) if c.get("linknote") else t("Se oppskriften", "See the recipe")} →</a>'
+            items += f'<li class="fest-course"><span class="fest-nr serif">{i}</span><div><h3 class="serif">{E(nm)}</h3><p>{E(ds)}</p>{lk}</div></li>'
+        secs += f'<section class="fest-menu"><span class="kb-eyebrow">{E(m["date"][L_])}</span><h2 class="serif">{E(m["title"][L_])}</h2><p class="fest-intro">{E(m["intro"][L_])}</p><ol class="fest-list">{items}</ol><p class="fest-more"><a href="{E(m["link"])}" rel="noopener">{t("Flere menyer og vinene på Guldberglia Gourmet →", "More menus and the wines at Guldberglia Gourmet →")}</a></p></section>'
+    h = head(t('Fest – menyer | ', 'Feast – menus | ') + NAME, t('Festmenyer fra Guldberglia Gourmet, syv retter om gangen.', 'Feast menus from Guldberglia Gourmet, seven courses at a time.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+    return h + f'''
+<body class="kb">
+{header(depth, 'fest')}
+<main><div class="wrap fest">
+  <h1 class="serif">{t('Fest', 'Feast')}</h1>
+  <p class="lead">{t('Menyer til de store middagene.', 'Menus for the big dinners.')}</p>
+  {secs}
+</div></main>
+{footer(depth)}
+<script src="{aprefix(depth)}app.js" defer></script>
+</body></html>'''
+
 def page_privacy():
     depth = 1
     h = head(t('Personvern og informasjonskapsler | ', 'Privacy and cookies | ') + NAME, t('Slik bruker oppskrift.sandvold.as informasjonskapsler, Google Analytics og Google AdSense, og hvordan du endrer samtykket ditt.', 'How oppskrift.sandvold.as uses cookies, Google Analytics and Google AdSense, and how to change your consent.'), 'personvern/index.html', depth)
@@ -555,6 +583,7 @@ for _lang in ('nb', 'en'):
     for r in recipes: write(r['slug'] + '.html', page_recipe(r))
     write('personvern/index.html', page_privacy())
     write('kokebok/index.html', page_kokebok())
+    write('fest/index.html', page_fest())
     for r in recipes: write('kokebok/' + r['slug'] + '.html', page_book(r))
 prep('nb')
 if not PREVIEW:
