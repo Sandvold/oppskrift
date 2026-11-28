@@ -579,21 +579,52 @@ def page_fest_menu(m):
 def page_fest_course(m, c):
     depth = 3
     th = m.get('theme', 'tapas')
-    rc = c['recipe']
+    rc = c['recipe']; L_ = LANG
     im = fest_img(c['image'], 1200, depth) if c.get('image') else ''
-    pic = f'<div class="fest-cpic img-box"><img src="{E(im)}" alt="{E(c["name"][LANG])}" fetchpriority="high"></div>' if im else ''
-    h = head(c['name'][LANG] + ' | ' + m['title'][LANG] + ' | ' + NAME, c['desc'][LANG], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
+    groups = ''; flat = 0
+    for g in rc['groups']:
+        nm = g['name'][L_]
+        groups += (f'<h3 class="ing-group">{E(nm)}</h3>' if nm else '') + '<ul class="ing-list">' + ''.join(
+            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x[L_])}">{E(x[L_])}</span></label></li>' for x in g['items']) + '</ul>'
+        flat += len(g['items'])
+    steps = ''.join(f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(x[L_])}</p></li>' for n, x in enumerate(rc['steps'], 1))
+    wine = f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][L_])}</p>' if c.get('wine') else ''
+    h = head(c['name'][L_] + ' | ' + m['title'][L_] + ' | ' + NAME, c['desc'][L_], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
     return h + f'''
-<body class="kb th-{th}">
+<body class="page-recipe th-{th}" data-slug="fest-{E(m['id'])}-{E(c['id'])}">
 {header(depth, 'fest')}
-<main><article class="wrap fest-c">
-  <p class="fest-back fest-back-t"><a href="{url('fest/' + m['id'] + '/', depth)}">← {E(m['title'][LANG])}</a></p>
-  <span class="fest-kicker-d">{E(c['eyebrow'][LANG])} · {E(rc['serves'][LANG])} · {E(rc['time'][LANG])}</span>
-  <h1 class="serif">{E(c['name'][LANG])}</h1>
-  {pic}
-  {f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][LANG])}</p>' if c.get('wine') else ''}
-  {_recipe_html(rc)}
-</article></main>
+<main class="wrap recipe">
+  <nav class="crumbs no-print" aria-label="{t('Brødsmulesti','Breadcrumbs')}"><a href="{url('fest/', depth)}">{t('Fest', 'Feast')}</a><span>/</span><a href="{url('fest/' + m['id'] + '/', depth)}">{E(m['title'][L_])}</a></nav>
+  <article>
+  <div class="r-top">
+    <figure class="r-img img-box">{f'<img src="{E(im)}" alt="{E(c["name"][L_])}" fetchpriority="high" decoding="async">' if im else ''}</figure>
+    <div class="r-head">
+      <span class="cat-pill">{E(c['eyebrow'][L_])}</span>
+      <h1 class="serif">{E(c['name'][L_])}</h1>
+      <div class="chips"><span class="chip">⏱ {E(rc['time'][L_])}</span><span class="chip">{E(rc['serves'][L_])}</span></div>
+      <p class="r-note">{E(rc['note'][L_])}</p>
+      {wine}
+      <div class="r-actions no-print">
+        <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ {t('Kokkemodus','Cook mode')}</button>
+        <button type="button" class="btn btn-outline" id="print">{t('Skriv ut','Print')}</button>
+      </div>
+    </div>
+  </div>
+  <div class="r-cols">
+    <section class="ing-card" aria-labelledby="ing-h">
+      <div class="ing-head"><h2 class="serif" id="ing-h">{t('Ingredienser','Ingredients')}</h2><span class="small">{flat} {t('stk','items')}</span></div>
+      <div class="scale no-print" role="group" aria-label="{t('Skaler mengder','Scale quantities')}"><span>{t('Skaler:','Scale:')}</span>
+        <button type="button" data-mult="0.5" aria-pressed="false">{t('0,5x','0.5x')}</button><button type="button" data-mult="1" aria-pressed="true">1x</button><button type="button" data-mult="1.5" aria-pressed="false">{t('1,5x','1.5x')}</button><button type="button" data-mult="2" aria-pressed="false">2x</button></div>
+      {groups}
+      <button type="button" class="btn btn-soft block no-print" id="copyList">{t('Kopier handleliste','Copy shopping list')}</button>
+    </section>
+    <section class="steps-card" aria-labelledby="steps-h">
+      <div class="ing-head"><h2 class="serif" id="steps-h">{t('Fremgangsmåte','Method')}</h2><span class="small no-print">{t('Trykk på et steg for å krysse det av','Tap a step to tick it off')}</span></div>
+      <ol class="steps">{steps}</ol>
+    </section>
+  </div>
+  </article>
+</main>
 {footer(depth)}
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''

@@ -340,20 +340,32 @@
           "en": "150 ml yuzu juice"
          },
          {
-          "nb": "50 ml vann og 2 ts sukker",
-          "en": "50 ml water and 2 tsp sugar"
+          "nb": "50 ml vann",
+          "en": "50 ml water"
          },
          {
-          "nb": "1 g natriumalginat og 0,4 g xantangum",
-          "en": "1 g sodium alginate and 0.4 g xanthan gum"
+          "nb": "2 ts sukker",
+          "en": "2 tsp sugar"
+         },
+         {
+          "nb": "1 g natriumalginat",
+          "en": "1 g sodium alginate"
+         },
+         {
+          "nb": "0,4 g xantangum",
+          "en": "0.4 g xanthan gum"
          },
          {
           "nb": "0,5 g natriumcitrat (yuzu er sur)",
           "en": "0.5 g sodium citrate (yuzu is acidic)"
          },
          {
-          "nb": "5 g kalsiumlaktat og 500 ml vann til badet",
-          "en": "5 g calcium lactate and 500 ml water for the bath"
+          "nb": "5 g kalsiumlaktat",
+          "en": "5 g calcium lactate"
+         },
+         {
+          "nb": "500 ml vann til badet",
+          "en": "500 ml water for the bath"
          },
          {
           "nb": "Nøytral olje til oppbevaring",
@@ -760,8 +772,12 @@
           "en": "1 kg yellow onions, thinly sliced"
          },
          {
-          "nb": "50 g smør og 1 ss olje",
-          "en": "50 g butter and 1 tbsp oil"
+          "nb": "50 g smør",
+          "en": "50 g butter"
+         },
+         {
+          "nb": "1 ss olje",
+          "en": "1 tbsp oil"
          },
          {
           "nb": "1 ts sukker",
@@ -776,16 +792,24 @@
           "en": "1 litre good beef stock"
          },
          {
-          "nb": "4 kvister timian og 1 laurbærblad",
-          "en": "4 sprigs of thyme and 1 bay leaf"
+          "nb": "4 kvister timian",
+          "en": "4 sprigs of thyme"
+         },
+         {
+          "nb": "1 laurbærblad",
+          "en": "1 bay leaf"
          },
          {
           "nb": "Salt og pepper",
           "en": "Salt and pepper"
          },
          {
-          "nb": "6 små skiver baguette og 100 g revet Comté",
-          "en": "6 small baguette slices and 100 g grated Comté"
+          "nb": "6 små skiver baguette",
+          "en": "6 small baguette slices"
+         },
+         {
+          "nb": "100 g revet Comté",
+          "en": "100 g grated Comté"
          }
         ]
        }
@@ -859,8 +883,12 @@
           "en": "Salt and pepper"
          },
          {
-          "nb": "2 ss olje og 1 ss smør",
-          "en": "2 tbsp oil and 1 tbsp butter"
+          "nb": "2 ss olje",
+          "en": "2 tbsp oil"
+         },
+         {
+          "nb": "1 ss smør",
+          "en": "1 tbsp butter"
          },
          {
           "nb": "Noen kvister timian",
