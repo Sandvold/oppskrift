@@ -2,7 +2,7 @@
 """Bygger hele nettstedet til dist/ fra data/recipes.json.
 Bruk:  python3 build.py            (produksjon, penke mappe-URL-er)
        python3 build.py --preview  (lenker til index.html, for forhåndsvisning uten webserver)"""
-import json, re, shutil, sys, html, os, copy
+import json, re, shutil, sys, html, os, copy, hashlib
 from pathlib import Path
 SITE = 'https://oppskrift.sandvold.as'
 NAME = 'Oppskrift'
@@ -99,7 +99,8 @@ LOCAL = json.loads((ROOT / 'data/images.json').read_text(encoding='utf-8'))
 def local_img(r, size, depth=None):
     n = LOCAL.get(r['slug'])
     if not n: return None
-    return (SITE + '/' if depth is None else aprefix(depth)) + f'img/{n}-{size}.jpg'
+    v = hashlib.md5((ROOT / f'src/img/{n}-{size}.jpg').read_bytes()).hexdigest()[:6]  # bryter hurtigbuffer når bildet byttes
+    return (SITE + '/' if depth is None else aprefix(depth)) + f'img/{n}-{size}.jpg?v={v}'
 def iso_dur(mn): h, m = divmod(mn, 60); return 'PT' + (f'{h}H' if h else '') + (f'{m}M' if m else ('' if h else '0M'))
 def fav_svg(): return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
 ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>'
