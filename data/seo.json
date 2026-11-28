@@ -5,65 +5,76 @@
   "y": "2 porsjoner"
  },
  "2017/12/ishavsrye-med-salsa-verde": {
-  "t": "Ishavsrøye med salsa verde",
-  "d": "Stekt ishavsrøye med en syrlig salsa verde av urter, chili, sitron og eddik. En enkel fiskeoppskrift som er ferdig på 45 minutter."
+  "t": "Ishavsrøye med salsa verde og pinjekjerner",
+  "d": "Stekt ishavsrøye med en syrlig salsa verde av urter, chili, sitron og eddik. En enkel fiskeoppskrift som er ferdig på 45 minutter.",
+  "y": "4 porsjoner"
  },
  "2017/12/laks-med-rdbetesalsa": {
-  "t": "Laks med rødbetesalsa og feta",
-  "d": "Laksefilet med salsa av rødbeter, fetaost og lime. Tar bare 15 minutter og passer til hverdag og gjester.",
+  "t": "Laks med rødbetesalsa og feta – på 15 min",
+  "d": "Laksefilet med frisk salsa av kokte rødbeter, fetaost og lime. Tar bare 15 minutter og passer både til hverdags og når du skal ha gjester.",
   "y": "2 porsjoner"
  },
  "2018/01/breiflabb-med-sitronvinaigrette": {
   "t": "Breiflabb med sitronvinaigrette og estragon",
-  "d": "Breiflabb krydret med five spice og servert med frisk vinaigrette av grønt eple, sitron, vårløk og estragon. Ferdig på 20 minutter."
+  "d": "Breiflabb krydret med five spice og servert med frisk vinaigrette av grønt eple, sitron, vårløk og estragon. Ferdig på 20 minutter.",
+  "y": "2 porsjoner"
  },
  "2018/01/cacciatore": {
   "t": "Kylling cacciatore – italiensk kyllinggryte",
-  "d": "Kyllinglår som småkoker i tomat, paprika, løk og hvitløk til de er møre. Italiensk gryterett på rundt 2 timer, god med pasta eller brød."
+  "d": "Kyllinglår som småkoker i tomat, paprika, løk og hvitløk til de er møre. Italiensk gryterett på rundt 2 timer, god med pasta eller brød.",
+  "y": "4 porsjoner"
  },
  "2018/01/steinbit-med-varlk-og-chili": {
   "t": "Steinbit med vårløk, ingefær og chili",
-  "d": "Steinbit med en kraftig saus av ingefær, chili, hvitløk, vårløk og soyasaus. Enkel asiatisk fiskerett på 30 minutter."
+  "d": "Steinbit med en kraftig saus av ingefær, chili, hvitløk, vårløk og soyasaus. Enkel asiatisk fiskerett på 30 minutter.",
+  "y": "2 porsjoner"
  },
  "2018/02/kveite-med-squashmix": {
-  "t": "Kveite med squashmix og sitron",
-  "d": "Stekt kveite med en lett blanding av squash, vårløk og sitron. En rask og lett fiskemiddag på 15 minutter.",
+  "t": "Kveite med squashmix, vårløk og sitron",
+  "d": "Stekt kveite med en lett blanding av squash, vårløk og sitron. En rask og lett fiskemiddag til to som er ferdig på 15 minutter.",
   "y": "2 porsjoner"
  },
  "2018/02/larb-moo-asiatisk-svinekjtt": {
   "t": "Larb moo – thailandsk svinekjøttsalat",
-  "d": "Larb moo er en fersk thailandsk salat med svinekjøttdeig, lime, fishsauce, mynte og chili. Skarp, syrlig og ferdig på 30 minutter."
+  "d": "Larb moo er en fersk thailandsk salat med svinekjøttdeig, lime, fishsauce, mynte og chili. Skarp, syrlig og ferdig på 30 minutter.",
+  "y": "2–3 porsjoner"
  },
  "2018/02/pad-kra-pao-spicy-kjttdeig_27": {
-  "t": "Pad kra pao – spicy thai kjøttdeig",
-  "d": "Pad kra pao med kjøttdeig, mye hvitløk og chili, oystersaus og holy basil. Thailands favoritt hverdagsrett, klar på 30 minutter."
+  "t": "Pad kra pao – spicy thailandsk kjøttdeig",
+  "d": "Pad kra pao med kjøttdeig, mye hvitløk og chili, oystersaus og holy basil. Thailands favoritt hverdagsrett, klar på 30 minutter.",
+  "y": "3–4 porsjoner"
  },
  "2018/02/pico-de-gallo": {
-  "t": "Pico de gallo – fersk tomatsalsa",
-  "d": "Pico de gallo av hakkede tomater, løk, jalapeño, koriander og lime. Fersk salsa til taco, nachos og grillmat på 5 minutter."
+  "t": "Pico de gallo – fersk meksikansk tomatsalsa",
+  "d": "Pico de gallo av hakkede tomater, løk, jalapeño, koriander og lime. Fersk salsa til taco, nachos og grillmat på 5 minutter.",
+  "y": "4 porsjoner som tilbehør"
  },
  "2018/02/rask-syltet-kal": {
-  "t": "Rask syltet kål med eplecidereddik",
-  "d": "Syltet kål med eplecidereddik, hvitløk og chili som er klar etter noen timer. Sprøtt og surt tilbehør til taco og carnitas."
+  "t": "Rask syltet kål med eplecidereddik og chili",
+  "d": "Syltet kål med eplecidereddik, hvitløk og chili som er klar etter noen timer. Sprøtt og surt tilbehør til taco og carnitas.",
+  "y": "4 porsjoner som tilbehør"
  },
  "2018/02/som-tam-grnn-papayasalat": {
-  "t": "Som tam – grønn papayasalat",
-  "d": "Thailandsk grønn papayasalat med lime, fishsauce, palmesukker, chili og peanøtter. Kan lages med kål i stedet for papaya. 20 minutter."
+  "t": "Som tam – thailandsk grønn papayasalat",
+  "d": "Thailandsk grønn papayasalat med lime, fishsauce, palmesukker, chili og peanøtter. Kan lages med kål i stedet for papaya. 20 minutter.",
+  "y": "2 porsjoner"
  },
  "2018/02/thai-omelett": {
   "t": "Thai omelett med soyasaus og svinekjøtt",
-  "d": "Superenkel thai omelett med egg, soyasaus og svinekjøtt. Sprø i kantene og ferdig på 10 minutter. God med ris."
+  "d": "Superenkel thai omelett med egg, soyasaus og svinekjøtt. Sprø i kantene og ferdig på 10 minutter. God med ris.",
+  "y": "1–2 porsjoner"
  },
  "2018/03/sei-med-paprika-og-spinat": {
-  "t": "Sei med paprika og spinat",
-  "d": "Seifilet stekt med paprika, spinat, sjalottløk, sitron og persille. En lett og billig fiskemiddag som er ferdig på 30 minutter."
+  "t": "Sei med grillet paprika og spinat – lett fiskemiddag",
+  "d": "Seifilet stekt med paprika, spinat, sjalottløk, sitron og persille. En lett og billig fiskemiddag som er ferdig på 30 minutter.",
+  "y": "4 porsjoner"
  },
  "2018/04/rdspette-med-ingefr-og-soya": {
-  "t": "Rødspette med ingefær og soya",
+  "t": "Rødspette med ingefær og soya – bakt i ovn",
   "d": "Rødspette bakt i bakepapir med ingefær, gulrot, soyasaus, sitron og thai basilikum. Delikat asiatisk fiskerett på 40 minutter."
  },
  "2018/04/isgalt-med-gulerotpure-og-sopp": {
-  "t": "Isgalt med gulrotpuré og shiitake",
+  "t": "Isgalt med gulrotpuré og shiitake – restaurantrett",
   "d": "Isgalte stekt i smør og servert med silkemyk gulrotpuré, potet og shiitakesopp. En restaurantaktig fiskerett til to på 45 minutter."
  },
  "2018/07/maissalat-til-taco": {
@@ -75,16 +86,19 @@
   "d": "Enkel pizzadeig med mel, pizzagjær, olje og lunket vann til én langpanne. Kan stå over natten for ekstra god smak."
  },
  "2018/08/pizzasaus-1-fersk": {
-  "t": "Pizzasaus av ferske tomater",
-  "d": "Hjemmelaget pizzasaus av cherrytomater, tomat, hvitløk og løk med cumin og chili, surret i panne. Fersk og full av smak."
+  "t": "Pizzasaus av ferske tomater – enkel oppskrift",
+  "d": "Hjemmelaget pizzasaus av cherrytomater, tomat, hvitløk og løk med cumin og chili, surret i panne. Fersk og full av smak.",
+  "y": "3–4 pizzaer"
  },
  "2019/08/pasta-med-reker": {
-  "t": "Pasta med reker, hvitløk og chili",
-  "d": "Rask pasta med reker, hvitløk, smør, parmesan, chili og sitron. En enkel rett til hverdag eller gjester som er klar på 20 minutter."
+  "t": "Pasta med reker, hvitløk og chili – klar på 20 min",
+  "d": "Rask pasta med reker, hvitløk, smør, parmesan, chili og sitron. En enkel rett til hverdag eller gjester som er klar på 20 minutter.",
+  "y": "4 porsjoner"
  },
  "2021/04/brownied": {
-  "t": "Brownies – seige sjokoladebrownies",
-  "d": "Seige og saftige brownies med kakaopulver, brunt sukker og smør. Enkel oppskrift på sjokoladekake som er ferdig på 35 minutter."
+  "t": "Brownies – seige og saftige sjokoladebrownies",
+  "d": "Seige og saftige brownies med kakaopulver, brunt sukker og smør. Enkel oppskrift på sjokoladekake som er ferdig på 35 minutter.",
+  "y": "16 biter"
  },
  "2021/04/carnitas": {
   "t": "Carnitas – saftig svineknoke til taco",
@@ -99,83 +113,21 @@
   "d": "Sprø hjemmelaget baguette av bare mel, gjær, salt og vann. Enkel oppskrift som gir tre baguetter på 1 time og 20 minutter."
  },
  "2021/04/hjemmelaget-pasta": {
-  "t": "Hjemmelaget pasta med egg",
-  "d": "Hjemmelaget ferskpasta av mel, egg og salt. Enkel grunnoppskrift som gir pasta til 4 personer på 40 minutter."
+  "t": "Hjemmelaget pasta med egg – grunnoppskrift",
+  "d": "Hjemmelaget ferskpasta av mel, egg og salt. Enkel grunnoppskrift for hånd eller maskin som gir pasta til 4 personer på 40 minutter.",
+  "y": "4 porsjoner"
  },
  "2021/04/kanelboller-fungerer-egentlig-for-alle": {
   "t": "Kanelboller – deig for alle søte boller",
-  "d": "Myke kanelboller med brunt sukker og smør. Grunndeigen funker til alle søte gjærboller og gir fine, luftige resultater."
+  "d": "Myke kanelboller med brunt sukker og smør. Grunndeigen funker til alle søte gjærboller og gir fine, luftige resultater.",
+  "y": "12 boller"
  },
  "2021/04/pitabrd": {
   "t": "Pitabrød – enkel oppskrift med gjær",
   "d": "Hjemmelagde pitabrød av mel, gjær og vann som hever seg og blir luftige i lommen. Enkel oppskrift som gir 8 brød på 1 time."
  },
- "2026/11/enkel-guacamole": {
-  "t": "Enkel guacamole med lime og koriander",
-  "d": "Fersk guacamole på modne avokado, lime, koriander og jalapeño. Klar på 10 minutter og perfekt til taco, nachos og quesadillas."
- },
- "2026/11/quesadillas": {
-  "t": "Quesadillas med kylling og svarte bønner",
-  "d": "Sprø quesadillas fylt med kylling, svarte bønner, jalapeño og ost. Klar på 20 minutter og en fin måte å bruke opp rester."
- },
- "2026/11/mangosalsa": {
-  "t": "Mangosalsa med lime og koriander",
-  "d": "Søt og syrlig mangosalsa med paprika, rødløk, jalapeño og lime. Fersk salsa til fisk, kylling og taco, klar på 15 minutter."
- },
- "2026/11/rask-mangosalsa": {
-  "t": "Rask mangosalsa med agurk og mynte",
-  "d": "En frisk og lett mangosalsa med agurk, mynte, chili og lime. Klar på 10 minutter og god til fisk, taco og grillmat."
- },
- "2026/11/hjemmelaget-tortillalefser": {
-  "t": "Hjemmelagde tortillalefser uten heving",
-  "d": "Myke tortillalefser av mel, bakepulver, olje og vann. Ingen heving, bare 45 minutter, og de er mye bedre enn kjøpte."
- },
- "2026/11/enkel-tomatsaus": {
-  "t": "Enkel tomatsaus til pasta og pizza",
-  "d": "Enkel tomatsaus av hakkede tomater, løk, hvitløk og basilikum. Småkoker på 20 minutter og passer til pasta, pizza og kjøttboller."
- },
- "2026/11/tomat-mozzarella-salat": {
-  "t": "Tomat- og mozzarellasalat med basilikum",
-  "d": "Klassisk caprese med modne tomater, mozzarella, basilikum, olivenolje og balsamico. Ferdig på 10 minutter."
- },
- "2026/11/enkel-pastasalat": {
-  "t": "Enkel pastasalat med feta og oliven",
-  "d": "Pastasalat med fusilli, cherrytomater, agurk, fetaost og oliven i en enkel dressing. Fin til buffet, piknik og matpakke."
- },
- "2026/11/hjemmelaget-potetmos": {
-  "t": "Hjemmelaget potetmos – kremet og luftig",
-  "d": "Kremet potetmos med smør, varm melk og muskat. Enkel oppskrift som passer til kjøtt og fisk og er klar på 35 minutter."
- },
- "2026/11/klassisk-potetsalat": {
-  "t": "Klassisk potetsalat med rødløk og sennep",
-  "d": "Kremet potetsalat med rødløk, sennep, sylteagurk og gressløk. Perfekt tilbehør til grillmat og pølser. Lages på 40 minutter."
- },
- "2026/11/grillet-kyllinglar": {
-  "t": "Grillede kyllinglår med sitron og hvitløk",
-  "d": "Saftige grillede kyllinglår marinert i sitron, hvitløk og paprika. Kan også stekes i ovnen. Enkel oppskrift for fire."
- },
- "2026/11/ovnsbakt-kylling-pesto": {
-  "t": "Ovnsbakt kylling med pesto og cherrytomater",
-  "d": "Kyllinglår bakt i ovnen med grønn pesto, poteter, cherrytomater og hvitløk. En enkel form-middag som er ferdig på 50 minutter."
- },
- "2026/11/grillede-gronnsaker": {
-  "t": "Grillede grønnsaker med squash og asparges",
-  "d": "Grillede grønnsaker med squash, aubergine, paprika, rødløk og asparges. Raskt og godt tilbehør til kjøtt og fisk."
- },
- "2026/11/stekte-gronnsaker-ovn": {
-  "t": "Ovnsstekte grønnsaker med rosmarin",
-  "d": "Ovnsstekte grønnsaker med gulrot, brokkoli, squash og hvitløk. Enkelt og smakfullt tilbehør som lages i én form på 40 minutter."
- },
- "2026/11/hvitloksbaguetter": {
-  "t": "Hvitløksbaguetter med persille",
-  "d": "Sprø hvitløksbaguetter med smør, hvitløk og persille. Ferdig på 15 minutter og perfekt til pasta og grillmat."
- },
- "2026/11/syltet-rodlog": {
-  "t": "Syltet rødløk – rask og enkel",
-  "d": "Syltet rødløk av eplecidereddik, sukker og salt. Klar etter en time og god på taco, burgere og salater."
- },
  "2026/11/jordskokkpure": {
-  "t": "Jordskokkpuré med pastinakk",
+  "t": "Jordskokkpuré med pastinakk og smør",
   "d": "Silkemyk puré av jordskokk og pastinakk kokt i melk og vann, blendet med smør. God til secreto, oksekjøtt og stekt sopp.",
   "y": "10 tapasporsjoner"
  },
