@@ -2126,12 +2126,12 @@
               "en": "Serves 6"
             },
             "time": {
-              "nb": "30 minutter + frysing og dryppetid over natten",
-              "en": "30 minutes + freezing and overnight draining"
+              "nb": "2 timer",
+              "en": "2 hours"
             },
             "note": {
-              "nb": "Ikke press eller rør i posen, da blir consommeen uklar. Server den kald i skåler som står i isbad.",
-              "en": "Do not squeeze or stir the bag, or the consommé turns cloudy. Serve it cold in bowls set in an ice bath."
+              "nb": "Ikke rør etter at lokket har dannet seg, og la væsken bare så vidt dirre. Server consommeen kald i skåler som står i isbad.",
+              "en": "Do not stir once the raft has formed, and let the liquid just barely tremble. Serve the consommé cold in bowls set in an ice bath."
             },
             "groups": [
               {
@@ -2141,8 +2141,24 @@
                 },
                 "items": [
                   {
-                    "nb": "2 kg modne tomater",
-                    "en": "2 kg ripe tomatoes"
+                    "nb": "2 kg modne tomater, grovhakket",
+                    "en": "2 kg ripe tomatoes, roughly chopped"
+                  },
+                  {
+                    "nb": "3 eggehviter",
+                    "en": "3 egg whites"
+                  },
+                  {
+                    "nb": "1 sjalottløk, hakket",
+                    "en": "1 shallot, chopped"
+                  },
+                  {
+                    "nb": "1 stangselleri, hakket",
+                    "en": "1 stick celery, chopped"
+                  },
+                  {
+                    "nb": "1 bunt basilikum",
+                    "en": "1 bunch basil"
                   },
                   {
                     "nb": "15 g salt",
@@ -2153,12 +2169,12 @@
                     "en": "1 tsp sugar"
                   },
                   {
-                    "nb": "1 bunt basilikum",
-                    "en": "1 bunch basil"
-                  },
-                  {
                     "nb": "1 ss sherryeddik",
                     "en": "1 tbsp sherry vinegar"
+                  },
+                  {
+                    "nb": "1 neve isbiter",
+                    "en": "1 handful of ice cubes"
                   }
                 ]
               },
@@ -2185,23 +2201,27 @@
             ],
             "steps": [
               {
-                "nb": "Del tomatene i biter og kjør dem i blender sammen med salt, sukker, basilikum og eddik, helt glatt.",
-                "en": "Cut the tomatoes into pieces and blend them with the salt, sugar, basil and vinegar until completely smooth."
+                "nb": "Pisk eggehvitene lett løs i en stor kjele. Bland inn tomatene, sjalottløk, selleri, basilikum, salt, sukker og eddik.",
+                "en": "Lightly whisk the egg whites in a large pot. Mix in the tomatoes, shallot, celery, basil, salt, sugar and vinegar."
               },
               {
-                "nb": "Hell massen i en boks og frys den, helst over natten. Frysing bryter ned cellene og gjør at væsken renner klar.",
-                "en": "Pour the mixture into a container and freeze it, preferably overnight. Freezing breaks down the cells so the liquid runs clear."
+                "nb": "Varm opp svakt på middels varme og rør av og til. Eggehvitene trekker til seg grums og urenheter og stiger til toppen som et lokk.",
+                "en": "Heat gently over medium heat, stirring now and then. The egg whites draw in cloudiness and impurities and rise to the top as a raft."
               },
               {
-                "nb": "Legg en klede (ostekle eller ren mousselin) i en sikt over en stor bolle. Hell den frosne massen i og la den tine i kjøleskapet, 8–12 timer.",
-                "en": "Line a sieve with cheesecloth or clean muslin over a large bowl. Tip in the frozen mixture and let it thaw in the fridge for 8–12 hours."
+                "nb": "Når lokket har stivnet og væsken nærmer seg kokepunktet, slutter du å røre og tilsetter isbitene. Temperaturfallet får lokket til å trekke seg sammen til en fast flåte og hindrer at væsken virvler opp partiklene igjen.",
+                "en": "When the raft has set and the liquid nears boiling, stop stirring and add the ice cubes. The drop in temperature makes the raft contract into a firm layer and stops the liquid from stirring the particles back up."
               },
               {
-                "nb": "Løft kleden uten å presse. Væsken i bollen skal være klar og gyllen. Smak til med salt og eventuelt litt sukker.",
-                "en": "Lift out the cloth without squeezing. The liquid in the bowl should be clear and golden. Season with salt and a little sugar if needed."
+                "nb": "Lag et lite hull i lokket med en øse. La det småputre så vidt i 30–40 minutter uten å røre.",
+                "en": "Make a small hole in the raft with a ladle. Let it barely simmer for 30–40 minutes without stirring."
               },
               {
-                "nb": "Sett bollen i et isbad i 30 minutter, så consommeen er helt kald.",
+                "nb": "Øs forsiktig ut den klare væsken gjennom hullet, og sil den gjennom en klede. Smak til med salt og eventuelt litt sukker.",
+                "en": "Gently ladle the clear liquid out through the hole and strain it through a cloth. Season with salt and a little sugar if needed."
+              },
+              {
+                "nb": "Sett bollen i isbad i 30 minutter, så consommeen er helt kald.",
                 "en": "Set the bowl in an ice bath for 30 minutes so the consommé is completely cold."
               },
               {
