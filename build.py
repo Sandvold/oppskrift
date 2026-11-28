@@ -86,8 +86,8 @@ def consent_banner():
   <div><button type="button" class="btn btn-primary" id="consentYes">Godta</button> <button type="button" class="btn" id="consentNo">Bare nødvendige</button></div>
 </div>"""
 
-def head(title, desc, path, depth, extra='', og_img=None, og_type='website'):
-    canon = SITE + '/' + (path if not path.endswith('index.html') else path[:-10])
+def head(title, desc, path, depth, extra='', og_img=None, og_type='website', canon=None):
+    canon = canon or SITE + '/' + (path if not path.endswith('index.html') else path[:-10])
     p = prefix(depth)
     img = og_img or ''
     return f'''<!doctype html>
@@ -114,10 +114,13 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website'):
 {extra}
 {tracking()}</head>'''
 
-def header(depth):
+def header(depth, active='overview'):
+    ao = ' aria-current="page"' if active == 'overview' else ''
+    ak = ' aria-current="page"' if active == 'kokebok' else ''
     return f'''<header class="site-header no-print">
   <div class="wrap bar">
     <a class="brand" href="{url('', depth)}"><span class="brand-mark">{ICON_BOOK}</span><span><span class="brand-name">{NAME}</span><span class="brand-sub">Oppskrifter inspirert av alt mulig</span></span></a>
+    <nav class="tabs" aria-label="Visning"><a class="tab" href="{url('', depth)}"{ao}>Oversikt</a><a class="tab tab-book" href="{url('kokebok/', depth)}"{ak}>Kokebok</a></nav>
     <nav class="bar-actions" aria-label="Hovedmeny">
       <button type="button" class="btn btn-ghost" id="favNav" title="Vis lagrede favoritter">{fav_svg()}<span class="hide-sm">Favoritter</span><span class="count" id="favCount">0</span></button>
       <button type="button" class="btn btn-primary" id="randomBtn" title="Trekk en tilfeldig middag">{ICON_DICE}<span class="hide-sm">Tilfeldig middag</span></button>
@@ -130,7 +133,7 @@ def footer(depth):
     return f'''<footer class="site-footer no-print">
   <div class="wrap foot">
     <div><strong class="serif">{NAME}</strong><span> – oppskrifter inspirert av alt mulig, testet og prøvd ut til jeg liker dem. Av {AUTHOR}.</span></div>
-    <nav class="foot-links" aria-label="Kategorier"><a href="{url('', depth)}">Alle oppskrifter</a>{cats}<a href="{url('personvern/', depth)}">Personvern</a></nav>
+    <nav class="foot-links" aria-label="Kategorier"><a href="{url('', depth)}">Alle oppskrifter</a><a href="{url('kokebok/', depth)}">Kokeboken</a>{cats}<a href="{url('personvern/', depth)}">Personvern</a></nav>
   </div>
 </footer>
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
@@ -281,6 +284,7 @@ def page_recipe(r):
       <div class="r-actions no-print">
         <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ Kokkemodus</button>
         <button type="button" class="btn btn-outline fav-btn" data-fav="{E(r['slug'])}" aria-pressed="false">{fav_svg()}<span class="fav-label">Lagre</span></button>
+        <a class="btn btn-outline" href="{url('kokebok/' + r['slug'] + '.html', depth)}">Åpne i kokeboken</a>
         <button type="button" class="btn btn-outline" id="print">Skriv ut</button>
       </div>
     </div>
@@ -301,6 +305,118 @@ def page_recipe(r):
   </article>
   <nav class="pn-row no-print" aria-label="Flere oppskrifter">{nav}</nav>
   <section class="more no-print"><h2 class="serif">Flere i {E(cat[1])}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{prefix(depth)}app.js" defer></script>
+</body></html>'''
+
+
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
+FEATURED = '2021/04/carnitas'
+def chap_of(r):
+    return [c[0] for c in CATS].index(r['cat'])
+
+def page_kokebok():
+    depth = 1
+    feat = by_slug.get(FEATURED) or site_order[0]
+    fd = SEO[feat['slug']]['d']
+    fimg = local_img(feat, 1200, depth) or img_url(feat['image'], 1000)
+    jump = ''.join(f'<a href="#kapittel-{ROMAN[i]}">Kapittel {ROMAN[i]}: {E(c[1])}</a>' for i, c in enumerate(CATS))
+    chaps = ''
+    for i, c in enumerate(CATS):
+        items = [r for r in site_order if r['cat'] == c[0]]
+        cards = ''
+        for k, r in enumerate(items, 1):
+            im = local_img(r, 640, depth) or img_url(r['image'], 640)
+            first = r['steps_text'][0] if r['steps_text'] else ''
+            cards += f'''<article class="kb-card"><div class="kb-thumb img-box">{f'<img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''}</div>
+  <div class="kb-card-body"><div class="kb-nr">Nr. {ROMAN[i]}.{k} · ⏱ {E(r['time'])}</div><h3><a class="stretch" href="{url('kokebok/' + r['slug'] + '.html', depth)}">{E(r['h1'])}</a></h3><p>{E(first)}</p><span class="kb-more">{len(r['flat'])} ingredienser · Åpne bokoppslag →</span></div></article>'''
+        chaps += f'''<section id="kapittel-{ROMAN[i]}" class="kb-chapter"><div class="kb-chap-head"><div><span class="kb-eyebrow">Kapittel {ROMAN[i]}</span><h2 class="serif">{E(c[1])}</h2><p>{E(c[2])}</p></div><span class="kb-count">{len(items)} oppskrifter</span></div><div class="kb-grid">{cards}</div></section>'''
+    n = len(recipes)
+    years = sorted({r['published'][:4] for r in recipes})
+    h = head('Kokeboken – oppskrifter samlet i fem kapitler | ' + NAME, f'Kokeboken samler {n} hjemmetestede oppskrifter i fem kapitler: fisk og sjømat, asiatisk og thai, taco, pasta og bakst. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.', 'kokebok/index.html', depth)
+    return h + f'''
+<body class="kb kb-index">
+{header(depth, 'kokebok')}
+<main>
+<div class="kb-mast"><div class="wrap">
+  <div class="kb-strip"><span class="kb-strong">{n} utvalgte oppskrifter · Samlet utgave</span><span>{NAME} – kokebok</span><span>{years[0]} – {years[-1]}</span></div>
+  <div class="kb-title"><h1 class="serif">Kokeboken</h1><p class="serif">En kuratert samling av hverdagsfavoritter, langtidskokte klassikere og hjemmebakst, ordnet i fem kapitler.</p></div>
+  <nav class="kb-jump" aria-label="Kapitler">{jump}</nav>
+</div></div>
+<div class="wrap kb-main">
+  <section class="kb-hero">
+    <a class="kb-hero-img img-box" href="{url('kokebok/' + feat['slug'] + '.html', depth)}" aria-label="{E(feat['h1'])}">{f'<img src="{E(fimg)}" alt="{E(feat["title"])}" fetchpriority="high">' if fimg else ''}</a>
+    <div class="kb-hero-text"><span class="kb-badge">Ukens utvalgte oppskrift</span>
+      <h2 class="serif"><a href="{url('kokebok/' + feat['slug'] + '.html', depth)}">{E(feat['h1'])}</a></h2>
+      <p>{E(fd)}</p>
+      <div class="kb-hero-meta"><span>⏱ {E(feat['time'])}</span><span>{E(feat['servings']) if feat['servings'] else ''}</span><span>{len(feat['flat'])} ingredienser</span></div>
+      <a class="btn btn-dark" href="{url('kokebok/' + feat['slug'] + '.html', depth)}">Les oppskrift i bokvisning →</a></div>
+  </section>
+  {chaps}
+</div>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{prefix(depth)}app.js" defer></script>
+</body></html>'''
+
+def page_book(r):
+    depth = r['slug'].count('/') + 1
+    path = 'kokebok/' + r['slug'] + '.html'
+    ci = chap_of(r); cat = CATS[ci]
+    same = [x for x in site_order if x['cat'] == r['cat']]
+    pos = same.index(r)
+    prv = same[pos - 1] if pos > 0 else None; nxt = same[pos + 1] if pos < len(same) - 1 else None
+    big = local_img(r, 1200, depth) or img_url(r['image'], 1000)
+    seo = SEO[r['slug']]
+    groups = ''
+    for g in r['groups']:
+        groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
+            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>'
+    steps = ''; n = 0
+    for s_ in r['steps']:
+        if isinstance(s_, dict): steps += f'<h3 class="bk-sub">{E(s_["heading"])}</h3>'
+        else:
+            n += 1
+            steps += f'<p class="bk-first">{E(s_)}</p>' if n == 1 else f'<div class="bk-step"><span class="bk-n serif">{n}.</span><p>{E(s_)}</p></div>'
+    tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
+    pn = ''
+    pn += f'<a class="pn" href="{url("kokebok/" + prv["slug"] + ".html", depth)}"><small>← Forrige i kapittelet</small><span class="serif">{E(prv["h1"])}</span></a>' if prv else '<span></span>'
+    pn += f'<a class="pn right" href="{url("kokebok/" + nxt["slug"] + ".html", depth)}"><small>Neste i kapittelet →</small><span class="serif">{E(nxt["h1"])}</span></a>' if nxt else ''
+    h = head(f"{r['h1']} – bokvisning | {NAME}", seo['d'], path, depth, og_img=(local_img(r, 1200) or big), og_type='article', canon=f"{SITE}/{r['slug']}.html")
+    return h + f'''
+<body class="kb kb-book" data-slug="{E(r['slug'])}">
+{header(depth, 'kokebok')}
+<main class="wrap kb-main">
+  <div class="kb-top no-print">
+    <a class="btn btn-soft" href="{url('kokebok/', depth)}">← Tilbake til innholdsfortegnelsen</a>
+    <div class="kb-top-r"><span class="kb-eyebrow hide-sm">Kapittel {ROMAN[ci]}: {E(cat[1])}</span>
+      <button type="button" class="btn btn-outline fav-btn" data-fav="{E(r['slug'])}" aria-pressed="false">{fav_svg()}<span class="fav-label">Lagre</span></button>
+      <button type="button" class="btn btn-outline" id="print">Skriv ut</button></div>
+  </div>
+  <article class="kb-spread">
+    <div class="kb-left">
+      <figure class="kb-fig img-box">{f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''}</figure>
+      <div class="kb-meta"><span class="kb-cat">{E(cat[1])}</span><span>⏱ {E(r['time'])}</span>{f"<span>· {E(r['servings'])}</span>" if r['servings'] else ''}</div>
+      <div class="ing-head"><h2 class="serif">Ingredienser</h2><span class="small">{len(r['flat'])} stk</span></div>
+      <div class="scale no-print" role="group" aria-label="Skaler mengder"><span>Skaler:</span>
+        <button type="button" data-mult="0.5" aria-pressed="false">0,5x</button><button type="button" data-mult="1" aria-pressed="true">1x</button><button type="button" data-mult="1.5" aria-pressed="false">1,5x</button><button type="button" data-mult="2" aria-pressed="false">2x</button></div>
+      {groups}
+      <button type="button" class="btn btn-soft block no-print" id="copyList">Kopier handleliste</button>
+    </div>
+    <div class="kb-right">
+      <div class="kb-eyebrow kb-terra">Kapittel {ROMAN[ci]} · Oppskrift {pos + 1} av {len(same)}</div>
+      <h1 class="serif">{E(r['h1'])}</h1>
+      {f'<p class="r-sub">{E(r["sub"])}</p>' if r['sub'] else ''}
+      <div class="tags kb-tags">{tags}</div>
+      <h2 class="serif kb-h2">Fremgangsmåte</h2>
+      <div class="bk-steps">{steps}</div>
+      <p class="kb-link no-print"><a href="{url(r['slug'] + '.html', depth)}">Se oppskriften i vanlig visning (med kokkemodus)</a></p>
+      <nav class="pn-row no-print" aria-label="Flere oppskrifter">{pn}</nav>
+    </div>
+  </article>
 </main>
 {footer(depth)}
 {index_json(depth)}
@@ -346,9 +462,11 @@ write('index.html', page_index())
 for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
 for r in recipes: write(r['slug'] + '.html', page_recipe(r))
 write('personvern/index.html', page_privacy())
+write('kokebok/index.html', page_kokebok())
+for r in recipes: write('kokebok/' + r['slug'] + '.html', page_book(r))
 if not PREVIEW:
     write('404.html', page_404())
-    urls = [SITE + '/', SITE + '/personvern/'] + [f'{SITE}/kategori/{c[0]}/' for c in CATS] + [f"{SITE}/{r['slug']}.html" for r in recipes]
+    urls = [SITE + '/', SITE + '/kokebok/', SITE + '/personvern/'] + [f'{SITE}/kategori/{c[0]}/' for c in CATS] + [f"{SITE}/{r['slug']}.html" for r in recipes]
     dates = {f"{SITE}/{r['slug']}.html": r['published'] for r in recipes}
     dates.update({u: TODAY for u in urls if u not in dates})
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(

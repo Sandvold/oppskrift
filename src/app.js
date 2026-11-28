@@ -32,7 +32,7 @@
     var grid = $('#grid');
     if (grid) { var vis = $$('.card:not([hidden])', grid).map(function (c) { return c.dataset.slug; }); if (vis.length) list = list.filter(function (r) { return vis.indexOf(r.u.replace(/\.html$/, '')) > -1; }); }
     var pick = list[Math.floor(Math.random() * list.length)];
-    var u = root + pick.u; location.href = u;
+    var kb = document.body.classList.contains('kb'); var u = root + (kb ? 'kokebok/' : '') + pick.u; location.href = u;
   });
   // Favoritter-knapp i toppen
   var fn = $('#favNav');
@@ -113,9 +113,9 @@
       s.addEventListener('click', function () { toggleStep(s); });
       s.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleStep(s); } });
     });
-    $('#print').addEventListener('click', function () { window.print(); });
+    var pr = $('#print'); if (pr) pr.addEventListener('click', function () { window.print(); });
     var wake = null;
-    $('#cook').addEventListener('click', async function () {
+    var ck = $('#cook'); if (ck) ck.addEventListener('click', async function () {
       var on = document.body.classList.toggle('cook'); this.setAttribute('aria-pressed', on);
       this.textContent = on ? '☀ Kokkemodus på' : '☀ Kokkemodus';
       if (on) { toast('Kokkemodus: større skrift, skjermen blir på'); if (navigator.wakeLock) { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} } }
