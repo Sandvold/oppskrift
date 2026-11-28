@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Bygger hele nettstedet til dist/ fra data/recipes.json.
+Bruk:  python3 build.py            (produksjon, penke mappe-URL-er)
+       python3 build.py --preview  (lenker til index.html, for forhåndsvisning uten webserver)"""
+import json, re, shutil, sys, html, os
+from pathlib import Path
+SITE = 'https://oppskrift.sandvold.as'
+NAME = 'Oppskrift'
+AUTHOR = 'Kristoffer Sandvold'
+PREVIEW = '--preview' in sys.argv
+DIRIDX = 'index.html' if PREVIEW else ''
+ROOT = Path(__file__).parent
+DIST = ROOT / ('dist-preview' if PREVIEW else 'dist')
+E = html.escape
+
+CATS = [
+ ('fisk-sjomat', 'Fisk & sjømat', 'Fra sprøstekt laks, dorado og kveite til dampet rødspette med ingefær og soya. Enkle, friske retter der råvaren spiller hovedrollen.'),
+ ('asiatisk-thai', 'Asiatisk & Thai', 'Raske, aromatiske hverdagsretter med lime, chili, fiskesaus og friske urter, klare på 10 til 30 minutter.'),
+ ('meksikansk-taco', 'Meksikansk & taco', 'Alt til et komplett tacobord: langtidskokt carnitas, grillet maissalat, syrlig kål og fersk pico de gallo.'),
+ ('italiensk-pasta', 'Italiensk & pasta', 'Hjemmelaget pasta, fersk pizzasaus, sprø pizzabunn, reker i hvitløkssmør og klassisk kylling cacciatore.'),
+ ('bakst-dessert', 'Bakst & dessert', 'Luftige pitabrød, sprø baguetter, saftige kanelboller med kremostglasur og mørk, konfektaktig brownie.'),
+]
+CATMAP = {c[0]: c for c in CATS}
+def classify(tags):
+    l = [t.lower() for t in tags]
+    if any(t in l for t in ['fisk', 'sei', 'isgalte', 'rødspette']): return 'fisk-sjomat'
+    if any(t in l for t in ['thai', 'asiatisk']): return 'asiatisk-thai'
+    if any(t in l for t in ['meksikansk', 'taco']): return 'meksikansk-taco'
+    if any(t in l for t in ['italiensk', 'pasta']): return 'italiensk-pasta'
+    return 'bakst-dessert'
+CREDIT = {'laks-med': 'Foto: BBC', 'ishavsrye': 'Foto: Food Network'}
+
+recipes = json.load(open(ROOT / 'data/recipes.json'))
+for r in recipes:
+    r['cat'] = classify(r['tags'])
+    m = re.match(r'^(.*?)\s*\((.*)\)\s*$', r['title'])
+    r['h1'], r['sub'] = (m.group(1), m.group(2)[0].upper() + m.group(2)[1:]) if m else (r['title'], '')
+    r['credit'] = next((v for k, v in CREDIT.items() if k in r['slug']), '')
+    r['flat'] = [i for g in r['groups'] for i in g['items']]
+    r['steps_text'] = [s for s in r['steps'] if isinstance(s, str)]
+by_slug = {r['slug']: r for r in recipes}
+site_order = sorted(recipes, key=lambda r: (r['published'], r['title']))
+
+def prefix(depth): return '../' * depth
+def url(path, depth):
+    """Relativ lenke til en sti på nettstedet. path er f.eks. '2021/04/carnitas.html' eller 'kategori/fisk-sjomat/' eller ''."""
+    if path.endswith('/') or path == '': path = path + DIRIDX
+    return (prefix(depth) + path) or ('./' if depth == 0 else prefix(depth))
+def img_url(u, size):
+    if not u: return ''
+    return re.sub(r'/(s\d+|w\d+-h\d+)/([^/]+)$', r'/s%d/\2' % size, u) if 'googleusercontent' in u else u
+def iso_dur(mn): h, m = divmod(mn, 60); return 'PT' + (f'{h}H' if h else '') + (f'{m}M' if m else ('' if h else '0M'))
+def fav_svg(): return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
+ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>'
+ICON_DICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg>'
+
+def head(title, desc, path, depth, extra='', og_img=None, og_type='website'):
+    canon = SITE + '/' + (path if not path.endswith('index.html') else path[:-10])
+    p = prefix(depth)
+    img = og_img or ''
+    return f'''<!doctype html>
+<html lang="nb" data-root="{p or './'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{E(canon)}">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{E(canon)}">
+<meta property="og:locale" content="nb_NO">
+{f'<meta property="og:image" content="{E(img)}">' if img else ''}
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{p}style.css">
+{extra}
+</head>'''
+
+def header(depth):
+    return f'''<header class="site-header no-print">
+  <div class="wrap bar">
+    <a class="brand" href="{url('', depth)}"><span class="brand-mark">{ICON_BOOK}</span><span><span class="brand-name">{NAME}</span><span class="brand-sub">Oppskrifter inspirert av alt mulig</span></span></a>
+    <nav class="bar-actions" aria-label="Hovedmeny">
+      <button type="button" class="btn btn-ghost" id="favNav" title="Vis lagrede favoritter">{fav_svg()}<span class="hide-sm">Favoritter</span><span class="count" id="favCount">0</span></button>
+      <button type="button" class="btn btn-primary" id="randomBtn" title="Trekk en tilfeldig middag">{ICON_DICE}<span class="hide-sm">Tilfeldig middag</span></button>
+    </nav>
+  </div>
+</header>'''
+
+def footer(depth):
+    cats = ''.join(f'<a href="{url("kategori/" + c[0] + "/", depth)}">{E(c[1])}</a>' for c in CATS)
+    return f'''<footer class="site-footer no-print">
+  <div class="wrap foot">
+    <div><strong class="serif">{NAME}</strong><span> – oppskrifter inspirert av alt mulig, testet og prøvd ut til jeg liker dem. Av {AUTHOR}.</span></div>
+    <nav class="foot-links" aria-label="Kategorier"><a href="{url('', depth)}">Alle oppskrifter</a>{cats}</nav>
+  </div>
+</footer>
+<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>'''
+
+def index_json(depth):
+    data = [{'t': r['title'], 'u': r['slug'] + '.html'} for r in site_order]
+    return '<script id="recipe-index" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+def card(r, depth):
+    link = url(r['slug'] + '.html', depth)
+    prev = ', '.join(r['flat'][:3]) + (' …' if len(r['flat']) > 3 else '')
+    search = ' '.join([r['title'], ' '.join(r['tags']), CATMAP[r['cat']][1], ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
+    im = img_url(r['image'], 640)
+    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-min="{r['minutes']}" data-date="{r['published']}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
+  <div class="card-img img-box"><img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
+  <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="Lagre {E(r['title'])} i favoritter">{fav_svg()}</button>
+  <div class="card-body">
+    <div class="card-meta">⏱ {E(r['time'])} · {len(r['flat'])} ingredienser</div>
+    <h3><a class="stretch" href="{link}">{E(r['h1'])}</a></h3>
+    {f'<div class="card-sub">{E(r["sub"])}</div>' if r['sub'] else ''}
+    <p>{E(prev)}</p>
+  </div>
+</article>'''
+
+def page_index():
+    depth = 0
+    n = len(recipes)
+    pills = '<button type="button" class="pill active" data-cat="all">Alle <span>%d</span></button>' % n + ''.join(
+        f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if r["cat"] == c[0])}</span></button>' for c in CATS)
+    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{['I','II','III','IV','V'][i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if r["cat"] == c[0])} oppskrifter →</span></a>''' for i, c in enumerate(CATS))
+    ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': 'nb',
+          'description': 'Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'author': {'@type': 'Person', 'name': AUTHOR}}
+    h = head('Oppskrift – oppskrifter inspirert av alt mulig', 'Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem. Fisk, pasta, thai, taco, brød og dessert.', 'index.html', depth,
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+    return h + f'''
+<body class="page-home">
+<a class="skip" href="#oppskrifter">Hopp til oppskriftene</a>
+{header(depth)}
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Oversikt &amp; søk</span>
+    <h1 class="serif">Hva skal vi lage i dag?</h1>
+    <p class="lead">Søk på råvarer, filtrer på kjøkken eller tid, eller bla kapittel for kapittel. {n} oppskrifter, alle testet hjemme.</p>
+    <div class="controls no-print">
+      <label class="search"><span class="sr">Søk i oppskrifter</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="q" placeholder="Søk i tittel, ingredienser (lime, svineknoke, steinbit) eller steg …" autocomplete="off"></label>
+      <div class="toggles">
+        <button type="button" class="btn btn-outline" id="quick" aria-pressed="false">⚡ Under 30 min</button>
+        <button type="button" class="btn btn-outline" id="onlyFav" aria-pressed="false"><span class="heart">♥</span> Kun favoritter</button>
+        <label class="sr" for="sort">Sorter</label>
+        <select id="sort" class="select"><option value="default">Standard rekkefølge</option><option value="alpha">Alfabetisk (A–Å)</option><option value="quickest">Raskest først</option><option value="newest">Nyeste først</option></select>
+      </div>
+    </div>
+    <div class="pills no-print" id="pills" role="group" aria-label="Kjøkken">{pills}</div>
+  </div>
+</section>
+<section class="wrap results" id="oppskrifter">
+  <div class="results-bar"><p id="counter" aria-live="polite">Viser {n} av {n} oppskrifter</p><button type="button" class="link-btn" id="reset" hidden>Nullstill alle filtre</button></div>
+  <div class="grid" id="grid">
+{chr(10).join(card(r, depth) for r in site_order)}
+  </div>
+  <div class="empty" id="empty" hidden><h2 class="serif">Ingen oppskrifter funnet</h2><p>Prøv å fjerne et filter eller søke på en annen ingrediens.</p><button type="button" class="btn btn-primary" id="empty-reset">Vis alle {n} oppskrifter</button></div>
+</section>
+<section class="chapters-sec">
+  <div class="wrap"><h2 class="serif">Bla i kapitler</h2><div class="chapters">{chapters}</div></div>
+</section>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{prefix(depth)}app.js" defer></script>
+</body></html>'''
+
+def page_category(c):
+    depth = 2; slug, name, intro = c
+    items = [r for r in site_order if r['cat'] == slug]
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name + ' – ' + NAME, 'url': f'{SITE}/kategori/{slug}/',
+          'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f"{SITE}/{r['slug']}.html"} for r in items]}
+    h = head(f'{name} – oppskrifter | {NAME}', f'{intro} {len(items)} oppskrifter.', f'kategori/{slug}/index.html', depth,
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+    return h + f'''
+<body class="page-cat">
+{header(depth)}
+<main class="wrap results">
+  <nav class="crumbs" aria-label="Brødsmulesti"><a href="{url('', depth)}">Oppskrifter</a><span>/</span><span>{E(name)}</span></nav>
+  <h1 class="serif">{E(name)}</h1>
+  <p class="lead">{E(intro)}</p>
+  <div class="grid">{chr(10).join(card(r, depth) for r in items)}</div>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{prefix(depth)}app.js" defer></script>
+</body></html>'''
+
+def page_recipe(r):
+    path = r['slug'] + '.html'; depth = r['slug'].count('/')
+    cat = CATMAP[r['cat']]
+    same = [x for x in site_order if x['cat'] == r['cat']]
+    i = same.index(r); prv = same[i - 1] if i > 0 else None; nxt = same[i + 1] if i < len(same) - 1 else None
+    related = [x for x in same if x is not r][:3]
+    big = img_url(r['image'], 1000)
+    desc = f"{r['title']}: {r['note'] + '. ' if r['note'] else ''}Tid: {r['time']}. Ingredienser: {', '.join(re.sub(r'^[\d,./–\- ]+(ss|ts|dl|g|cup|cups|stk|pk|pose|boks|neve|bunt|kvist|kvister|fedd)?\s*', '', x) for x in r['flat'][:5])} …"
+    ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['title'], 'datePublished': r['published'], 'inLanguage': 'nb',
+          'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': cat[1],
+          'keywords': ', '.join(r['tags']), 'recipeIngredient': r['flat'],
+          'recipeInstructions': [{'@type': 'HowToStep', 'text': s} for s in r['steps_text']]}
+    if big: ld['image'] = [big]
+    if r['servings']: ld['recipeYield'] = r['servings']
+    h = head(f"{r['title']} – oppskrift | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', og_img=big, og_type='article')
+    groups = ''
+    for g in r['groups']:
+        groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
+            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>'
+    steps = ''; n = 0
+    for s in r['steps']:
+        if isinstance(s, dict): steps += f'<li class="step-head" role="presentation"><h3>{E(s["heading"])}</h3></li>'
+        else: n += 1; steps += f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(s)}</p></li>'
+    chips = f'<span class="chip">⏱ {E(r["time"])}</span>' + (f'<span class="chip">{E(r["servings"])}</span>' if r['servings'] else '')
+    tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
+    nav = ''
+    if prv: nav += f'<a class="pn" href="{url(prv["slug"] + ".html", depth)}"><small>← Forrige i kapittelet</small><span class="serif">{E(prv["h1"])}</span></a>'
+    else: nav += '<span></span>'
+    if nxt: nav += f'<a class="pn right" href="{url(nxt["slug"] + ".html", depth)}"><small>Neste i kapittelet →</small><span class="serif">{E(nxt["h1"])}</span></a>'
+    return h + f'''
+<body class="page-recipe" data-slug="{E(r['slug'])}">
+{header(depth)}
+<main class="wrap recipe">
+  <nav class="crumbs no-print" aria-label="Brødsmulesti"><a href="{url('', depth)}">Oppskrifter</a><span>/</span><a href="{url('kategori/' + cat[0] + '/', depth)}">{E(cat[1])}</a><span>/</span><span>{E(r['h1'])}</span></nav>
+  <article>
+  <div class="r-top">
+    <figure class="r-img img-box">{f'<img src="{E(big)}" alt="{E(r["title"])}" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''}{f'<figcaption>{E(r["credit"])}</figcaption>' if r['credit'] else ''}</figure>
+    <div class="r-head">
+      <a class="cat-pill" href="{url('kategori/' + cat[0] + '/', depth)}">{E(cat[1])}</a>
+      <h1 class="serif">{E(r['h1'])}</h1>
+      {f'<p class="r-sub">{E(r["sub"])}</p>' if r['sub'] else ''}
+      <div class="chips">{chips}</div>
+      {f'<p class="r-note">{E(r["note"])}</p>' if r['note'] else ''}
+      <div class="tags">{tags}</div>
+      <div class="r-actions no-print">
+        <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ Kokkemodus</button>
+        <button type="button" class="btn btn-outline fav-btn" data-fav="{E(r['slug'])}" aria-pressed="false">{fav_svg()}<span class="fav-label">Lagre</span></button>
+        <button type="button" class="btn btn-outline" id="print">Skriv ut</button>
+      </div>
+    </div>
+  </div>
+  <div class="r-cols">
+    <section class="ing-card" aria-labelledby="ing-h">
+      <div class="ing-head"><h2 class="serif" id="ing-h">Ingredienser</h2><span class="small">{len(r['flat'])} stk</span></div>
+      <div class="scale no-print" role="group" aria-label="Skaler mengder"><span>Skaler:</span>
+        <button type="button" data-mult="0.5" aria-pressed="false">0,5x</button><button type="button" data-mult="1" aria-pressed="true">1x</button><button type="button" data-mult="1.5" aria-pressed="false">1,5x</button><button type="button" data-mult="2" aria-pressed="false">2x</button></div>
+      {groups}
+      <button type="button" class="btn btn-soft block no-print" id="copyList">Kopier handleliste</button>
+    </section>
+    <section class="steps-card" aria-labelledby="steps-h">
+      <div class="ing-head"><h2 class="serif" id="steps-h">Fremgangsmåte</h2><span class="small no-print">Trykk på et steg for å krysse det av</span></div>
+      <ol class="steps">{steps}</ol>
+    </section>
+  </div>
+  </article>
+  <nav class="pn-row no-print" aria-label="Flere oppskrifter">{nav}</nav>
+  <section class="more no-print"><h2 class="serif">Flere i {E(cat[1])}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{prefix(depth)}app.js" defer></script>
+</body></html>'''
+
+def page_404():
+    depth = 0
+    return head('Siden finnes ikke – ' + NAME, 'Fant ikke siden du lette etter.', '404.html', 0).replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="/style.css">') + f'''
+<body><main class="wrap" style="padding:96px 0;text-align:center"><h1 class="serif">Fant ikke siden</h1><p class="lead">Kanskje oppskriften har fått ny adresse. Se alle oppskriftene her:</p><p><a class="btn btn-primary" href="/">Til oppskriftene</a></p></main></body></html>'''
+
+def write(path, content):
+    f = DIST / path; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(content, encoding='utf-8')
+
+if DIST.exists(): shutil.rmtree(DIST)
+DIST.mkdir()
+for f in ['style.css', 'app.js', 'favicon.svg']: shutil.copy(ROOT / 'src' / f, DIST / f)
+write('index.html', page_index())
+for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
+for r in recipes: write(r['slug'] + '.html', page_recipe(r))
+if not PREVIEW:
+    write('404.html', page_404())
+    urls = [SITE + '/'] + [f'{SITE}/kategori/{c[0]}/' for c in CATS] + [f"{SITE}/{r['slug']}.html" for r in recipes]
+    dates = {f"{SITE}/{r['slug']}.html": r['published'] for r in recipes}
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'<url><loc>{u}</loc>' + (f'<lastmod>{dates[u]}</lastmod>' if u in dates else '') + '</url>\n' for u in urls) + '</urlset>\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    adsfile = ROOT / 'src/ads.txt'
+    if adsfile.exists(): shutil.copy(adsfile, DIST / 'ads.txt')
+    # 301-omdirigering av gamle Blogger-etiketter til nye kategorisider
+    labels = {}
+    for r in recipes:
+        for t in r['tags']: labels.setdefault(t, {}).setdefault(r['cat'], 0); labels[t][r['cat']] += 1
+    red = ''.join(f'Redirect 301 /search/label/{t} /kategori/{max(v, key=v.get)}/\n' for t, v in sorted(labels.items()))
+    write('.htaccess', f'''# Genereres av build.py
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+# Gamle Blogger-etiketter -> nye kategorisider
+{red}Redirect 301 /search/label /
+Redirect 301 /feeds/posts/default /sitemap.xml
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+''')
+print('Bygget', len(recipes), 'oppskrifter ->', DIST, '(%d filer)' % sum(1 for _ in DIST.rglob('*') if _.is_file()))
