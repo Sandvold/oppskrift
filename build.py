@@ -525,6 +525,25 @@ def _recipe_html(rc):
     st = ''.join(f'<li>{E(x[L])}</li>' for x in rc['steps'])
     return f'''<p class="fest-rec-note">{E(rc['note'][L])}</p><div class="fest-rec-cols"><div><h3 class="serif">{t('Ingredienser', 'Ingredients')}</h3>{gs}</div><div><h3 class="serif">{t('Fremgangsmåte', 'Method')}</h3><ol>{st}</ol></div></div>'''
 
+
+def fest_abs(n, size):
+    v = hashlib.md5((ROOT / f'src/img/{n}-{size}.jpg').read_bytes()).hexdigest()[:6]
+    return f'{SITE}/img/{n}-{size}.jpg?v={v}'
+def fest_minutes(txt):
+    """Grov tolkning av norsk tidstekst («1 time 30 minutter», «3 t 45 min»); deler etter «+» ignoreres."""
+    txt = txt.split('+')[0]; mn = 0
+    mh = re.search(r'(\d+)\s*(?:timer|time|t)\b', txt); mm = re.search(r'(\d+)\s*(?:minutter|min)\b', txt)
+    if mh: mn += int(mh.group(1)) * 60
+    if mm: mn += int(mm.group(1))
+    return mn
+def fest_short(names, limit=150):
+    out = ''
+    for n in names:
+        nxt = (out + ', ' if out else '') + n
+        if len(nxt) > limit: break
+        out = nxt
+    return out
+
 def page_fest():
     """Oversikt over festmenyene: klikkbare kort."""
     depth = 1
@@ -543,12 +562,16 @@ def page_fest():
         cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
         cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:7])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
         cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
-    h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('7-retters festmenyer', 'Seven-course feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
+          'hasPart': [{'@type': 'ItemList', 'name': m['title'][LANG], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/'} for m in F['menus']]}
+    h = head(t('Festmeny: 7-retters menyer med oppskrifter og vin | ', 'Feast menus: seven-course menus with recipes and wine | ') + NAME,
+             t('Ulike 7-retters festmenyer til middagsselskap: oppskrifter på alle rettene, vintype til hver rett og tips til forberedelser.', 'Different seven-course feast menus for dinner parties: recipes for every course, a wine style for each dish and prep tips.'),
+             'fest/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
 <main>
-  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike 7-retters menyer', 'Different seven-course menus')}</h1><span class="fest-orn" aria-hidden="true"></span></div></div>
+  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike 7-retters menyer', 'Different seven-course menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten.', 'Complete seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook.')}</p></div></div>
   <div class="wrap fest-wrap fest-wide"><div class="fest-cards">{cards}</div></div>
 </main>
 {footer(depth)}
@@ -575,7 +598,21 @@ def page_fest_menu(m):
   <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
   <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
 </section>'''
-    h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + _fest_font(th))
+    names = [c['name'][LANG] for c in m['courses']]
+    il = []
+    for i, c in enumerate(m['courses'], 1):
+        if c.get('recipe'): u_ = f'{SITE}/{LANGDIR}fest/{m["id"]}/{c["id"]}/'
+        else:
+            rs_ = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]; u_ = f'{SITE}/{LANGDIR}{rs_[0]["slug"]}.html' if rs_ else None
+        il.append({'@type': 'ListItem', 'position': i, 'name': c['name'][LANG], **({'url': u_} if u_ else {})})
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': t(f'{m["title"][LANG]}: 7-retters festmeny', f'{m["title"][LANG]}: seven-course feast menu'), 'description': m['intro'][LANG], 'numberOfItems': len(il), 'itemListElement': il}
+    bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': t('Fest', 'Feast'), 'item': f'{SITE}/{LANGDIR}fest/'},
+        {'@type': 'ListItem', 'position': 2, 'name': m['title'][LANG]}]}
+    mimg = next((fest_abs(c['image'], 1200) for c in m['courses'] if c.get('image')), None)
+    h = head(t(f'{m["title"][LANG]}: 7-retters festmeny med oppskrifter og vin | ', f'{m["title"][LANG]}: seven-course feast menu with recipes and wine | ') + NAME,
+             t('7-retters festmeny: ', 'Seven-course feast menu: ') + fest_short(names, 110) + t('. Oppskrifter og vintype til hver rett.', '. Recipes and a wine style for each dish.'),
+             f'fest/{m["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=mimg)
     return h + f'''
 <body class="kb th-{th}">
 {header(depth, 'fest')}
@@ -597,7 +634,21 @@ def page_fest_course(m, c):
         flat += len(g['items'])
     steps = ''.join(f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(x[L_])}</p></li>' for n, x in enumerate(rc['steps'], 1))
     wine = f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][L_])}</p>' if c.get('wine') else ''
-    h = head(c['name'][L_] + ' | ' + m['title'][L_] + ' | ' + NAME, c['desc'][L_], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + _fest_font(th))
+    mins = fest_minutes(rc['time']['nb'])
+    ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': c['name'][L_], 'inLanguage': LANG, 'author': {'@type': 'Person', 'name': AUTHOR}, 'description': c['desc'][L_],
+          'recipeCategory': t('Festmeny', 'Feast menu') + ' – ' + c['eyebrow'][L_], 'keywords': ', '.join([t('festmeny', 'feast menu'), t('7-retters meny', 'seven-course menu'), m['title'][L_]]),
+          'recipeYield': rc['serves'][L_], 'recipeIngredient': [x[L_] for g in rc['groups'] for x in g['items']],
+          'recipeInstructions': [{'@type': 'HowToStep', 'text': x[L_]} for x in rc['steps']]}
+    if mins: ld['totalTime'] = iso_dur(mins)
+    if c.get('image'): ld['image'] = [fest_abs(c['image'], 1200)]
+    bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': t('Fest', 'Feast'), 'item': f'{SITE}/{LANGDIR}fest/'},
+        {'@type': 'ListItem', 'position': 2, 'name': m['title'][L_], 'item': f'{SITE}/{LANGDIR}fest/{m["id"]}/'},
+        {'@type': 'ListItem', 'position': 3, 'name': c['name'][L_]}]}
+    wdesc = (' ' + t('Vin: ', 'Wine: ') + c['wine'][L_] + '.') if c.get('wine') else ''
+    h = head(t(f'{c["name"][L_]}: oppskrift og vin | {m["title"][L_]} | ', f'{c["name"][L_]}: recipe and wine | {m["title"][L_]} | ') + NAME,
+             c['desc'][L_] + ' ' + t('Rett fra en 7-retters festmeny.', 'A course from a seven-course feast menu.') + wdesc,
+             f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=(fest_abs(c['image'], 1200) if c.get('image') else None), og_type='article')
     return h + f'''
 <body class="page-recipe th-{th}" data-slug="fest-{E(m['id'])}-{E(c['id'])}">
 {header(depth, 'fest')}
@@ -704,7 +755,8 @@ for _lang in ('nb', 'en'):
 prep('nb')
 if not PREVIEW:
     write('404.html', page_404())
-    rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + [r['slug'] + '.html' for r in recipes]
+    _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
+    rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
     def entry(path, L):
         u = SITE + '/' + ('en/' if L == 'en' else '') + path
