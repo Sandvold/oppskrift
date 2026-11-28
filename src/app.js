@@ -122,4 +122,17 @@
       else if (wake) { try { await wake.release(); } catch (e) {} wake = null; }
     });
   }
+  // Samtykke (Consent Mode v2)
+  var cb = $('#consent');
+  if (cb) {
+    var stored = null; try { stored = localStorage.getItem('oppskrift_consent_v1'); } catch (e) {}
+    if (!stored) cb.hidden = false;
+    function setConsent(v) {
+      try { localStorage.setItem('oppskrift_consent_v1', v); } catch (e) {}
+      if (window.gtag) gtag('consent', 'update', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
+      cb.hidden = true;
+    }
+    $('#consentYes').addEventListener('click', function () { setConsent('granted'); });
+    $('#consentNo').addEventListener('click', function () { setConsent('denied'); });
+  }
 })();

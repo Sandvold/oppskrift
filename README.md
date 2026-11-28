@@ -19,3 +19,6 @@ Eksisterende oppskrifter beholder sine gamle Blogger-stier (`/2021/04/carnitas.h
 - Bytte ut bilder som er hotlinket fra Blogger/andre sider med egne.
 - Erstatte gammel Universal Analytics.
 - `src/ads.txt` er kopiert fra bloggen.
+
+## Analytics og annonser
+Konfig ligger i `data/site.json`: `ga_id` (Google Analytics 4, formatet `G-XXXXXXXXXX`; tom = ingen analytics) og `adsense` (publisher-ID). Skriptene lastes med Google Consent Mode v2 (alt nektet til besøkende godtar i banneren). Før annonser vises i EU/EØS krever Google en sertifisert samtykkeløsning (CMP): slå på «Personvern og meldinger» i AdSense. Slå også på Auto-annonser i AdSense for domenet.
