@@ -16,16 +16,16 @@ E = html.escape
 def t(nb, en): return en if LANG == 'en' else nb
 
 CATS_NB = [
- ('fisk-sjomat', 'Fisk & sjømat', 'Fra sprøstekt laks, dorado og kveite til dampet rødspette med ingefær og soya. Enkle, friske retter der råvaren spiller hovedrollen.'),
- ('asiatisk-thai', 'Asiatisk & Thai', 'Raske, aromatiske hverdagsretter med lime, chili, fiskesaus og friske urter, klare på 10 til 30 minutter.'),
+ ('fisk-sjomat', 'Fisk & sjømat', 'Fra sprøstekt laks, dorado og kveite til ishavsrøye med salsa verde og isgalt med gulrotpuré. Enkle, friske retter der råvaren spiller hovedrollen.'),
+ ('asiatisk-thai', 'Asiatisk & Thai', 'Raske, aromatiske retter med lime, chili, fiskesaus og friske urter, fra thailandsk larb og omelett til bakt rødspette og sashimi med soya og ingefær.'),
  ('meksikansk-taco', 'Meksikansk & taco', 'Alt til et komplett tacobord: langtidskokt carnitas, grillet maissalat, syrlig kål og fersk pico de gallo.'),
  ('italiensk-pasta', 'Italiensk & pasta', 'Hjemmelaget pasta, fersk pizzasaus, sprø pizzabunn, reker i hvitløkssmør og klassisk kylling cacciatore.'),
  ('tilbehor-gront', 'Tilbehør & grønt', 'Kremede pureer og andre tilbehør som løfter hovedretten: enkle, smakfulle grønnsaker og sauser til kjøtt og fisk.'),
  ('bakst-dessert', 'Bakst & dessert', 'Luftige pitabrød, sprø baguetter, saftige kanelboller med kremostglasur og mørk, konfektaktig brownie.'),
 ]
 CATS_EN = [
- ('fisk-sjomat', 'Fish & seafood', 'From crispy salmon, dorado and halibut to steamed plaice with ginger and soy. Simple, fresh dishes where the main ingredient takes center stage.'),
- ('asiatisk-thai', 'Asian & Thai', 'Quick, aromatic weeknight dishes with lime, chili, fish sauce and fresh herbs, ready in 10 to 30 minutes.'),
+ ('fisk-sjomat', 'Fish & seafood', 'From crispy salmon, dorado and halibut to Arctic char with salsa verde and grenadier with carrot purée. Simple, fresh dishes where the main ingredient takes center stage.'),
+ ('asiatisk-thai', 'Asian & Thai', 'Quick, aromatic dishes with lime, chili, fish sauce and fresh herbs, from Thai larb and omelet to baked plaice and sashimi with soy and ginger.'),
  ('meksikansk-taco', 'Mexican & tacos', 'Everything for a complete taco table: slow-cooked carnitas, grilled corn salad, tangy cabbage and fresh pico de gallo.'),
  ('italiensk-pasta', 'Italian & pasta', 'Homemade pasta, fresh pizza sauce, crisp pizza dough, shrimp in garlic butter and classic chicken cacciatore.'),
  ('tilbehor-gront', 'Sides & vegetables', 'Creamy purées and other sides that lift the main course: simple, flavorful vegetables and sauces for meat and fish.'),
@@ -35,8 +35,8 @@ CATS = CATS_NB
 CATMAP = {c[0]: c for c in CATS}
 def classify(tags):
     l = [t.lower() for t in tags]
-    if any(t in l for t in ['fisk', 'sei', 'isgalte', 'rødspette']): return 'fisk-sjomat'
     if any(t in l for t in ['thai', 'asiatisk']): return 'asiatisk-thai'
+    if any(t in l for t in ['fisk', 'sei', 'isgalte', 'rødspette']): return 'fisk-sjomat'
     if any(t in l for t in ['meksikansk', 'taco']): return 'meksikansk-taco'
     if any(t in l for t in ['italiensk', 'pasta']): return 'italiensk-pasta'
     if any(t in l for t in ['puré', 'grønnsaker']): return 'tilbehor-gront'
