@@ -1868,6 +1868,838 @@
           "image": "m2-lammecarre"
         }
       ]
+    },
+    {
+      "id": "hav-og-storfe",
+      "theme": "hav",
+      "title": {
+        "nb": "Hav og storfe",
+        "en": "Sea and beef"
+      },
+      "kicker": {
+        "nb": "Syv retter",
+        "en": "Seven courses"
+      },
+      "date": {
+        "nb": "",
+        "en": ""
+      },
+      "intro": {
+        "nb": "Kveite to ganger, en klar tomatconsommé og bao av høyrygg, før smeltet Mont d’Or og dry aged entrecôte med kamskjell.",
+        "en": "Halibut twice, a clear tomato consommé and pork loin bao, before melted Mont d’Or and dry-aged entrecôte with scallops."
+      },
+      "courses": [
+        {
+          "id": "kveite-crudo",
+          "eyebrow": {
+            "nb": "Rå",
+            "en": "Raw"
+          },
+          "name": {
+            "nb": "Crudo av kveite",
+            "en": "Halibut crudo"
+          },
+          "desc": {
+            "nb": "Tynne skiver rå kveite, lime, olivenolje og flaksalt. Ingenting annet.",
+            "en": "Thin slices of raw halibut, lime, olive oil and flaky salt. Nothing else."
+          },
+          "wine": {
+            "nb": "Champagne, gjerne blanc de blancs",
+            "en": "Champagne, preferably blanc de blancs"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "20 minutter",
+              "en": "20 minutes"
+            },
+            "note": {
+              "nb": "Kjøp kveite av sashimikvalitet og bruk den samme dag. Salt og lime først rett før servering, ellers «koker» syren fisken.",
+              "en": "Buy sashimi-grade halibut and use it the same day. Add salt and lime only just before serving, or the acid will \"cook\" the fish."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Crudo",
+                  "en": "Crudo"
+                },
+                "items": [
+                  {
+                    "nb": "400 g kveitefilet, sashimikvalitet, uten skinn",
+                    "en": "400 g halibut fillet, sashimi grade, skinless"
+                  },
+                  {
+                    "nb": "2 lime, saft og skall",
+                    "en": "2 limes, juice and zest"
+                  },
+                  {
+                    "nb": "3 ss god olivenolje",
+                    "en": "3 tbsp good olive oil"
+                  },
+                  {
+                    "nb": "1 ts flaksalt",
+                    "en": "1 tsp flaky salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "4 reddiker, i tynne skiver",
+                    "en": "4 radishes, thinly sliced"
+                  },
+                  {
+                    "nb": "Noen kvister dill",
+                    "en": "A few sprigs of dill"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Legg kveiten i fryseren i 15–20 minutter, så blir den fast og lett å skjære tynt.",
+                "en": "Put the halibut in the freezer for 15–20 minutes so it firms up and is easy to slice thinly."
+              },
+              {
+                "nb": "Skjær fisken i tynne skiver på tvers med en skarp kniv og legg dem løst utover kalde tallerkener.",
+                "en": "Slice the fish thinly across the grain with a sharp knife and lay the slices loosely on chilled plates."
+              },
+              {
+                "nb": "Rett før servering: dryss over flaksalt, limesaft og limeskall, og drypp over olivenolje.",
+                "en": "Just before serving: sprinkle over flaky salt, lime juice and zest, and drizzle with olive oil."
+              },
+              {
+                "nb": "Legg på reddikskiver og dill. Server med en gang.",
+                "en": "Add the radish slices and dill. Serve immediately."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kveite-sandefjordsmor",
+          "eyebrow": {
+            "nb": "Fisk",
+            "en": "Fish"
+          },
+          "name": {
+            "nb": "Kveite i Sandefjordsmør",
+            "en": "Halibut in Sandefjord butter"
+          },
+          "desc": {
+            "nb": "Forsiktig gjenget kveite med den klassiske sausen av hvitvin, fløte og kaldt smør.",
+            "en": "Gently cooked halibut with the classic sauce of white wine, cream and cold butter."
+          },
+          "wine": {
+            "nb": "Chardonnay, ung hvit burgunder",
+            "en": "Chardonnay, young white Burgundy"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "45 minutter",
+              "en": "45 minutes"
+            },
+            "note": {
+              "nb": "Sausen må ikke koke etter at smøret er i, da skiller den seg. Kveite blir tørr fort, så ta den ut ved 50 °C i kjernen. Resepten er skrevet av Claude etter en vanlig variant av Sandefjordsmør, så sjekk mengdene mot din egen.",
+              "en": "The sauce must not boil once the butter is in, or it splits. Halibut dries out quickly, so take it out at a core temperature of 50 °C. The recipe was written by Claude from a common version of Sandefjord butter, so check the quantities against your own."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Kveite",
+                  "en": "Halibut"
+                },
+                "items": [
+                  {
+                    "nb": "6 biter kveitefilet à ca. 120 g",
+                    "en": "6 pieces halibut fillet, about 120 g each"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  },
+                  {
+                    "nb": "1 ss smør",
+                    "en": "1 tbsp butter"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Sandefjordsmør",
+                  "en": "Sandefjord butter"
+                },
+                "items": [
+                  {
+                    "nb": "2 sjalottløk, finhakket",
+                    "en": "2 shallots, finely chopped"
+                  },
+                  {
+                    "nb": "1,5 dl tørr hvitvin",
+                    "en": "150 ml dry white wine"
+                  },
+                  {
+                    "nb": "0,5 dl hvitvinseddik",
+                    "en": "50 ml white wine vinegar"
+                  },
+                  {
+                    "nb": "1 dl fløte",
+                    "en": "100 ml cream"
+                  },
+                  {
+                    "nb": "150 g kaldt smør, i terninger",
+                    "en": "150 g cold butter, cubed"
+                  },
+                  {
+                    "nb": "1 ss sitronsaft",
+                    "en": "1 tbsp lemon juice"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Salt kveiten og la den ligge 15 minutter. Sett ovnen på 90 °C.",
+                "en": "Salt the halibut and let it sit for 15 minutes. Set the oven to 90 °C."
+              },
+              {
+                "nb": "Sauce: kok sjalottløk, hvitvin og eddik inn til ca. 2 ss gjenstår.",
+                "en": "Sauce: simmer the shallots, wine and vinegar until about 2 tbsp remain."
+              },
+              {
+                "nb": "Tilsett fløten og kok inn til det tykner litt, ca. 3 minutter.",
+                "en": "Add the cream and reduce until slightly thickened, about 3 minutes."
+              },
+              {
+                "nb": "Ta kjelen av varmen og visp inn det kalde smøret, en terning om gangen. Sil om du vil ha den glatt, og smak til med sitron og salt. Hold den varm, men ikke over 60 °C.",
+                "en": "Take the pan off the heat and whisk in the cold butter one cube at a time. Strain if you want it smooth, and season with lemon and salt. Keep it warm, but not above 60 °C."
+              },
+              {
+                "nb": "Pensle kveiten med smør og legg den på et fat. Stek i ovnen til kjernen er 50 °C, 15–20 minutter.",
+                "en": "Brush the halibut with butter and place it on a tray. Cook in the oven until the core reaches 50 °C, 15–20 minutes."
+              },
+              {
+                "nb": "Server kveiten med sausen rundt.",
+                "en": "Serve the halibut with the sauce around it."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tomatconsomme",
+          "eyebrow": {
+            "nb": "Konsommé",
+            "en": "Consommé"
+          },
+          "name": {
+            "nb": "Tomatconsommé",
+            "en": "Tomato consommé"
+          },
+          "desc": {
+            "nb": "Krystallklar, kald tomatsuppe som smaker mer av tomat enn tomaten selv.",
+            "en": "Crystal-clear, cold tomato soup that tastes more of tomato than the tomato itself."
+          },
+          "wine": {
+            "nb": "Lett pinot noir, eller sauvignon blanc",
+            "en": "Light Pinot Noir, or Sauvignon Blanc"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "30 minutter + frysing og dryppetid over natten",
+              "en": "30 minutes + freezing and overnight draining"
+            },
+            "note": {
+              "nb": "Ikke press eller rør i posen, da blir consommeen uklar. Server den kald i skåler som står i isbad. Teknikken er en vanlig for klar tomatconsommé; Claude har skrevet mengdene, så smak til.",
+              "en": "Do not squeeze or stir the bag, or the consommé turns cloudy. Serve it cold in bowls set in an ice bath. The technique is a standard one for clear tomato consommé; Claude wrote the quantities, so season to taste."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Consommé",
+                  "en": "Consommé"
+                },
+                "items": [
+                  {
+                    "nb": "2 kg modne tomater",
+                    "en": "2 kg ripe tomatoes"
+                  },
+                  {
+                    "nb": "15 g salt",
+                    "en": "15 g salt"
+                  },
+                  {
+                    "nb": "1 ts sukker",
+                    "en": "1 tsp sugar"
+                  },
+                  {
+                    "nb": "1 bunt basilikum",
+                    "en": "1 bunch basil"
+                  },
+                  {
+                    "nb": "1 ss sherryeddik",
+                    "en": "1 tbsp sherry vinegar"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "6 små cherrytomater, i terninger",
+                    "en": "6 small cherry tomatoes, diced"
+                  },
+                  {
+                    "nb": "Basilikumolje eller god olivenolje",
+                    "en": "Basil oil or good olive oil"
+                  },
+                  {
+                    "nb": "Is til isbadet",
+                    "en": "Ice for the ice bath"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Del tomatene i biter og kjør dem i blender sammen med salt, sukker, basilikum og eddik, helt glatt.",
+                "en": "Cut the tomatoes into pieces and blend them with the salt, sugar, basil and vinegar until completely smooth."
+              },
+              {
+                "nb": "Hell massen i en boks og frys den, helst over natten. Frysing bryter ned cellene og gjør at væsken renner klar.",
+                "en": "Pour the mixture into a container and freeze it, preferably overnight. Freezing breaks down the cells so the liquid runs clear."
+              },
+              {
+                "nb": "Legg en klede (ostekle eller ren mousselin) i en sikt over en stor bolle. Hell den frosne massen i og la den tine i kjøleskapet, 8–12 timer.",
+                "en": "Line a sieve with cheesecloth or clean muslin over a large bowl. Tip in the frozen mixture and let it thaw in the fridge for 8–12 hours."
+              },
+              {
+                "nb": "Løft kleden uten å presse. Væsken i bollen skal være klar og gyllen. Smak til med salt og eventuelt litt sukker.",
+                "en": "Lift out the cloth without squeezing. The liquid in the bowl should be clear and golden. Season with salt and a little sugar if needed."
+              },
+              {
+                "nb": "Sett bollen i et isbad i 30 minutter, så consommeen er helt kald.",
+                "en": "Set the bowl in an ice bath for 30 minutes so the consommé is completely cold."
+              },
+              {
+                "nb": "Legg tomatterningene i kalde skåler, hell consommeen over og drypp på noen dråper olje.",
+                "en": "Place the diced tomato in chilled bowls, pour the consommé over and add a few drops of oil."
+              }
+            ]
+          }
+        },
+        {
+          "id": "bao-hoyrygg",
+          "eyebrow": {
+            "nb": "Gris",
+            "en": "Pork"
+          },
+          "name": {
+            "nb": "Bao av høyrygg",
+            "en": "Pork loin bao"
+          },
+          "desc": {
+            "nb": "Myke dampede bao med saftig, glasert høyrygg og syrlig, hurtigsyltet agurk.",
+            "en": "Soft steamed bao with juicy glazed pork loin and tangy quick-pickled cucumber."
+          },
+          "wine": {
+            "nb": "Zinfandel",
+            "en": "Zinfandel"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "2 timer 30 minutter",
+              "en": "2 hours 30 minutes"
+            },
+            "note": {
+              "nb": "Du kan kjøpe ferdige bao i asiabutikk i stedet for å lage deigen. Kjernen i høyryggen skal være 62 °C før den hviler.",
+              "en": "You can buy ready-made bao in an Asian shop instead of making the dough. The core of the pork loin should reach 62 °C before it rests."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Bao (12 stk)",
+                  "en": "Bao (12 buns)"
+                },
+                "items": [
+                  {
+                    "nb": "500 g hvetemel",
+                    "en": "500 g wheat flour"
+                  },
+                  {
+                    "nb": "7 g tørrgjær",
+                    "en": "7 g dry yeast"
+                  },
+                  {
+                    "nb": "40 g sukker",
+                    "en": "40 g sugar"
+                  },
+                  {
+                    "nb": "1 ts salt",
+                    "en": "1 tsp salt"
+                  },
+                  {
+                    "nb": "1 ts bakepulver",
+                    "en": "1 tsp baking powder"
+                  },
+                  {
+                    "nb": "2,5 dl lunken melk",
+                    "en": "250 ml lukewarm milk"
+                  },
+                  {
+                    "nb": "2 ss nøytral olje",
+                    "en": "2 tbsp neutral oil"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Høyrygg",
+                  "en": "Pork loin"
+                },
+                "items": [
+                  {
+                    "nb": "900 g svinehøyrygg uten ben",
+                    "en": "900 g boneless pork loin"
+                  },
+                  {
+                    "nb": "1 dl soyasaus",
+                    "en": "100 ml soy sauce"
+                  },
+                  {
+                    "nb": "3 ss honning",
+                    "en": "3 tbsp honey"
+                  },
+                  {
+                    "nb": "3 ss hoisinsaus",
+                    "en": "3 tbsp hoisin sauce"
+                  },
+                  {
+                    "nb": "1 ss riseddik",
+                    "en": "1 tbsp rice vinegar"
+                  },
+                  {
+                    "nb": "3 fedd hvitløk, knust",
+                    "en": "3 cloves garlic, crushed"
+                  },
+                  {
+                    "nb": "1 ss revet ingefær",
+                    "en": "1 tbsp grated ginger"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Syltet agurk",
+                  "en": "Pickled cucumber"
+                },
+                "items": [
+                  {
+                    "nb": "1 agurk, i tynne skiver",
+                    "en": "1 cucumber, thinly sliced"
+                  },
+                  {
+                    "nb": "1 dl riseddik",
+                    "en": "100 ml rice vinegar"
+                  },
+                  {
+                    "nb": "1 ss sukker",
+                    "en": "1 tbsp sugar"
+                  },
+                  {
+                    "nb": "1 ts salt",
+                    "en": "1 tsp salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "Hoisinsaus",
+                    "en": "Hoisin sauce"
+                  },
+                  {
+                    "nb": "3 vårløk, i tynne skiver",
+                    "en": "3 spring onions, thinly sliced"
+                  },
+                  {
+                    "nb": "Koriander",
+                    "en": "Coriander"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Bao: bland mel, gjær, sukker, salt og bakepulver. Tilsett melk og olje og elt i 10 minutter til en glatt deig. Hev tildekket i 1 time.",
+                "en": "Bao: mix the flour, yeast, sugar, salt and baking powder. Add the milk and oil and knead for 10 minutes into a smooth dough. Prove covered for 1 hour."
+              },
+              {
+                "nb": "Høyrygg: bland soya, honning, hoisin, eddik, hvitløk og ingefær. Mariner kjøttet i minst 2 timer, gjerne over natten.",
+                "en": "Pork: mix the soy, honey, hoisin, vinegar, garlic and ginger. Marinate the meat for at least 2 hours, preferably overnight."
+              },
+              {
+                "nb": "Agurk: rør sukker og salt ut i eddiken, hell over agurken og la den stå i 30 minutter.",
+                "en": "Cucumber: stir the sugar and salt into the vinegar, pour over the cucumber and leave for 30 minutes."
+              },
+              {
+                "nb": "Sett ovnen på 150 °C. Stek høyryggen til kjernen er 62 °C, ca. 45 minutter, og pensle med marinaden underveis. Hvil 10 minutter.",
+                "en": "Set the oven to 150 °C. Roast the pork loin until the core is 62 °C, about 45 minutes, brushing with the marinade along the way. Rest for 10 minutes."
+              },
+              {
+                "nb": "Del deigen i 12, kjevle hver til en oval og brett sammen. Hev 20 minutter på bakepapir.",
+                "en": "Divide the dough into 12, roll each into an oval and fold over. Prove for 20 minutes on baking paper."
+              },
+              {
+                "nb": "Damp bao i 10 minutter over kokende vann til de er luftige.",
+                "en": "Steam the bao for 10 minutes over boiling water until fluffy."
+              },
+              {
+                "nb": "Skjær høyryggen i tynne skiver. Fyll bao med hoisin, kjøtt, agurk, vårløk og koriander.",
+                "en": "Slice the pork loin thinly. Fill the bao with hoisin, meat, cucumber, spring onion and coriander."
+              }
+            ]
+          }
+        },
+        {
+          "id": "mont-dor",
+          "eyebrow": {
+            "nb": "Ost",
+            "en": "Cheese"
+          },
+          "name": {
+            "nb": "Mont d'Or",
+            "en": "Mont d’Or"
+          },
+          "desc": {
+            "nb": "Hel Mont d’Or bakt i esken med hvitløk og timian, med varme poteter og brød.",
+            "en": "A whole Mont d’Or baked in its box with garlic and thyme, with warm potatoes and bread."
+          },
+          "wine": {
+            "nb": "Det som er åpent, osten passer til det meste",
+            "en": "Whatever is open, the cheese goes with almost anything"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "30 minutter",
+              "en": "30 minutes"
+            },
+            "note": {
+              "nb": "Mont d’Or selges bare i vintersesongen. Vinduet er kort, så kjøp den tidlig. Én ost på ca. 450 g holder til 6 som mellomrett.",
+              "en": "Mont d’Or is only sold in the winter season. The window is short, so buy it early. One cheese of about 450 g is enough for 6 as an in-between course."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Ost",
+                  "en": "Cheese"
+                },
+                "items": [
+                  {
+                    "nb": "1 Mont d’Or à ca. 450 g, i esken",
+                    "en": "1 Mont d’Or of about 450 g, in its box"
+                  },
+                  {
+                    "nb": "2 fedd hvitløk, i tynne skiver",
+                    "en": "2 cloves garlic, thinly sliced"
+                  },
+                  {
+                    "nb": "4 kvister timian",
+                    "en": "4 sprigs thyme"
+                  },
+                  {
+                    "nb": "1 dl hvitvin",
+                    "en": "100 ml white wine"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "600 g små nypoteter",
+                    "en": "600 g small new potatoes"
+                  },
+                  {
+                    "nb": "1 baguette, i skiver og ristet",
+                    "en": "1 baguette, sliced and toasted"
+                  },
+                  {
+                    "nb": "Cornichons",
+                    "en": "Cornichons"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Sett ovnen på 200 °C. Kok potetene møre i godt saltet vann.",
+                "en": "Set the oven to 200 °C. Boil the potatoes in well-salted water until tender."
+              },
+              {
+                "nb": "Ta osten ut av esken, fjern all plast og legg den tilbake. Stikk hull i toppen med en kniv, stikk inn hvitløk og timian og drypp over hvitvinen.",
+                "en": "Take the cheese out of the box, remove all plastic and put it back. Poke holes in the top with a knife, push in the garlic and thyme, and drizzle over the wine."
+              },
+              {
+                "nb": "Pakk esken inn i folie rundt sidene og bak på et fat i 20 minutter, til midten er helt flytende.",
+                "en": "Wrap the box in foil around the sides and bake on a tray for 20 minutes, until the middle is completely liquid."
+              },
+              {
+                "nb": "Server med en gang, med varme poteter, ristet brød og cornichons.",
+                "en": "Serve immediately, with warm potatoes, toasted bread and cornichons."
+              }
+            ]
+          }
+        },
+        {
+          "id": "entrecote-kamskjell",
+          "eyebrow": {
+            "nb": "Storfe",
+            "en": "Beef"
+          },
+          "name": {
+            "nb": "Dry aged entrecôte med kamskjell",
+            "en": "Dry-aged entrecôte with scallops"
+          },
+          "desc": {
+            "nb": "Hardt stekt, rosa entrecôte med raskt stekte kamskjell og brunet smør med sitron.",
+            "en": "Hard-seared, pink entrecôte with quickly seared scallops and brown butter with lemon."
+          },
+          "wine": {
+            "nb": "Nebbiolo (Barolo eller Barbaresco), med noen år på flaske",
+            "en": "Nebbiolo (Barolo or Barbaresco) with some bottle age"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "1 time 15 minutter",
+              "en": "1 hour 15 minutes"
+            },
+            "note": {
+              "nb": "Dry aged kjøtt er tørt på overflaten, så det tåler en veldig varm panne. Hold kjernen ved 52 °C for rosa kjøtt. Kamskjellene skal ha tørre overflater, ellers blir de ikke brune.",
+              "en": "Dry-aged meat is dry on the surface, so it tolerates a very hot pan. Keep the core at 52 °C for pink meat. The scallops need dry surfaces, or they will not brown."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Entrecôte",
+                  "en": "Entrecôte"
+                },
+                "items": [
+                  {
+                    "nb": "900 g dry aged entrecôte, uten ben, i 2 store biter",
+                    "en": "900 g dry-aged entrecôte, boneless, in 2 large pieces"
+                  },
+                  {
+                    "nb": "Flaksalt og pepper",
+                    "en": "Flaky salt and pepper"
+                  },
+                  {
+                    "nb": "1 ss nøytral olje",
+                    "en": "1 tbsp neutral oil"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Kamskjell",
+                  "en": "Scallops"
+                },
+                "items": [
+                  {
+                    "nb": "12 store kamskjell, uten rogn",
+                    "en": "12 large scallops, roe removed"
+                  },
+                  {
+                    "nb": "1 ss smør",
+                    "en": "1 tbsp butter"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Brunet smør",
+                  "en": "Brown butter"
+                },
+                "items": [
+                  {
+                    "nb": "80 g smør",
+                    "en": "80 g butter"
+                  },
+                  {
+                    "nb": "1 ss sitronsaft",
+                    "en": "1 tbsp lemon juice"
+                  },
+                  {
+                    "nb": "1 ss hakket persille",
+                    "en": "1 tbsp chopped parsley"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Ta kjøttet ut av kjøleskapet 1 time før. Sett ovnen på 120 °C.",
+                "en": "Take the meat out of the fridge 1 hour ahead. Set the oven to 120 °C."
+              },
+              {
+                "nb": "Salt kjøttet. Stek hardt i en veldig varm panne med olje, 2 minutter per side, til det er mørkt og skorpet.",
+                "en": "Salt the meat. Sear hard in a very hot pan with oil, 2 minutes per side, until dark and crusted."
+              },
+              {
+                "nb": "Legg kjøttet i ovnen til kjernen er 52 °C, 10–15 minutter. Hvil 10 minutter under folie.",
+                "en": "Place the meat in the oven until the core is 52 °C, 10–15 minutes. Rest for 10 minutes under foil."
+              },
+              {
+                "nb": "Brunet smør: kok smøret i en liten kjele til det er nøttebrunt og lukter ristet. Ta det av varmen, tilsett sitron og persille.",
+                "en": "Brown butter: cook the butter in a small pan until nut-brown and toasty. Take off the heat and add the lemon and parsley."
+              },
+              {
+                "nb": "Tørk kamskjellene godt og salt dem. Stek i smør i en varm panne i 1 minutt på hver side, til de er gyllne men fortsatt glassaktige i midten.",
+                "en": "Dry the scallops well and salt them. Sear in butter in a hot pan for 1 minute on each side, until golden but still glossy in the middle."
+              },
+              {
+                "nb": "Skjær kjøttet i skiver. Server med kamskjell og brunet smør over.",
+                "en": "Slice the meat. Serve with the scallops and brown butter over."
+              }
+            ]
+          }
+        },
+        {
+          "id": "ost",
+          "eyebrow": {
+            "nb": "Ost",
+            "en": "Cheese"
+          },
+          "name": {
+            "nb": "Ostefat",
+            "en": "Cheese plate"
+          },
+          "desc": {
+            "nb": "Noen få, gode oster med honning, nøtter og brød.",
+            "en": "A few good cheeses with honey, nuts and bread."
+          },
+          "wine": {
+            "nb": "Chardonnay, hvit burgunder",
+            "en": "Chardonnay, white Burgundy"
+          },
+          "links": [],
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "15 minutter",
+              "en": "15 minutes"
+            },
+            "note": {
+              "nb": "Osten var ikke valgt da menyen ble laget, så ta det som er best hos osteforhandleren. Ta den ut av kjøleskapet 1 time før servering.",
+              "en": "The cheese had not been chosen when the menu was made, so take whatever is best at the cheesemonger. Take it out of the fridge 1 hour before serving."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Ost",
+                  "en": "Cheese"
+                },
+                "items": [
+                  {
+                    "nb": "3 oster, til sammen ca. 400 g (f.eks. én myk, én halvfast og én blåmuggost)",
+                    "en": "3 cheeses, about 400 g in total (e.g. one soft, one semi-hard and one blue)"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Tilbehør",
+                  "en": "Accompaniments"
+                },
+                "items": [
+                  {
+                    "nb": "3 ss honning",
+                    "en": "3 tbsp honey"
+                  },
+                  {
+                    "nb": "100 g valnøtter",
+                    "en": "100 g walnuts"
+                  },
+                  {
+                    "nb": "Godt brød eller knekkebrød",
+                    "en": "Good bread or crispbread"
+                  },
+                  {
+                    "nb": "Druer eller fiken",
+                    "en": "Grapes or figs"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Ta osten ut av kjøleskapet 1 time før servering.",
+                "en": "Take the cheese out of the fridge 1 hour before serving."
+              },
+              {
+                "nb": "Rist valnøttene i en tørr panne i 3 minutter.",
+                "en": "Toast the walnuts in a dry pan for 3 minutes."
+              },
+              {
+                "nb": "Legg osten på et fat med honning, nøtter, frukt og brød.",
+                "en": "Arrange the cheese on a board with honey, nuts, fruit and bread."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

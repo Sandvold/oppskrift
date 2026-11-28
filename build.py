@@ -507,8 +507,9 @@ def page_book(r):
 </body></html>'''
 
 FEST_FONT = '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">\n'
+FEST_FONT_HAV = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">\n'
 FEST_FONT_VAR = '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">\n'
-def _fest_font(th): return {'modern': FEST_FONT, 'var': FEST_FONT_VAR}.get(th, '')
+def _fest_font(th): return {'modern': FEST_FONT, 'var': FEST_FONT_VAR, 'hav': FEST_FONT_HAV}.get(th, '')
 def _fest_data(): return json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
 
 def _recipe_html(rc):
@@ -538,7 +539,7 @@ def page_fest():
         cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
         cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:7])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
         cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
-    h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT + FEST_FONT_VAR)
+    h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}

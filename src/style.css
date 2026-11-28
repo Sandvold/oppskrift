@@ -335,3 +335,18 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .th-var-card .fest-kicker-d{color:#6B8F4E}
 .fest-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:5/2;background:#E6EDD8;color:#25402F;text-align:center;padding:0 16px}
 .fest-cover .serif{font-size:clamp(14px,1.5vw,19px);font-style:italic;letter-spacing:.12em;white-space:nowrap}
+
+.th-hav{--hg:'Playfair Display','Fraunces',Georgia,serif;--hk:#14243A;--ha:#8FBFD6;--hd:#3E7A96}
+.th-hav .fest-hero{background:var(--hk);color:#EAF2F7;padding:92px 0 76px}
+.th-hav .fest-kicker{color:var(--ha);font-family:var(--hg);font-size:14px;letter-spacing:.3em}
+.th-hav .fest-hero h1{font-family:var(--hg);font-style:italic;font-weight:500;color:#F4F8FA;font-size:clamp(48px,10vw,110px);line-height:.98}
+.th-hav .fest-orn{background:var(--ha)}.th-hav .fest-orn::after{background:var(--ha)}
+.th-hav .fest-hero p{color:#B7C9D6;font-family:var(--hg);font-size:20px;line-height:1.5}
+.th-hav .fest-course h3{font-family:var(--hg);font-weight:500;font-size:clamp(28px,4.2vw,40px)}
+.th-hav .fest-nr{font-family:var(--hg);color:var(--hd);font-size:18px}
+.th-hav .fest-links a{border-color:var(--hd);color:var(--hk)}.th-hav .fest-links a:hover{background:var(--hd);color:#fff}
+.th-hav .fest-wine span{color:var(--hd);border-color:var(--hd)}
+.th-hav .fest-end{font-family:var(--hg);color:var(--hd)}
+.th-hav-card .fest-card-t{font-family:'Playfair Display','Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,40px)}
+.th-hav-card .fest-kicker-d{color:#3E7A96}
+.th-hav-card .fest-cover{background:#14243A;color:#8FBFD6}
