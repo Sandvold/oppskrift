@@ -275,3 +275,41 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .fest-c h3{font-size:22px;margin:0 0 10px}.fest-c h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
 .fest-c ul,.fest-c ol{margin:0;padding-left:22px;line-height:1.65}.fest-c li{margin-bottom:8px}
 @media (min-width:760px){.fest-c .fest-rec-cols{grid-template-columns:5fr 7fr}}
+/* Moderne kjøkken: skarpere uttrykk */
+.th-modern{--mg:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif;--mk:#0F1317;--ma:#2F8F7A}
+.th-modern .fest-hero{background:var(--mk);color:#EAF1EE;text-align:left;padding:84px 0 64px}
+.th-modern .fest-hero .wrap{max-width:980px}
+.th-modern .fest-kicker{color:#7FD0BA;letter-spacing:.3em;font-family:var(--mg)}
+.th-modern .fest-hero h1{font-family:var(--mg);font-style:normal;font-weight:500;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(40px,8vw,92px);line-height:.98;color:#fff}
+.th-modern .fest-orn{margin:28px 0 22px;width:72px;height:2px;background:#7FD0BA}
+.th-modern .fest-orn::after{display:none}
+.th-modern .fest-hero p{margin:0;color:#B9C7C1;max-width:560px}
+.th-modern .fest-wrap{max-width:980px}
+.th-modern .fest-course{text-align:left;padding:40px 0;border-bottom:1px solid #D6DAD6}
+.th-modern .fest-nr{font-family:var(--mg);font-style:normal;font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--ma)}
+.th-modern .fest-eye{font-family:var(--mg);color:var(--mk);opacity:.6}
+.th-modern .fest-course h3{font-family:var(--mg);font-weight:500;letter-spacing:-.01em;font-size:clamp(24px,3.6vw,34px)}
+.th-modern .fest-course p{margin-left:0;margin-right:0}
+.th-modern .fest-links{justify-content:flex-start}
+.th-modern .fest-links a{border-radius:0;border:1px solid var(--mk);color:var(--mk);font-family:var(--mg);text-transform:uppercase;letter-spacing:.12em;font-size:12px;padding:9px 18px}
+.th-modern .fest-links a:hover{background:var(--mk);color:#fff}
+.th-modern .fest-pic,.th-modern .fest-cpic{border-radius:2px;box-shadow:none}
+.th-modern .fest-course.has-pic{display:grid;gap:26px}
+@media (min-width:900px){.th-modern .fest-course.has-pic{grid-template-columns:1fr 1fr;gap:44px;align-items:center}.th-modern .fest-course.has-pic .fest-pic{margin:0;order:0!important}}
+.th-modern .fest-end{font-family:var(--mg);font-style:normal;text-transform:uppercase;letter-spacing:.2em;font-size:14px;color:var(--ma)}
+.th-modern .fest-back a{font-family:var(--mg);color:var(--mk)}
+.th-modern .fest-c h1{font-family:var(--mg);font-weight:500;text-transform:uppercase;letter-spacing:0;font-size:clamp(30px,5vw,52px);line-height:1.02}
+.th-modern .fest-c h3{font-family:var(--mg);font-weight:500}
+.th-modern .fest-kicker-d{font-family:var(--mg);color:var(--ma)}
+.th-modern .fest-c .fest-rec-cols ol li::marker{color:var(--ma);font-weight:700}
+/* kort på oversikten */
+.fest-card{border-radius:18px;overflow:hidden;isolation:isolate}
+.fest-card-img{border-radius:0}
+.th-modern-card{border-radius:2px}
+.th-modern-card .fest-card-t{font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:500;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(22px,3vw,30px)}
+.th-modern-card .fest-kicker-d{font-family:'Space Grotesk',sans-serif;color:#2F8F7A}
+.fest-course p.fest-wine{margin:12px auto 0;font-size:14.5px;color:var(--ink)}
+.fest-wine span{display:inline-block;margin-right:10px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terra-d);border:1px solid var(--terra-d);border-radius:999px;padding:2px 9px;vertical-align:1px}
+.th-modern .fest-wine span{border-radius:0;color:var(--ma);border-color:var(--ma);font-family:var(--mg)}
+.fest-course.has-pic p.fest-wine{margin-left:0}
+.fest-wine-c{margin:0 0 22px;font-size:15.5px}

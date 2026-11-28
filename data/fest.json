@@ -47,7 +47,11 @@
         "en": "Crudo"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Chablis (chardonnay) eller tørr riesling",
+      "en": "Chablis (chardonnay) or dry Riesling"
+     }
     },
     {
      "eyebrow": {
@@ -70,7 +74,11 @@
         "en": "Recipe"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Chablis (chardonnay) eller tørr riesling",
+      "en": "Chablis (chardonnay) or dry Riesling"
+     }
     },
     {
      "eyebrow": {
@@ -93,7 +101,11 @@
         "en": "Recipe"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Moden hvit burgund (chardonnay) eller hvit Bordeaux (sauvignon blanc og sémillon)",
+      "en": "Mature white Burgundy (chardonnay) or white Bordeaux (sauvignon blanc and sémillon)"
+     }
     },
     {
      "eyebrow": {
@@ -116,7 +128,11 @@
         "en": "Recipe"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Moden hvit burgund (chardonnay) eller hvit Bordeaux (sauvignon blanc og sémillon)",
+      "en": "Mature white Burgundy (chardonnay) or white Bordeaux (sauvignon blanc and sémillon)"
+     }
     },
     {
      "eyebrow": {
@@ -146,7 +162,11 @@
         "en": "Artichoke purée"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Pinot noir, gjerne rød burgund",
+      "en": "Pinot noir, preferably red Burgundy"
+     }
     },
     {
      "eyebrow": {
@@ -169,7 +189,11 @@
         "en": "Recipe"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Cabernet sauvignon og merlot, rød Bordeaux eller Californias Cabernet",
+      "en": "Cabernet sauvignon and merlot, red Bordeaux or Californian Cabernet"
+     }
     },
     {
      "eyebrow": {
@@ -192,10 +216,15 @@
         "en": "Recipe"
        }
       }
-     ]
+     ],
+     "wine": {
+      "nb": "Søt hvit: riesling Auslese eller Sauternes (sémillon)",
+      "en": "Sweet white: Riesling Auslese or Sauternes (sémillon)"
+     }
     }
    ],
-   "cover": "havabbor-sashimi"
+   "cover": "havabbor-sashimi",
+   "theme": "tapas"
   },
   {
    "id": "moderne-kjokken",
@@ -373,7 +402,11 @@
       ]
      },
      "id": "blini",
-     "image": "m7-blini"
+     "image": "m7-blini",
+     "wine": {
+      "nb": "Muscat",
+      "en": "Muscat"
+     }
     },
     {
      "eyebrow": {
@@ -448,7 +481,11 @@
       ]
      },
      "id": "carpaccio",
-     "image": "m7-carpaccio"
+     "image": "m7-carpaccio",
+     "wine": {
+      "nb": "Chardonnay, for eksempel Saint-Aubin",
+      "en": "Chardonnay, for example Saint-Aubin"
+     }
     },
     {
      "eyebrow": {
@@ -583,7 +620,11 @@
       ]
      },
      "id": "vaktel",
-     "image": "m7-vaktel"
+     "image": "m7-vaktel",
+     "wine": {
+      "nb": "Chardonnay, for eksempel Pouilly-Fuissé",
+      "en": "Chardonnay, for example Pouilly-Fuissé"
+     }
     },
     {
      "eyebrow": {
@@ -674,7 +715,11 @@
       ]
      },
      "id": "sjokreps",
-     "image": "m7-sjokreps"
+     "image": "m7-sjokreps",
+     "wine": {
+      "nb": "Sauvignon blanc, for eksempel Sancerre",
+      "en": "Sauvignon blanc, for example Sancerre"
+     }
     },
     {
      "eyebrow": {
@@ -765,7 +810,11 @@
       ]
      },
      "id": "loksuppe",
-     "image": "m7-loksuppe"
+     "image": "m7-loksuppe",
+     "wine": {
+      "nb": "Pinot noir eller cabernet franc (Chinon)",
+      "en": "Pinot noir or Cabernet franc (Chinon)"
+     }
     },
     {
      "eyebrow": {
@@ -892,7 +941,11 @@
       ]
      },
      "id": "lam",
-     "image": "m7-lam"
+     "image": "m7-lam",
+     "wine": {
+      "nb": "Syrah (Côte-Rôtie) eller pinot noir",
+      "en": "Syrah (Côte-Rôtie) or Pinot noir"
+     }
     },
     {
      "eyebrow": {
@@ -995,10 +1048,15 @@
       ]
      },
      "id": "okse",
-     "image": "m7-okse"
+     "image": "m7-okse",
+     "wine": {
+      "nb": "Merlot og cabernet, rød Bordeaux (Pomerol)",
+      "en": "Merlot and Cabernet, red Bordeaux (Pomerol)"
+     }
     }
    ],
-   "cover": "m7-lam"
+   "cover": "m7-lam",
+   "theme": "modern"
   }
  ]
 }

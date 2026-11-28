@@ -506,6 +506,7 @@ def page_book(r):
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''
 
+FEST_FONT = '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">\n'
 def _fest_data(): return json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
 
 def _recipe_html(rc):
@@ -524,13 +525,13 @@ def page_fest():
     cards = ''
     for m in F['menus']:
         im = fest_img(m['cover'], 640, depth) if m.get('cover') else ''
-        cards += f'<a class="fest-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-card-img img-box">{f"<img src={chr(34)}{E(im)}{chr(34)} alt={chr(34)}{chr(34)} loading={chr(34)}lazy{chr(34)}>" if im else ""}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
-    h = head(t('Fest – menyer | ', 'Feast – menus | ') + NAME, t('Festmenyer med oppskrifter.', 'Feast menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+        cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-card-img img-box">{f"<img src={chr(34)}{E(im)}{chr(34)} alt={chr(34)}{chr(34)} loading={chr(34)}lazy{chr(34)}>" if im else ""}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
+    h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT)
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
 <main>
-  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Menyer til de store middagene', 'Menus for the big dinners')}</span><h1 class="serif">{t('Fest', 'Feast')}</h1><span class="fest-orn" aria-hidden="true"></span></div></div>
+  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike 7-retters menyer', 'Different seven-course menus')}</h1><span class="fest-orn" aria-hidden="true"></span></div></div>
   <div class="wrap fest-wrap fest-wide"><div class="fest-cards">{cards}</div></div>
 </main>
 {footer(depth)}
@@ -539,6 +540,7 @@ def page_fest():
 
 def page_fest_menu(m):
     depth = 2
+    th = m.get('theme', 'tapas')
     items = ''
     for i, c in enumerate(m['courses'], 1):
         rs = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]
@@ -549,15 +551,16 @@ def page_fest_menu(m):
         pic = f'<a class="fest-pic img-box" href="{target}" tabindex="-1" aria-hidden="true"><img src="{E(im)}" alt="" loading="lazy"></a>' if im and target else ''
         lk = ''.join(f'<a href="{url(l["slug"] + ".html", depth)}">{E(l["label"][LANG])}</a>' for l in c['links'] if l['slug'] in by_slug)
         if own: lk = f'<a href="{url(own, depth)}">{t("Oppskrift", "Recipe")}</a>'
-        items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1]}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p><div class="fest-links">{lk}</div></div></li>'
+        wine = f'<p class="fest-wine"><span>{t("Vin", "Wine")}</span>{E(c["wine"][LANG])}</p>' if c.get('wine') else ''
+        items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1] if th == 'tapas' else f'{i:02d}'}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
     sec = f'''<section class="fest-menu">
   <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
   <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
 </section>'''
-    h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+    h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
     return h + f'''
-<body class="kb">
+<body class="kb th-{th}">
 {header(depth, 'fest')}
 <main>{sec}</main>
 {footer(depth)}
@@ -566,18 +569,20 @@ def page_fest_menu(m):
 
 def page_fest_course(m, c):
     depth = 3
+    th = m.get('theme', 'tapas')
     rc = c['recipe']
     im = fest_img(c['image'], 1200, depth) if c.get('image') else ''
     pic = f'<div class="fest-cpic img-box"><img src="{E(im)}" alt="{E(c["name"][LANG])}" fetchpriority="high"></div>' if im else ''
-    h = head(c['name'][LANG] + ' | ' + m['title'][LANG] + ' | ' + NAME, c['desc'][LANG], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+    h = head(c['name'][LANG] + ' | ' + m['title'][LANG] + ' | ' + NAME, c['desc'][LANG], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
     return h + f'''
-<body class="kb">
+<body class="kb th-{th}">
 {header(depth, 'fest')}
 <main><article class="wrap fest-c">
   <p class="fest-back fest-back-t"><a href="{url('fest/' + m['id'] + '/', depth)}">← {E(m['title'][LANG])}</a></p>
   <span class="fest-kicker-d">{E(c['eyebrow'][LANG])} · {E(rc['serves'][LANG])} · {E(rc['time'][LANG])}</span>
   <h1 class="serif">{E(c['name'][LANG])}</h1>
   {pic}
+  {f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][LANG])}</p>' if c.get('wine') else ''}
   {_recipe_html(rc)}
 </article></main>
 {footer(depth)}
