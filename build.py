@@ -332,7 +332,7 @@ def write(path, content):
 
 if DIST.exists(): shutil.rmtree(DIST)
 DIST.mkdir()
-for f in ['style.css', 'app.js', 'favicon.svg']: shutil.copy(ROOT / 'src' / f, DIST / f)
+for f in ['style.css', 'app.js', 'favicon.svg', 'logo.png']: shutil.copy(ROOT / 'src' / f, DIST / f)
 write('index.html', page_index())
 for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
 for r in recipes: write(r['slug'] + '.html', page_recipe(r))
