@@ -176,7 +176,6 @@ def page_index():
     <span class="eyebrow">Oversikt &amp; søk</span>
     <h1 class="serif">Hva skal vi lage i dag?</h1>
     <p class="lead">Søk på råvarer, filtrer på kjøkken eller tid, eller bla kapittel for kapittel. {n} oppskrifter, alle testet hjemme.</p>
-    <p class="lead intro">Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.</p>
     <div class="controls no-print">
       <label class="search"><span class="sr">Søk i oppskrifter</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -197,6 +196,7 @@ def page_index():
 {chr(10).join(card(r, depth) for r in site_order)}
   </div>
   <div class="empty" id="empty" hidden><h2 class="serif">Ingen oppskrifter funnet</h2><p>Prøv å fjerne et filter eller søke på en annen ingrediens.</p><button type="button" class="btn btn-primary" id="empty-reset">Vis alle {n} oppskrifter</button></div>
+  <p class="intro-bottom">Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.</p>
 </section>
 <section class="chapters-sec">
   <div class="wrap"><h2 class="serif">Bla i kapitler</h2><div class="chapters">{chapters}</div></div>
