@@ -123,6 +123,7 @@
     });
   }
   // Samtykke (Consent Mode v2)
+  var rs = $('#consentReset'); if (rs) rs.addEventListener('click', function () { try { localStorage.removeItem('oppskrift_consent_v1'); } catch (e) {} var c = $('#consent'); if (c) c.hidden = false; });
   var cb = $('#consent');
   if (cb) {
     var stored = null; try { stored = localStorage.getItem('oppskrift_consent_v1'); } catch (e) {}

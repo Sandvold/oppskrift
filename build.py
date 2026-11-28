@@ -123,7 +123,7 @@ def footer(depth):
     return f'''<footer class="site-footer no-print">
   <div class="wrap foot">
     <div><strong class="serif">{NAME}</strong><span> – oppskrifter inspirert av alt mulig, testet og prøvd ut til jeg liker dem. Av {AUTHOR}.</span></div>
-    <nav class="foot-links" aria-label="Kategorier"><a href="{url('', depth)}">Alle oppskrifter</a>{cats}</nav>
+    <nav class="foot-links" aria-label="Kategorier"><a href="{url('', depth)}">Alle oppskrifter</a>{cats}<a href="{url('personvern/', depth)}">Personvern</a></nav>
   </div>
 </footer>
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
@@ -299,6 +299,29 @@ def page_recipe(r):
 <script src="{prefix(depth)}app.js" defer></script>
 </body></html>'''
 
+def page_privacy():
+    depth = 1
+    h = head('Personvern og informasjonskapsler | ' + NAME, 'Slik bruker oppskrift.sandvold.as informasjonskapsler, Google Analytics og Google AdSense, og hvordan du endrer samtykket ditt.', 'personvern/index.html', depth)
+    return h + f'''
+<body>
+{header(depth)}
+<main class="wrap recipe" style="max-width:760px">
+  <h1 class="serif">Personvern og informasjonskapsler</h1>
+  <p class="lead">Sist oppdatert {TODAY}. Nettstedet drives av {AUTHOR} (Sandvold AS).</p>
+  <h2 class="serif" style="margin-top:28px">Hva vi lagrer</h2>
+  <p>Favoritter du lagrer og samtykkevalget ditt ligger bare i nettleseren din (localStorage). Ingenting av dette sendes til oss.</p>
+  <h2 class="serif" style="margin-top:28px">Statistikk (Google Analytics)</h2>
+  <p>Hvis du godtar, bruker vi Google Analytics 4 til å se hvilke oppskrifter som leses og hvor mange som besøker siden. Vi bruker det til å forbedre innholdet. Uten samtykke lagres ingen analyse-informasjonskapsler.</p>
+  <h2 class="serif" style="margin-top:28px">Annonser (Google AdSense)</h2>
+  <p>Siden kan vise annonser fra Google AdSense. Hvis du godtar, kan Google og samarbeidspartnere bruke informasjonskapsler og enhets-ID til å vise og måle annonser. Du kan lese mer i <a href="https://policies.google.com/technologies/partner-sites">Googles oversikt over hvordan data brukes</a>.</p>
+  <h2 class="serif" style="margin-top:28px">Endre eller trekke tilbake samtykke</h2>
+  <p>Du kan når som helst endre valget: <button type="button" class="link-btn" id="consentReset">åpne samtykkevalg på nytt</button>. Du kan også slette informasjonskapsler i nettleseren din.</p>
+  <h2 class="serif" style="margin-top:28px">Kontakt</h2>
+  <p>Spørsmål om personvern kan sendes til {AUTHOR} på e-postadressen du finner på sandvold.as.</p>
+</main>
+{footer(depth)}
+</body></html>'''
+
 def page_404():
     depth = 0
     return head('Siden finnes ikke – ' + NAME, 'Fant ikke siden du lette etter.', '404.html', 0).replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="/style.css">') + f'''
@@ -313,9 +336,10 @@ for f in ['style.css', 'app.js', 'favicon.svg']: shutil.copy(ROOT / 'src' / f, D
 write('index.html', page_index())
 for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
 for r in recipes: write(r['slug'] + '.html', page_recipe(r))
+write('personvern/index.html', page_privacy())
 if not PREVIEW:
     write('404.html', page_404())
-    urls = [SITE + '/'] + [f'{SITE}/kategori/{c[0]}/' for c in CATS] + [f"{SITE}/{r['slug']}.html" for r in recipes]
+    urls = [SITE + '/', SITE + '/personvern/'] + [f'{SITE}/kategori/{c[0]}/' for c in CATS] + [f"{SITE}/{r['slug']}.html" for r in recipes]
     dates = {f"{SITE}/{r['slug']}.html": r['published'] for r in recipes}
     dates.update({u: TODAY for u in urls if u not in dates})
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
