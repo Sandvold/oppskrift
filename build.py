@@ -41,6 +41,24 @@ def classify(tags):
     if any(t in l for t in ['italiensk', 'pasta']): return 'italiensk-pasta'
     if any(t in l for t in ['puré', 'grønnsaker']): return 'tilbehor-gront'
     return 'bakst-dessert'
+MULTI_RULES = [
+ ('asiatisk-thai', ['thai', 'asiatisk']),
+ ('fisk-sjomat', ['fisk', 'sei', 'isgalte', 'rødspette', 'reker']),
+ ('meksikansk-taco', ['meksikansk', 'taco']),
+ ('italiensk-pasta', ['italiensk', 'pasta', 'pizza']),
+ ('tilbehor-gront', ['puré', 'grønnsaker', 'tilbehør', 'salat']),
+ ('bakst-dessert', ['brød', 'boller', 'dessert', 'brownies', 'sjokoladekake', 'kanelboller', 'pita', 'baguette']),
+]
+EXTRA_CATS = {'2018/01/steinbit-med-varlk-og-chili': ['asiatisk-thai']}  # slug -> ekstra kategorier i bloggen
+def classify_all(tags, slug):
+    """Alle kategorier en oppskrift hører til i bloggen (hovedkategori først). Kokeboken bruker bare hovedkategorien."""
+    l = [t.lower() for t in tags]
+    out = [classify(tags)]
+    for slug_, words in MULTI_RULES:
+        if slug_ not in out and any(w in l for w in words): out.append(slug_)
+    for e in EXTRA_CATS.get(slug, []):
+        if e not in out: out.append(e)
+    return out
 CREDIT = {'laks-med': 'Foto: BBC', 'ishavsrye': 'Foto: Food Network'}
 
 RAW = json.load(open(ROOT / 'data/recipes.json'))
@@ -55,7 +73,7 @@ def prep(lang):
     SEO = copy.deepcopy(SEO_NB)
     recipes = copy.deepcopy(RAW)
     for r in recipes:
-        r['cat'] = classify(r['tags'])
+        r['cat'] = classify(r['tags']); r['cats'] = classify_all(r['tags'], r['slug'])
         if lang == 'en':
             e = EN[r['slug']]
             for k in ('title', 'time', 'servings', 'note', 'tags', 'groups', 'steps'): r[k] = e[k]
@@ -195,9 +213,9 @@ def index_json(depth):
 def card(r, depth):
     link = url(r['slug'] + '.html', depth)
     prev = ', '.join(r['flat'][:3]) + (' …' if len(r['flat']) > 3 else '')
-    search = ' '.join([r['title'], ' '.join(r['tags']), CATMAP[r['cat']][1], ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
+    search = ' '.join([r['title'], ' '.join(r['tags']), ' '.join(CATMAP[x][1] for x in r['cats']), ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
     im = local_img(r, 640, depth) or img_url(r['image'], 640)
-    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-min="{r['minutes']}" data-date="{r['published']}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
+    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
   <div class="card-img img-box"><img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="{t('Lagre','Save')} {E(r['title'])} {t('i favoritter','to favorites')}">{fav_svg()}</button>
   <div class="card-body">
@@ -212,8 +230,8 @@ def page_index():
     depth = 0
     n = len(recipes)
     pills = ('<button type="button" class="pill active" data-cat="all">' + t('Alle', 'All') + ' <span>%d</span></button>') % n + ''.join(
-        f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if r["cat"] == c[0])}</span></button>' for c in CATS)
-    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{['I','II','III','IV','V','VI'][i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if r["cat"] == c[0])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
+        f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if c[0] in r["cats"])}</span></button>' for c in CATS)
+    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{['I','II','III','IV','V','VI'][i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': LANG,
           'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR}}
     h = head(t('Oppskrifter: fisk, taco, thai og pasta – testet hjemme | Oppskrift', 'Recipes: fish, tacos, Thai and pasta – tested at home | Recipes'), t('Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'Homemade recipes for fish and seafood, Thai, tacos, pasta, bread and dessert. All tested at home, with times, quantities and step-by-step instructions.'), 'index.html', depth,
@@ -261,7 +279,7 @@ def page_index():
 
 def page_category(c):
     depth = 2; slug, name, intro = c
-    items = [r for r in site_order if r['cat'] == slug]
+    items = [r for r in site_order if slug in r['cats']]
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name + ' – ' + NAME, 'url': f'{SITE}/{LANGDIR}kategori/{slug}/',
           'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f"{SITE}/{LANGDIR}{r['slug']}.html"} for r in items]}
     h = head(f"{name} – {t('oppskrifter','recipes')} | {NAME}", f"{intro} {len(items)} {t('oppskrifter','recipes')}.", f'kategori/{slug}/index.html', depth,
@@ -291,7 +309,7 @@ def page_recipe(r):
     seo = SEO[r['slug']]; desc = seo['d']
     if seo.get('y') and not r['servings']: r['servings'] = seo['y']
     ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['title'], 'datePublished': r['published'], 'inLanguage': LANG,
-          'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': cat[1],
+          'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': [CATMAP[x][1] for x in r['cats']],
           'keywords': ', '.join(r['tags']), 'recipeIngredient': r['flat'],
           'recipeInstructions': [{'@type': 'HowToStep', 'text': s} for s in r['steps_text']]}
     if bigabs: ld['image'] = [bigabs]

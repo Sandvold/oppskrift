@@ -52,7 +52,7 @@
     if (!grid) return;
     var cards = $$('.card', grid), n = 0, q = st.q.trim().toLowerCase();
     cards.forEach(function (c) {
-      var ok = (st.cat === 'all' || c.dataset.cat === st.cat) && (!st.quick || +c.dataset.min <= 30) && (!st.fav || favs.indexOf(c.dataset.slug) > -1) && (!q || c.dataset.search.indexOf(q) > -1);
+      var ok = (st.cat === 'all' || (' ' + c.dataset.cats + ' ').indexOf(' ' + st.cat + ' ') > -1) && (!st.quick || +c.dataset.min <= 30) && (!st.fav || favs.indexOf(c.dataset.slug) > -1) && (!q || c.dataset.search.indexOf(q) > -1);
       c.hidden = !ok; if (ok) n++;
     });
     var arr = cards.slice();
