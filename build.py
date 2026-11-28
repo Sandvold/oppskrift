@@ -365,8 +365,11 @@ ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 NUMW_NB = ['', 'ett', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti']
 NUMW_EN = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 FEATURED = '2021/04/carnitas'
+# Kapittel i kokeboken kan avvike fra bloggens kategori for enkeltoppskrifter
+KB_OVERRIDE = {'2018/04/rdspette-med-ingefr-og-soya': 'fisk-sjomat', '2026/11/havabbor-sashimi-soya-ingefaer-lime': 'fisk-sjomat'}
+def kbcat(r): return KB_OVERRIDE.get(r['slug'], r['cat'])
 def chap_of(r):
-    return [c[0] for c in CATS].index(r['cat'])
+    return [c[0] for c in CATS].index(kbcat(r))
 
 def page_kokebok():
     depth = 1
@@ -377,7 +380,7 @@ def page_kokebok():
     jump = ''.join(f'<a href="#kapittel-{ROMAN[i]}">{t("Kapittel","Chapter")} {ROMAN[i]}: {E(c[1])}</a>' for i, c in enumerate(CATS))
     chaps = ''
     for i, c in enumerate(CATS):
-        items = [r for r in site_order if r['cat'] == c[0]]
+        items = [r for r in site_order if kbcat(r) == c[0]]
         cards = ''
         for k, r in enumerate(items, 1):
             im = local_img(r, 640, depth) or img_url(r['image'], 640)
@@ -418,7 +421,7 @@ def page_book(r):
     depth = r['slug'].count('/') + 1
     path = 'kokebok/' + r['slug'] + '.html'
     ci = chap_of(r); cat = CATS[ci]
-    same = [x for x in site_order if x['cat'] == r['cat']]
+    same = [x for x in site_order if kbcat(x) == kbcat(r)]
     pos = same.index(r)
     prv = same[pos - 1] if pos > 0 else None; nxt = same[pos + 1] if pos < len(same) - 1 else None
     big = local_img(r, 1200, depth) or img_url(r['image'], 1000)
