@@ -1112,5 +1112,307 @@
    "t": "Sea bass sashimi with soy, ginger and lime",
    "d": "Thin slices of raw sea bass with light soy, lime, ginger and spring onion. Ready in 25 minutes, and works with other firm white fish such as halibut."
   }
+ },
+ "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt": {
+  "title": "Halibut crudo with grapefruit and passion fruit (or other firm white fish)",
+  "tags": [
+   "Fish",
+   "Sashimi",
+   "Halibut",
+   "Tapas"
+  ],
+  "time": "20 min",
+  "servings": "Serves 10 as tapas",
+  "note": "The fish is eaten raw and must be completely fresh. The acid from the grapefruit and passion fruit works on the fish, so it goes on right before serving.",
+  "groups": [
+   {
+    "name": "",
+    "items": [
+     "300 g halibut fillet, skinless and boneless (or sea bass, dorado or other firm white fish)",
+     "2 grapefruits",
+     "4 passion fruits",
+     "1 red chili",
+     "Olive oil",
+     "Flaky salt"
+    ]
+   }
+  ],
+  "steps": [
+   "Keep the fish cold at all times. Buy it fresh and say that it will be eaten raw.",
+   "Segment the grapefruits: cut off the peel and all the white pith, and cut out the segments between the membranes.",
+   "Scoop the seeds from the passion fruits into a bowl. Slice the chili into thin rings.",
+   "Slice the fish thinly across the fillet, about 4–5 mm, and lay it on a cold plate. If it has to wait, press cling film tight against the fish and keep it cold.",
+   "Right before serving: lay the grapefruit segments between the slices of fish, and spoon over the passion fruit and chili. Drizzle with olive oil and sprinkle with flaky salt."
+  ],
+  "seo": {
+   "t": "Halibut crudo with grapefruit and passion fruit",
+   "d": "Thin slices of raw halibut with grapefruit, passion fruit, chili, olive oil and flaky salt. A fresh, tangy dish in 20 minutes that also works with sea bass."
+  }
+ },
+ "2026/11/miso-dashi-dorade": {
+  "title": "Miso dashi with sea bream",
+  "tags": [
+   "Fish",
+   "Asian",
+   "Sea bream",
+   "Soup",
+   "Tapas"
+  ],
+  "time": "20 min",
+  "servings": "Serves 10 in small cups",
+  "note": "The dashi can be made the day before. Stir in the miso right before serving and never let it boil. Sea bass, halibut or catfish also work.",
+  "groups": [
+   {
+    "name": "Fish",
+    "items": [
+     "300 g sea bream fillet, skinless and boneless (or sea bass, halibut or catfish)"
+    ]
+   },
+   {
+    "name": "Dashi",
+    "items": [
+     "1.5 l dashi (instant or homemade, ideally with a little fish stock)",
+     "4–5 tbsp white miso"
+    ]
+   },
+   {
+    "name": "To serve",
+    "items": [
+     "2 spring onions, thinly sliced"
+    ]
+   }
+  ],
+  "steps": [
+   "Keep the fish cold. Slice it thinly, about 3–4 mm, and put 3–4 raw slices in each of ten small cups.",
+   "Heat the dashi to 65–70 °C. It must not boil.",
+   "Whisk the miso into a ladle of the hot dashi, then stir it into the rest. Miso loses its aroma if it boils.",
+   "Pour the dashi over the fish in the cups. Leave for about 1 minute, and the fish is just cooked through.",
+   "Sprinkle with spring onion and serve at once."
+  ],
+  "seo": {
+   "t": "Miso dashi with sea bream – a warm cup of fish",
+   "d": "Warm miso dashi poured over thin slices of raw sea bream in small cups. The broth cooks the fish in a minute. The dashi can be made the day before."
+  }
+ },
+ "2026/11/skinkefat-san-daniele-iberico-bellota": {
+  "title": "Ham platter with San Daniele and ibérico bellota",
+  "tags": [
+   "Ham",
+   "Tapas",
+   "Festive"
+  ],
+  "time": "15 min",
+  "servings": "Serves 10 as tapas",
+  "note": "The ham tastes best when the fat is glossy and soft, so take it out of the fridge in good time. Bellota is expensive, so serve less of it and let it stand alone.",
+  "groups": [
+   {
+    "name": "",
+    "items": [
+     "about 300 g San Daniele, 24–30 months, thinly sliced",
+     "about 100 g ibérico bellota, thinly sliced"
+    ]
+   }
+  ],
+  "steps": [
+   "Take the ham out of the fridge 30–45 minutes before serving, so the fat becomes glossy and soft.",
+   "Lay the San Daniele loosely in waves on one platter.",
+   "Put the bellota on its own small plate, so its flavor is not drowned by the San Daniele.",
+   "Serve with nothing but a little bread, if anything. Take the bellota last."
+  ],
+  "seo": {
+   "t": "Ham platter with San Daniele and ibérico bellota",
+   "d": "How to serve San Daniele and ibérico bellota: thinly sliced, at the right temperature and with little else. A simple platter for tapas and big dinners."
+  }
+ },
+ "2026/11/ostefat-comte-parmigiano-ossau-iraty": {
+  "title": "Cheese platter with Comté, Parmigiano and Ossau-Iraty, honey and walnuts",
+  "tags": [
+   "Cheese",
+   "Tapas",
+   "Festive"
+  ],
+  "time": "15 min",
+  "servings": "Serves 10 as tapas",
+  "note": "Three aged cheeses in different styles, with honey and walnuts as the only accompaniment. The cheeses must be at room temperature, or they taste of little.",
+  "groups": [
+   {
+    "name": "Cheese",
+    "items": [
+     "about 250 g Comté, 24–36 months",
+     "about 250 g Parmigiano Reggiano, 36 months",
+     "about 250 g Ossau-Iraty"
+    ]
+   },
+   {
+    "name": "To go with",
+    "items": [
+     "3 tbsp liquid honey",
+     "100 g walnuts"
+    ]
+   }
+  ],
+  "steps": [
+   "Take the cheeses out of the fridge about 1 hour before serving.",
+   "Slice the Comté thinly or into shavings. Break the Parmigiano into uneven pieces with a pointed knife, and cut the Ossau-Iraty into thin wedges.",
+   "Lay the cheeses on a board with space between them.",
+   "Toast the walnuts in a dry pan for a few minutes until fragrant, and put them alongside.",
+   "Serve the honey in a small bowl, so each guest can drizzle their own."
+  ],
+  "seo": {
+   "t": "Cheese platter with Comté, Parmigiano and Ossau-Iraty",
+   "d": "Three aged cheeses with honey and toasted walnuts, and how to put together a simple cheese platter for guests. Let the cheeses come to room temperature first."
+  }
+ },
+ "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott": {
+  "title": "Secreto ibérico with mushrooms, caramelized pear and grape compote",
+  "tags": [
+   "Meat",
+   "Pork",
+   "Tapas",
+   "Festive"
+  ],
+  "time": "2 hours",
+  "servings": "Serves 10 as tapas",
+  "note": "Serve with Jerusalem artichoke purée (separate recipe) and shallots in red wine vinegar (see côte de bœuf). The grape compote and shallots can be made the day before.",
+  "groups": [
+   {
+    "name": "Secreto",
+    "items": [
+     "about 1 kg secreto ibérico",
+     "Salt and pepper",
+     "2 tbsp butter",
+     "A few sprigs of thyme"
+    ]
+   },
+   {
+    "name": "Grape compote",
+    "items": [
+     "300 g red grapes, halved",
+     "1 tbsp sugar",
+     "2 tbsp sherry vinegar",
+     "1 tbsp butter"
+    ]
+   },
+   {
+    "name": "Caramelized pear",
+    "items": [
+     "3 firm pears, in wedges",
+     "2 tbsp butter",
+     "1 tbsp sugar"
+    ]
+   },
+   {
+    "name": "Fried mushrooms",
+    "items": [
+     "400 g mixed mushrooms",
+     "2 tbsp butter",
+     "Salt"
+    ]
+   }
+  ],
+  "steps": [
+   "The day before: make the grape compote. Simmer the grapes, sugar and sherry vinegar in a small pan over medium heat for about 10–15 minutes, until thick and glossy. Stir in the butter and let it cool.",
+   "Salt the secreto and keep it in the fridge. Take it out about 1 hour before it goes in the oven.",
+   "Set the oven to 55 °C and put the secreto in for about 1 hour, until the core is about 54 °C. It can stay lukewarm until it is seared.",
+   "Caramelize the pears: melt butter and sugar in a pan and fry the wedges until golden on both sides. Fry the mushrooms in butter until golden, and salt.",
+   "Sear the secreto hard in butter and thyme, 1–2 minutes per side. Rest for about 10 minutes.",
+   "Slice and serve with Jerusalem artichoke purée, mushrooms, pear and grape compote."
+  ],
+  "seo": {
+   "t": "Secreto ibérico with mushrooms, pear and grape compote",
+   "d": "Slowly warmed secreto ibérico, seared in butter and thyme, with fried mushrooms, caramelized pear and grape compote with sherry vinegar. For 10 guests."
+  }
+ },
+ "2026/11/cote-de-boeuf-brokkolini-sjalottlok": {
+  "title": "Côte de bœuf with broccolini and shallots in red wine vinegar",
+  "tags": [
+   "Meat",
+   "Beef",
+   "Festive"
+  ],
+  "time": "3 hours",
+  "servings": "Serves 10 as tapas",
+  "note": "The beef is salted the evening before and cooked slowly in the oven before it is seared hard. Serve it with Jerusalem artichoke purée, mushrooms and grape compote from the secreto recipe.",
+  "groups": [
+   {
+    "name": "The beef",
+    "items": [
+     "2 côte de bœuf of 1.2–1.5 kg each, preferably dry-aged",
+     "Flaky salt",
+     "Pepper",
+     "3 tbsp butter",
+     "A few sprigs of thyme"
+    ]
+   },
+   {
+    "name": "Pan sauce",
+    "items": [
+     "1 dl red wine",
+     "1 dl stock",
+     "1 tbsp cold butter"
+    ]
+   },
+   {
+    "name": "Shallots in red wine vinegar",
+    "items": [
+     "8 shallots, in thin rings",
+     "1.5 dl red wine vinegar",
+     "1 tbsp sugar",
+     "1 tsp salt"
+    ]
+   },
+   {
+    "name": "Broccolini",
+    "items": [
+     "500 g broccolini",
+     "1 lemon",
+     "Butter and salt"
+    ]
+   }
+  ],
+  "steps": [
+   "The evening before: salt the beef generously on all sides (about 10 g salt per kilo) and leave it uncovered in the fridge.",
+   "Make the shallots: boil the vinegar, sugar and salt and pour over the shallots in a jar. Leave for at least a few hours.",
+   "Take the beef out of the fridge about 1 hour before the oven, and set the oven to 55 °C.",
+   "Put the beef in the oven for about 1 hour, until the core is about 50 °C. Check with a probe thermometer.",
+   "Blanch the broccolini for 1–2 minutes in boiling salted water and cool in ice water.",
+   "Sear the beef hard in butter and thyme, 1–2 minutes per side. Rest for 10 minutes. Deglaze the pan with red wine and stock, reduce, and whisk in cold butter.",
+   "Fry the broccolini in butter in a hot pan with lemon juice and salt. Slice the beef thinly against the grain and serve with broccolini, shallots and pan sauce."
+  ],
+  "seo": {
+   "t": "Côte de bœuf with broccolini and shallots",
+   "d": "Côte de bœuf salted the evening before, cooked slowly in the oven and seared hard in butter and thyme. With broccolini, shallots in red wine vinegar and pan sauce."
+  }
+ },
+ "2026/11/blamuggost-honning-valnott": {
+  "title": "Mild blue cheese with honey and walnuts",
+  "tags": [
+   "Cheese",
+   "Dessert",
+   "Festive"
+  ],
+  "time": "10 min",
+  "servings": "Serves 10 as tapas",
+  "note": "A simple ending when the guests are full. Choose a mild, creamy blue cheese, so the honey can play against the salt.",
+  "groups": [
+   {
+    "name": "",
+    "items": [
+     "about 300 g mild blue cheese (gorgonzola dolce or Bleu d'Auvergne)",
+     "3 tbsp liquid honey",
+     "80 g walnuts"
+    ]
+   }
+  ],
+  "steps": [
+   "Take the cheese out of the fridge about 1 hour before serving.",
+   "Toast the walnuts in a dry pan for a few minutes until fragrant, and chop them coarsely.",
+   "Put the cheese on a plate and drizzle with honey right before serving.",
+   "Sprinkle with the walnuts and serve at once."
+  ],
+  "seo": {
+   "t": "Mild blue cheese with honey and walnuts",
+   "d": "Mild blue cheese with liquid honey and toasted walnuts. A simple finish to a dinner, ready in ten minutes and easy to make for many."
+  }
  }
 }

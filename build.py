@@ -21,6 +21,7 @@ CATS_NB = [
  ('meksikansk-taco', 'Meksikansk & taco', 'Alt til et komplett tacobord: langtidskokt carnitas, grillet maissalat, syrlig kål og fersk pico de gallo.'),
  ('italiensk-pasta', 'Italiensk & pasta', 'Hjemmelaget pasta, fersk pizzasaus, sprø pizzabunn, reker i hvitløkssmør og klassisk kylling cacciatore.'),
  ('tilbehor-gront', 'Tilbehør & grønt', 'Kremede pureer og andre tilbehør som løfter hovedretten: enkle, smakfulle grønnsaker og sauser til kjøtt og fisk.'),
+ ('fest-kjott', 'Kjøtt & festmat', 'Til de store middagene: saktegaret côte de bœuf og secreto, modne skinker og oster, og små, enkle retter som lar råvarene gjøre jobben.'),
  ('bakst-dessert', 'Bakst & dessert', 'Luftige pitabrød, sprø baguetter, saftige kanelboller med kremostglasur og mørk, konfektaktig brownie.'),
 ]
 CATS_EN = [
@@ -29,6 +30,7 @@ CATS_EN = [
  ('meksikansk-taco', 'Mexican & tacos', 'Everything for a complete taco table: slow-cooked carnitas, grilled corn salad, tangy cabbage and fresh pico de gallo.'),
  ('italiensk-pasta', 'Italian & pasta', 'Homemade pasta, fresh pizza sauce, crisp pizza dough, shrimp in garlic butter and classic chicken cacciatore.'),
  ('tilbehor-gront', 'Sides & vegetables', 'Creamy purées and other sides that lift the main course: simple, flavorful vegetables and sauces for meat and fish.'),
+ ('fest-kjott', 'Meat & feast food', 'For the big dinners: slow-cooked côte de bœuf and secreto, aged hams and cheeses, and small, simple dishes that let the ingredients do the work.'),
  ('bakst-dessert', 'Baking & dessert', 'Fluffy pita bread, crisp baguettes, juicy cinnamon rolls with cream cheese frosting and a dark, fudgy brownie.'),
 ]
 CATS = CATS_NB
@@ -40,6 +42,7 @@ def classify(tags):
     if any(t in l for t in ['meksikansk', 'taco']): return 'meksikansk-taco'
     if any(t in l for t in ['italiensk', 'pasta']): return 'italiensk-pasta'
     if any(t in l for t in ['puré', 'grønnsaker']): return 'tilbehor-gront'
+    if any(t in l for t in ['festmat', 'kjøtt']): return 'fest-kjott'
     return 'bakst-dessert'
 MULTI_RULES = [
  ('asiatisk-thai', ['thai', 'asiatisk']),
@@ -47,6 +50,7 @@ MULTI_RULES = [
  ('meksikansk-taco', ['meksikansk', 'taco']),
  ('italiensk-pasta', ['italiensk', 'pasta', 'pizza']),
  ('tilbehor-gront', ['puré', 'grønnsaker', 'tilbehør', 'salat']),
+ ('fest-kjott', ['festmat', 'kjøtt']),
  ('bakst-dessert', ['brød', 'boller', 'dessert', 'brownies', 'sjokoladekake', 'kanelboller', 'pita', 'baguette']),
 ]
 EXTRA_CATS = {'2018/01/steinbit-med-varlk-og-chili': ['asiatisk-thai']}  # slug -> ekstra kategorier i bloggen
@@ -233,7 +237,7 @@ def page_index():
     n = len(recipes)
     pills = ('<button type="button" class="pill active" data-cat="all">' + t('Alle', 'All') + ' <span>%d</span></button>') % n + ''.join(
         f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if c[0] in r["cats"])}</span></button>' for c in CATS)
-    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{['I','II','III','IV','V','VI'][i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
+    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{ROMAN[i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': LANG,
           'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR}}
     h = head(t('Oppskrifter: fisk, taco, thai og pasta – testet hjemme | Oppskrift', 'Recipes: fish, tacos, Thai and pasta – tested at home | Recipes'), t('Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'Homemade recipes for fish and seafood, Thai, tacos, pasta, bread and dessert. All tested at home, with times, quantities and step-by-step instructions.'), 'index.html', depth,
@@ -501,26 +505,24 @@ def page_book(r):
 def page_fest():
     depth = 1
     F = json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
-    L_ = LANG
     secs = ''
     for m in F['menus']:
         items = ''
         for i, c in enumerate(m['courses'], 1):
-            nm, ds = c[L_]
-            lk = ''
-            if c.get('slug') and c['slug'] in by_slug:
-                lk = f'<a class="fest-link" href="{url(c["slug"] + ".html", depth)}">{E(c["linknote"][L_]) if c.get("linknote") else t("Se oppskriften", "See the recipe")} →</a>'
-            items += f'<li class="fest-course"><span class="fest-nr serif">{i}</span><div><h3 class="serif">{E(nm)}</h3><p>{E(ds)}</p>{lk}</div></li>'
-        secs += f'<section class="fest-menu"><span class="kb-eyebrow">{E(m["date"][L_])}</span><h2 class="serif">{E(m["title"][L_])}</h2><p class="fest-intro">{E(m["intro"][L_])}</p><ol class="fest-list">{items}</ol><p class="fest-more"><a href="{E(m["link"])}" rel="noopener">{t("Flere menyer og vinene på Guldberglia Gourmet →", "More menus and the wines at Guldberglia Gourmet →")}</a></p></section>'
-    h = head(t('Fest – menyer | ', 'Feast – menus | ') + NAME, t('Festmenyer fra Guldberglia Gourmet, syv retter om gangen.', 'Feast menus from Guldberglia Gourmet, seven courses at a time.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
+            rs = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]
+            im = next((local_img(r, 1200, depth) for r in rs if local_img(r, 1200, depth)), None)
+            pic = f'<a class="fest-pic img-box" href="{url(rs[0]["slug"] + ".html", depth)}" tabindex="-1" aria-hidden="true"><img src="{E(im)}" alt="" loading="lazy"></a>' if im and rs else ''
+            lk = ''.join(f'<a href="{url(l["slug"] + ".html", depth)}">{E(l["label"][LANG])}</a>' for l in c['links'] if l['slug'] in by_slug)
+            items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1]}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p><div class="fest-links">{lk}</div></div></li>'
+        secs += f'''<section class="fest-menu">
+  <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])} · {E(m["date"][LANG])}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
+  <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p></div>
+</section>'''
+    h = head(t('Fest – ', 'Feast – ') + F['menus'][0]['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter, med oppskrifter.', 'A seven-course feast menu, with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n')
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
-<main><div class="wrap fest">
-  <h1 class="serif">{t('Fest', 'Feast')}</h1>
-  <p class="lead">{t('Menyer til de store middagene.', 'Menus for the big dinners.')}</p>
-  {secs}
-</div></main>
+<main>{secs}</main>
 {footer(depth)}
 <script src="{aprefix(depth)}app.js" defer></script>
 </body></html>'''

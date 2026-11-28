@@ -135,5 +135,40 @@
   "t": "Sashimi av havabbor med soya, ingefær og lime",
   "d": "Tynne skiver rå havabbor med lys soya, lime, ingefær og vårløk. Ferdig på 25 minutter, og fungerer med annen fast hvit fisk som kveite.",
   "y": "10 tapasporsjoner"
+ },
+ "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt": {
+  "t": "Crudo av kveite med grapefrukt og pasjonsfrukt",
+  "d": "Tynne skiver rå kveite med grapefrukt, pasjonsfrukt, chili, olivenolje og flaksalt. En frisk, syrlig rett på 20 minutter som også fungerer med havabbor.",
+  "y": "10 tapasporsjoner"
+ },
+ "2026/11/miso-dashi-dorade": {
+  "t": "Miso-dashi med dorade – varm kopp med fisk",
+  "d": "Varm miso-dashi helt over tynne skiver rå dorade i små kopper. Fisken gares av buljongen på ett minutt. Dashien kan lages dagen før.",
+  "y": "10 små kopper"
+ },
+ "2026/11/skinkefat-san-daniele-iberico-bellota": {
+  "t": "Skinkefat med San Daniele og ibérico bellota",
+  "d": "Slik serverer du San Daniele og ibérico bellota: tynt skåret, tempert og uten mye tilbehør. Et enkelt fat til tapas og store middager.",
+  "y": "10 tapasporsjoner"
+ },
+ "2026/11/ostefat-comte-parmigiano-ossau-iraty": {
+  "t": "Ostefat med Comté, Parmigiano og Ossau-Iraty",
+  "d": "Tre lagrede oster med honning og ristede valnøtter, slik du setter sammen et enkelt ostefat til gjester. Temperer ostene en time før servering.",
+  "y": "10 tapasporsjoner"
+ },
+ "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott": {
+  "t": "Secreto ibérico med sopp, pære og druekompott",
+  "d": "Langsomt gjennomvarmet secreto ibérico, svidd i smør og timian, med stekt sopp, karamellisert pære og druekompott med sherryeddik. Til 10 gjester.",
+  "y": "10 tapasporsjoner"
+ },
+ "2026/11/cote-de-boeuf-brokkolini-sjalottlok": {
+  "t": "Côte de bœuf med brokkolini og sjalottløk",
+  "d": "Côte de bœuf saltet kvelden før, tilberedt sakte i ovnen og svidd hardt i smør og timian. Med brokkolini, sjalottløk i rødvinseddik og pannesaus.",
+  "y": "10 tapasporsjoner"
+ },
+ "2026/11/blamuggost-honning-valnott": {
+  "t": "Mild blåmuggost med honning og valnøtter",
+  "d": "Mild blåmuggost med flytende honning og ristede valnøtter. En enkel avslutning på en middag, ferdig på ti minutter og lett å gjøre for mange.",
+  "y": "10 tapasporsjoner"
  }
 }

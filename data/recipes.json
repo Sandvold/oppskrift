@@ -1112,5 +1112,307 @@
    "Skjær fisken tynt på skrå, ca. 4–5 mm, og legg skivene på et kaldt fat. Hvis den må vente, dekk med plastfolie tett mot fisken og sett den kaldt.",
    "Rett før servering: dryp soyadressingen over, og dryss på vårløk, ingefærstrimler og chili. Server med limebåter ved siden av."
   ]
+ },
+ {
+  "slug": "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Crudo av kveite med grapefrukt og pasjonsfrukt (eller annen fast hvit fisk)",
+  "tags": [
+   "Fisk",
+   "Sashimi",
+   "Kveite",
+   "Tapas"
+  ],
+  "time": "20 min",
+  "minutes": 20,
+  "servings": "10 tapasporsjoner",
+  "note": "Fisken spises rå og må være helt fersk. Syren fra grapefrukt og pasjonsfrukt trekker i fisken, så den kommer på rett før servering.",
+  "groups": [
+   {
+    "name": "",
+    "items": [
+     "300 g kveitefilet, uten skinn og bein (eller havabbor, dorade eller annen fast hvit fisk)",
+     "2 grapefrukt",
+     "4 pasjonsfrukt",
+     "1 rød chili",
+     "Olivenolje",
+     "Flaksalt"
+    ]
+   }
+  ],
+  "steps": [
+   "Hold fisken kald hele tiden. Kjøp den fersk og si fra at den skal spises rå.",
+   "Fileter grapefruktene: skjær av skallet og all hvit hinne, og skjær ut båtene mellom hinnene.",
+   "Skrap ut kjernene fra pasjonsfruktene i en skål. Skjær chilien i tynne ringer.",
+   "Skjær fisken i tynne skiver på tvers, ca. 4–5 mm, og legg dem på et kaldt fat. Hvis den må vente, dekk med plastfolie tett mot fisken og sett den kaldt.",
+   "Rett før servering: legg grapefruktbåtene mellom fiskeskivene, og fordel pasjonsfrukt og chili over. Drypp på olivenolje og dryss over flaksalt."
+  ]
+ },
+ {
+  "slug": "2026/11/miso-dashi-dorade",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Miso-dashi med dorade",
+  "tags": [
+   "Fisk",
+   "Asiatisk",
+   "Dorade",
+   "Suppe",
+   "Tapas"
+  ],
+  "time": "20 min",
+  "minutes": 20,
+  "servings": "10 små kopper",
+  "note": "Dashien kan lages dagen før. Miso røres i først rett før servering og må ikke koke. Havabbor, kveite eller steinbit fungerer også.",
+  "groups": [
+   {
+    "name": "Fisk",
+    "items": [
+     "300 g doradefilet, uten skinn og bein (eller havabbor, kveite eller steinbit)"
+    ]
+   },
+   {
+    "name": "Dashi",
+    "items": [
+     "1,5 l dashi (instant eller hjemmelaget, gjerne med litt fiskekraft)",
+     "4–5 ss hvit miso"
+    ]
+   },
+   {
+    "name": "Til servering",
+    "items": [
+     "2 vårløk, tynt skåret"
+    ]
+   }
+  ],
+  "steps": [
+   "Hold fisken kald. Skjær den i tynne skiver, ca. 3–4 mm, og legg 3–4 skiver rå i hver av ti små kopper.",
+   "Varm dashien til 65–70 °C. Den skal ikke koke.",
+   "Rør misoen ut i en slev av den varme dashien, og rør den så inn i resten. Misoen mister aroma hvis den koker.",
+   "Hell dashien over fisken i koppene. La stå ca. 1 minutt, så er fisken akkurat gjennomstekt.",
+   "Dryss over vårløk og server med en gang."
+  ]
+ },
+ {
+  "slug": "2026/11/skinkefat-san-daniele-iberico-bellota",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Skinkefat med San Daniele og ibérico bellota",
+  "tags": [
+   "Skinke",
+   "Tapas",
+   "Festmat"
+  ],
+  "time": "15 min",
+  "minutes": 15,
+  "servings": "10 tapasporsjoner",
+  "note": "Skinken smaker best når fettet er blankt og mykt, så ta den ut av kjøleskapet i god tid. Bellota er dyr, så ha mindre av den og la den stå for seg selv.",
+  "groups": [
+   {
+    "name": "",
+    "items": [
+     "ca. 300 g San Daniele, 24–30 måneder, tynt skåret",
+     "ca. 100 g ibérico bellota, tynt skåret"
+    ]
+   }
+  ],
+  "steps": [
+   "Ta skinken ut av kjøleskapet 30–45 minutter før servering, så fettet blir blankt og mykt.",
+   "Legg San Daniele løst og i bølger på det ene fatet.",
+   "Legg bellotaen på et eget lite fat, så smaken ikke drukner i San Danielen.",
+   "Server uten annet tilbehør enn eventuelt litt brød. Ta bellotaen sist."
+  ]
+ },
+ {
+  "slug": "2026/11/ostefat-comte-parmigiano-ossau-iraty",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Ostefat med Comté, Parmigiano og Ossau-Iraty, honning og valnøtter",
+  "tags": [
+   "Ost",
+   "Tapas",
+   "Festmat"
+  ],
+  "time": "15 min",
+  "minutes": 15,
+  "servings": "10 tapasporsjoner",
+  "note": "Tre lagrede oster i ulike stiler, med honning og valnøtter som eneste tilbehør. Ostene må være temperert, ellers smaker de lite.",
+  "groups": [
+   {
+    "name": "Ost",
+    "items": [
+     "ca. 250 g Comté, 24–36 måneder",
+     "ca. 250 g Parmigiano Reggiano, 36 måneder",
+     "ca. 250 g Ossau-Iraty"
+    ]
+   },
+   {
+    "name": "Tilbehør",
+    "items": [
+     "3 ss flytende honning",
+     "100 g valnøtter"
+    ]
+   }
+  ],
+  "steps": [
+   "Ta ostene ut av kjøleskapet ca. 1 time før servering.",
+   "Skjær Comté i tynne skiver eller flak. Brekk Parmigiano i ujevne biter med en spiss kniv, og skjær Ossau-Iraty i tynne trekanter.",
+   "Legg ostene på et brett med god avstand mellom dem.",
+   "Rist valnøttene i en tørr panne i noen minutter til de dufter, og legg dem ved siden av.",
+   "Server honningen i en liten skål, så hver gjest drypper selv."
+  ]
+ },
+ {
+  "slug": "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Secreto ibérico med sopp, karamellisert pære og druekompott",
+  "tags": [
+   "Kjøtt",
+   "Svin",
+   "Tapas",
+   "Festmat"
+  ],
+  "time": "2 timer",
+  "minutes": 120,
+  "servings": "10 tapasporsjoner",
+  "note": "Server med jordskokkpuré (egen oppskrift) og sjalottløk i rødvinseddik (se côte de bœuf). Druekompotten og sjalottløken kan lages dagen før.",
+  "groups": [
+   {
+    "name": "Secreto",
+    "items": [
+     "ca. 1 kg secreto ibérico",
+     "Salt og pepper",
+     "2 ss smør",
+     "Noen kvister timian"
+    ]
+   },
+   {
+    "name": "Druekompott",
+    "items": [
+     "300 g røde druer, halvert",
+     "1 ss sukker",
+     "2 ss sherryeddik",
+     "1 ss smør"
+    ]
+   },
+   {
+    "name": "Karamellisert pære",
+    "items": [
+     "3 faste pærer, i båter",
+     "2 ss smør",
+     "1 ss sukker"
+    ]
+   },
+   {
+    "name": "Stekt sopp",
+    "items": [
+     "400 g blandet sopp",
+     "2 ss smør",
+     "Salt"
+    ]
+   }
+  ],
+  "steps": [
+   "Dagen før: lag druekompotten. Kok druer, sukker og sherryeddik i en liten kjele på middels varme i ca. 10–15 minutter, til det er tykt og blankt. Rør inn smør og la det kjøle.",
+   "Salt secretoen og la den ligge i kjøleskapet. Ta den ut ca. 1 time før den skal i ovnen.",
+   "Sett ovnen på 55 °C og legg secretoen inn i ca. 1 time, til kjernen er ca. 54 °C. Den kan stå lunken til den skal svises.",
+   "Karamelliser pærene: smelt smør og sukker i en panne, og stek pæreklippene til de er gylne på begge sider. Stek soppen i smør til den er gyllen, og salt.",
+   "Svis secretoen hardt i smør og timian, 1–2 minutter per side. Hvil i ca. 10 minutter.",
+   "Skjær i skiver og server med jordskokkpuré, sopp, pære og druekompott."
+  ]
+ },
+ {
+  "slug": "2026/11/cote-de-boeuf-brokkolini-sjalottlok",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Côte de bœuf med brokkolini og sjalottløk i rødvinseddik",
+  "tags": [
+   "Kjøtt",
+   "Storfe",
+   "Festmat"
+  ],
+  "time": "3 timer",
+  "minutes": 180,
+  "servings": "10 tapasporsjoner",
+  "note": "Oksen saltes kvelden før og tilberedes sakte i ovnen før den svises hardt. Server den med jordskokkpuré, sopp og druekompott fra secreto-oppskriften.",
+  "groups": [
+   {
+    "name": "Oksen",
+    "items": [
+     "2 côte de bœuf à 1,2–1,5 kg, gjerne tørrlagret",
+     "Flaksalt",
+     "Pepper",
+     "3 ss smør",
+     "Noen kvister timian"
+    ]
+   },
+   {
+    "name": "Pannesaus",
+    "items": [
+     "1 dl rødvin",
+     "1 dl kraft",
+     "1 ss kald smør"
+    ]
+   },
+   {
+    "name": "Sjalottløk i rødvinseddik",
+    "items": [
+     "8 sjalottløk, i tynne ringer",
+     "1,5 dl rødvinseddik",
+     "1 ss sukker",
+     "1 ts salt"
+    ]
+   },
+   {
+    "name": "Brokkolini",
+    "items": [
+     "500 g brokkolini",
+     "1 sitron",
+     "Smør og salt"
+    ]
+   }
+  ],
+  "steps": [
+   "Kvelden før: salt oksen kraftig på alle sider (ca. 10 g salt per kilo) og la den stå åpent i kjøleskapet.",
+   "Lag sjalottløken: kok rødvinseddik, sukker og salt og hell over løken i en krukke. La stå minst noen timer.",
+   "Ta oksen ut av kjøleskapet ca. 1 time før ovnen, og sett ovnen på 55 °C.",
+   "Legg oksen i ovnen ca. 1 time, til kjernen er ca. 50 °C. Sjekk med stikktermometer.",
+   "Blanchér brokkolinien 1–2 minutter i kokende saltvann og avkjøl i isvann.",
+   "Svis oksen hardt i smør og timian, 1–2 minutter per side. Hvil 10 minutter. Skyll pannen med rødvin og kraft, kok inn og rør i kaldt smør.",
+   "Stek brokkolinien i smør i en varm panne med sitronsaft og salt. Skjær oksen tynt mot fibrene og server med brokkolini, sjalottløk og pannesaus."
+  ]
+ },
+ {
+  "slug": "2026/11/blamuggost-honning-valnott",
+  "published": "2026-11-21",
+  "image": "",
+  "title": "Mild blåmuggost med honning og valnøtter",
+  "tags": [
+   "Ost",
+   "Dessert",
+   "Festmat"
+  ],
+  "time": "10 min",
+  "minutes": 10,
+  "servings": "10 tapasporsjoner",
+  "note": "En enkel avslutning når gjestene er mette. Velg en mild og kremet blåmuggost, så honningen får spille mot saltet.",
+  "groups": [
+   {
+    "name": "",
+    "items": [
+     "ca. 300 g mild blåmuggost (gorgonzola dolce eller Bleu d'Auvergne)",
+     "3 ss flytende honning",
+     "80 g valnøtter"
+    ]
+   }
+  ],
+  "steps": [
+   "Ta osten ut av kjøleskapet ca. 1 time før servering.",
+   "Rist valnøttene i en tørr panne i noen minutter til de dufter, og grovhakk dem.",
+   "Legg osten på et fat, og drypp honning over rett før servering.",
+   "Dryss over valnøttene og server med en gang."
+  ]
  }
 ]

@@ -1,19 +1,40 @@
 {
  "menus": [
   {
-   "id": "vinarv",
-   "title": {"nb": "Vinarv", "en": "Vinarv"},
-   "date": {"nb": "21. november 2026 · 10 gjester", "en": "21 November 2026 · 10 guests"},
-   "intro": {"nb": "Syv retter bygget rundt få, gode råvarer: først fisk, så modne oster og skinke, så rødt kjøtt, og til slutt noe søtt og salt.", "en": "Seven courses built around a few good ingredients: fish first, then cured ham and aged cheese, then red meat, and something sweet and salty to finish."},
-   "link": "https://sandvold.github.io/ggourmet/",
+   "id": "arvegods",
+   "title": {"nb": "Arvegods", "en": "Heirloom"},
+   "kicker": {"nb": "Syv retter", "en": "Seven courses"},
+   "date": {"nb": "21. november 2026", "en": "21 November 2026"},
+   "intro": {"nb": "Fra rå fisk og modne skinker til oksen, og til slutt en ost med honning. Få råvarer, ingen hast, og mye som er gjort i forkant.", "en": "From raw fish and cured hams to the beef, and a cheese with honey to finish. A few good ingredients, no rush, and most of it done ahead."},
    "courses": [
-    {"nb": ["Sashimi av havabbor", "Tynne skiver med lys soya, lime, vårløk og ingefær."], "en": ["Yellowtail sashimi", "Thin slices with light soy, lime, spring onion and ginger."], "slug": "2026/11/havabbor-sashimi-soya-ingefaer-lime"},
-    {"nb": ["Crudo av kveite", "Grapefrukt, pasjonsfrukt, olivenolje, flaksalt og litt chili."], "en": ["Halibut crudo", "Grapefruit, passion fruit, olive oil, flaky salt and a little chili."]},
-    {"nb": ["Miso-dashi med dorade", "En varm kopp med lett buljong og tynne skiver fisk."], "en": ["Miso dashi with sea bream", "A warm cup of light broth with thin slices of fish."]},
-    {"nb": ["Skinke og ost", "San Daniele, ibérico bellota, Comté, Parmigiano og Ossau-Iraty med honning og valnøtter."], "en": ["Ham and cheese", "San Daniele, ibérico bellota, Comté, Parmigiano and Ossau-Iraty with honey and walnuts."]},
-    {"nb": ["Secreto ibérico", "Med jordskokkpuré, stekt sopp, karamellisert pære og druekompott."], "en": ["Secreto ibérico", "With Jerusalem artichoke purée, fried mushrooms, caramelized pear and grape compote."], "slug": "2026/11/jordskokkpure", "linknote": {"nb": "Oppskrift: jordskokkpuré", "en": "Recipe: Jerusalem artichoke purée"}},
-    {"nb": ["Côte de bœuf", "Med samme tilbehør, brokkolini og sjalottløk i rødvinseddik."], "en": ["Côte de bœuf", "With the same sides, broccolini and shallots in red wine vinegar."], "slug": "2026/11/jordskokkpure", "linknote": {"nb": "Oppskrift: jordskokkpuré", "en": "Recipe: Jerusalem artichoke purée"}},
-    {"nb": ["Blåmuggost med honning", "Mild blåmuggost, flytende honning og valnøtter."], "en": ["Blue cheese with honey", "Mild blue cheese, liquid honey and walnuts."]}
+    {"eyebrow": {"nb": "Hav", "en": "Sea"},
+     "name": {"nb": "Sashimi og crudo", "en": "Sashimi and crudo"},
+     "desc": {"nb": "Havabbor med lys soya, lime, vårløk og ingefær. Kveite med grapefrukt, pasjonsfrukt, olivenolje, flaksalt og chili.", "en": "Sea bass with light soy, lime, spring onion and ginger. Halibut with grapefruit, passion fruit, olive oil, flaky salt and chili."},
+     "links": [{"slug": "2026/11/havabbor-sashimi-soya-ingefaer-lime", "label": {"nb": "Sashimi", "en": "Sashimi"}}, {"slug": "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt", "label": {"nb": "Crudo", "en": "Crudo"}}]},
+    {"eyebrow": {"nb": "Hav", "en": "Sea"},
+     "name": {"nb": "Miso-dashi med dorade", "en": "Miso dashi with sea bream"},
+     "desc": {"nb": "En varm kopp med lett dashi og tynne skiver dorade som gares av buljongen.", "en": "A warm cup of light dashi with thin slices of sea bream, cooked by the broth."},
+     "links": [{"slug": "2026/11/miso-dashi-dorade", "label": {"nb": "Oppskrift", "en": "Recipe"}}]},
+    {"eyebrow": {"nb": "Spansk og italiensk", "en": "Spanish and Italian"},
+     "name": {"nb": "Skinker", "en": "Hams"},
+     "desc": {"nb": "San Daniele og ibérico bellota, tynt skåret og tempert.", "en": "San Daniele and ibérico bellota, thinly sliced and at room temperature."},
+     "links": [{"slug": "2026/11/skinkefat-san-daniele-iberico-bellota", "label": {"nb": "Oppskrift", "en": "Recipe"}}]},
+    {"eyebrow": {"nb": "Modne oster", "en": "Aged cheeses"},
+     "name": {"nb": "Oster", "en": "Cheeses"},
+     "desc": {"nb": "Comté, Parmigiano og Ossau-Iraty med honning og ristede valnøtter.", "en": "Comté, Parmigiano and Ossau-Iraty with honey and toasted walnuts."},
+     "links": [{"slug": "2026/11/ostefat-comte-parmigiano-ossau-iraty", "label": {"nb": "Oppskrift", "en": "Recipe"}}]},
+    {"eyebrow": {"nb": "Gris", "en": "Pork"},
+     "name": {"nb": "Secreto ibérico", "en": "Secreto ibérico"},
+     "desc": {"nb": "Med jordskokkpuré, stekt sopp, karamellisert pære og druekompott.", "en": "With Jerusalem artichoke purée, fried mushrooms, caramelized pear and grape compote."},
+     "links": [{"slug": "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott", "label": {"nb": "Secreto", "en": "Secreto"}}, {"slug": "2026/11/jordskokkpure", "label": {"nb": "Jordskokkpuré", "en": "Artichoke purée"}}]},
+    {"eyebrow": {"nb": "Okse", "en": "Beef"},
+     "name": {"nb": "Côte de bœuf", "en": "Côte de bœuf"},
+     "desc": {"nb": "Saktegaret og svidd hardt, med brokkolini, sjalottløk i rødvinseddik og pannesaus.", "en": "Slow-cooked and seared hard, with broccolini, shallots in red wine vinegar and pan sauce."},
+     "links": [{"slug": "2026/11/cote-de-boeuf-brokkolini-sjalottlok", "label": {"nb": "Oppskrift", "en": "Recipe"}}]},
+    {"eyebrow": {"nb": "Avslutning", "en": "To finish"},
+     "name": {"nb": "Blåmuggost med honning", "en": "Blue cheese with honey"},
+     "desc": {"nb": "Mild og kremet blåmuggost, flytende honning og valnøtter.", "en": "Mild, creamy blue cheese, liquid honey and walnuts."},
+     "links": [{"slug": "2026/11/blamuggost-honning-valnott", "label": {"nb": "Oppskrift", "en": "Recipe"}}]}
    ]
   }
  ]
