@@ -1085,6 +1085,782 @@
    ],
    "cover": "m7-lam",
    "theme": "modern"
+  },
+  {
+   "id": "var",
+   "theme": "var",
+   "title": {
+    "nb": "Vår",
+    "en": "Spring"
+   },
+   "kicker": {
+    "nb": "Syv retter",
+    "en": "Seven courses"
+   },
+   "date": {
+    "nb": "13. april 2024",
+    "en": "13 April 2024"
+   },
+   "intro": {
+    "nb": "Hvit asparges, ferske grønnsaker og fisk, før vårlammet. Lett og lyst hele veien, med bare noen få råvarer på hver tallerken.",
+    "en": "White asparagus, fresh vegetables and fish, before the spring lamb. Light and bright all the way, with only a few ingredients on each plate."
+   },
+   "courses": [
+    {
+     "id": "nduja-burrata",
+     "eyebrow": {
+      "nb": "Start",
+      "en": "Start"
+     },
+     "name": {
+      "nb": "Nduja og burratasalat",
+      "en": "Nduja and burrata salad"
+     },
+     "desc": {
+      "nb": "Rå, kremet burrata med varm, røkt nduja og syrlige tomater.",
+      "en": "Creamy burrata with warm, spicy nduja and tangy tomatoes."
+     },
+     "wine": {
+      "nb": "Chenin blanc, halvtørr, for eksempel Vouvray",
+      "en": "Chenin blanc, off-dry, for example Vouvray"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "20 minutter",
+       "en": "20 minutes"
+      },
+      "note": {
+       "nb": "Burrata skal være romtemperert, ellers smaker den av lite. Nduja er sterk, så bruk litt.",
+       "en": "Burrata must be at room temperature, or it tastes of little. Nduja is hot, so use a little."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "",
+         "en": ""
+        },
+        "items": [
+         {
+          "nb": "3 burrata à ca. 125 g",
+          "en": "3 burrata of about 125 g each"
+         },
+         {
+          "nb": "80 g nduja",
+          "en": "80 g nduja"
+         },
+         {
+          "nb": "1 ss honning",
+          "en": "1 tbsp honey"
+         },
+         {
+          "nb": "250 g små, modne tomater",
+          "en": "250 g small, ripe tomatoes"
+         },
+         {
+          "nb": "1 ts sherryeddik",
+          "en": "1 tsp sherry vinegar"
+         },
+         {
+          "nb": "Olivenolje, flaksalt og basilikum",
+          "en": "Olive oil, flaky salt and basil"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Ta burrataen ut av kjøleskapet 1 time før servering.",
+        "en": "Take the burrata out of the fridge 1 hour before serving."
+       },
+       {
+        "nb": "Del tomatene i to og bland med sherryeddik, olivenolje og salt. La stå 10 minutter.",
+        "en": "Halve the tomatoes and toss with the sherry vinegar, olive oil and salt. Leave for 10 minutes."
+       },
+       {
+        "nb": "Smelt nduja med honning i en liten panne på svak varme i 2–3 minutter, til den er en rød, glinsende krem. La den kjøle litt.",
+        "en": "Melt the nduja with the honey in a small pan over low heat for 2–3 minutes, until it is a red, glossy cream. Let it cool a little."
+       },
+       {
+        "nb": "Halver burrataen og legg den på fat med tomatene. Skje nduja over, og avslutt med basilikum, olivenolje og flaksalt.",
+        "en": "Halve the burrata and lay it on a plate with the tomatoes. Spoon the nduja over, and finish with basil, olive oil and flaky salt."
+       }
+      ]
+     }
+    },
+    {
+     "id": "aspargessuppe",
+     "eyebrow": {
+      "nb": "Suppe",
+      "en": "Soup"
+     },
+     "name": {
+      "nb": "Hvit aspargessuppe",
+      "en": "White asparagus soup"
+     },
+     "desc": {
+      "nb": "Silkemyk suppe av hvit asparges, med sprø topper og olivenolje.",
+      "en": "Silky white asparagus soup, with crisp tips and olive oil."
+     },
+     "wine": {
+      "nb": "Tørr riesling",
+      "en": "Dry Riesling"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "1 time",
+       "en": "1 hour"
+      },
+      "note": {
+       "nb": "Skallet gir smaken, så ikke kast det: det blir til buljong. Suppen kan lages dagen før.",
+       "en": "The peel carries the flavor, so do not throw it away: it becomes the stock. The soup can be made the day before."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "Suppe",
+         "en": "Soup"
+        },
+        "items": [
+         {
+          "nb": "1 kg hvit asparges",
+          "en": "1 kg white asparagus"
+         },
+         {
+          "nb": "40 g smør",
+          "en": "40 g butter"
+         },
+         {
+          "nb": "1 sjalottløk, finhakket",
+          "en": "1 shallot, finely chopped"
+         },
+         {
+          "nb": "1 dl tørr riesling",
+          "en": "1 dl dry Riesling"
+         },
+         {
+          "nb": "2 dl fløte",
+          "en": "2 dl cream"
+         },
+         {
+          "nb": "Salt og sitronsaft",
+          "en": "Salt and lemon juice"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Til servering",
+         "en": "To serve"
+        },
+        "items": [
+         {
+          "nb": "Olivenolje",
+          "en": "Olive oil"
+         },
+         {
+          "nb": "Gressløk",
+          "en": "Chives"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Skrell aspargesen og skjær av de seige endene. Ta vare på skall og ender. Sett til side 6 fine topper.",
+        "en": "Peel the asparagus and cut off the tough ends. Keep the peel and ends. Set aside 6 fine tips."
+       },
+       {
+        "nb": "Buljong: kok skall og ender i 1 liter lett saltet vann i 20 minutter og sil. Du trenger ca. 6 dl.",
+        "en": "Stock: simmer the peel and ends in 1 litre of lightly salted water for 20 minutes and strain. You need about 600 ml."
+       },
+       {
+        "nb": "Skjær aspargesen i biter. Surr sjalottløken i smør uten at den tar farge, tilsett asparges og vin, og kok inn vinen.",
+        "en": "Cut the asparagus into pieces. Sweat the shallot in butter without colouring it, add the asparagus and wine, and reduce the wine."
+       },
+       {
+        "nb": "Tilsett 6 dl buljong og la putre i 15–20 minutter til aspargesen er myk. Blend glatt, tilsett fløte og press gjennom en fin sil. Smak til med salt og sitronsaft.",
+        "en": "Add 600 ml stock and simmer for 15–20 minutes until the asparagus is soft. Blend until smooth, add the cream and press through a fine sieve. Season with salt and lemon juice."
+       },
+       {
+        "nb": "Blanchér toppene i 1 minutt. Server suppen varm med en topp, litt olivenolje og gressløk.",
+        "en": "Blanch the tips for 1 minute. Serve the soup hot with a tip, a little olive oil and chives."
+       }
+      ]
+     }
+    },
+    {
+     "id": "artisjokk-geitost",
+     "eyebrow": {
+      "nb": "Grønt",
+      "en": "Vegetables"
+     },
+     "name": {
+      "nb": "Grillet artisjokk med geitost",
+      "en": "Grilled artichoke with goat cheese"
+     },
+     "desc": {
+      "nb": "Kokt og grillet artisjokk, kremet fersk geitost og sitron.",
+      "en": "Boiled and grilled artichoke, creamy fresh goat cheese and lemon."
+     },
+     "wine": {
+      "nb": "Sauvignon blanc, for eksempel Sancerre",
+      "en": "Sauvignon blanc, for example Sancerre"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "1 time",
+       "en": "1 hour"
+      },
+      "note": {
+       "nb": "Artisjokken kan kokes dagen før. Grill rett før servering så kantene blir svidd.",
+       "en": "The artichokes can be boiled the day before. Grill right before serving so the edges char."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "",
+         "en": ""
+        },
+        "items": [
+         {
+          "nb": "3 store artisjokker",
+          "en": "3 large artichokes"
+         },
+         {
+          "nb": "2 sitroner",
+          "en": "2 lemons"
+         },
+         {
+          "nb": "150 g fersk geitost",
+          "en": "150 g fresh goat cheese"
+         },
+         {
+          "nb": "2 ss pinjekjerner",
+          "en": "2 tbsp pine nuts"
+         },
+         {
+          "nb": "Olivenolje og flaksalt",
+          "en": "Olive oil and flaky salt"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Skjær av stilk og de øverste 3 cm av artisjokkene, og fjern de tøffeste ytterbladene. Gni snittflatene med sitron.",
+        "en": "Cut off the stems and the top 3 cm of the artichokes, and remove the toughest outer leaves. Rub the cut surfaces with lemon."
+       },
+       {
+        "nb": "Kok dem i saltet vann med saften av 1 sitron i 25–30 minutter til bunnen er myk. La dem renne av og kjøle.",
+        "en": "Boil them in salted water with the juice of 1 lemon for 25–30 minutes until the base is tender. Drain and let cool."
+       },
+       {
+        "nb": "Del artisjokkene i to, skrap ut den hårete kjernen med en skje, og pensle med olivenolje. Rist pinjekjernene i en tørr panne.",
+        "en": "Halve the artichokes, scrape out the hairy choke with a spoon, and brush with olive oil. Toast the pine nuts in a dry pan."
+       },
+       {
+        "nb": "Grill artisjokkene med snittsiden ned i en veldig varm grillpanne i 3–4 minutter til de har fått fine striper.",
+        "en": "Grill the artichokes cut side down in a very hot grill pan for 3–4 minutes until nicely striped."
+       },
+       {
+        "nb": "Server med klatter av geitost, pinjekjerner, litt sitronskall, olivenolje og flaksalt.",
+        "en": "Serve with dollops of goat cheese, pine nuts, a little lemon zest, olive oil and flaky salt."
+       }
+      ]
+     }
+    },
+    {
+     "id": "yellowtail-gront",
+     "eyebrow": {
+      "nb": "Fisk",
+      "en": "Fish"
+     },
+     "name": {
+      "nb": "Loin av yellowtail med grønnsaker",
+      "en": "Yellowtail loin with vegetables"
+     },
+     "desc": {
+      "nb": "Raskt stekt yellowtail, glasserte vårgrønnsaker og brunet smør med sitron.",
+      "en": "Quickly seared yellowtail, glazed spring vegetables and brown butter with lemon."
+     },
+     "wine": {
+      "nb": "Chardonnay, for eksempel Saint-Aubin",
+      "en": "Chardonnay, for example Saint-Aubin"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "30 minutter",
+       "en": "30 minutes"
+      },
+      "note": {
+       "nb": "Yellowtail skal være rosa i midten, så ikke overstek. Grønnsakene skal være sprø.",
+       "en": "Yellowtail should be pink in the middle, so do not overcook it. The vegetables should be crisp."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "Fisk",
+         "en": "Fish"
+        },
+        "items": [
+         {
+          "nb": "6 biter yellowtail loin à ca. 90 g",
+          "en": "6 pieces of yellowtail loin of about 90 g each"
+         },
+         {
+          "nb": "Salt",
+          "en": "Salt"
+         },
+         {
+          "nb": "1 ss olje",
+          "en": "1 tbsp oil"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Grønnsaker",
+         "en": "Vegetables"
+        },
+        "items": [
+         {
+          "nb": "200 g sukkererter",
+          "en": "200 g sugar snap peas"
+         },
+         {
+          "nb": "150 g erter, frosne eller ferske",
+          "en": "150 g peas, frozen or fresh"
+         },
+         {
+          "nb": "1 bunt vårløk",
+          "en": "1 bunch of spring onions"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Brunet smør",
+         "en": "Brown butter"
+        },
+        "items": [
+         {
+          "nb": "60 g smør",
+          "en": "60 g butter"
+         },
+         {
+          "nb": "1 ss sitronsaft",
+          "en": "1 tbsp lemon juice"
+         },
+         {
+          "nb": "1 ss hakket dill",
+          "en": "1 tbsp chopped dill"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Ta fisken ut av kjøleskapet 15 minutter før. Tørk den og salt rett før steking.",
+        "en": "Take the fish out of the fridge 15 minutes ahead. Pat it dry and salt it right before cooking."
+       },
+       {
+        "nb": "Brun smøret i en liten kjele til det lukter nøtter. Ta av varmen og rør inn sitronsaft og dill.",
+        "en": "Brown the butter in a small pan until it smells nutty. Take off the heat and stir in the lemon juice and dill."
+       },
+       {
+        "nb": "Blanchér sukkererter og erter i 1 minutt i kokende saltvann, og avkjøl i isvann. Skjær vårløken på skrå.",
+        "en": "Blanch the sugar snaps and peas for 1 minute in boiling salted water, and cool in ice water. Slice the spring onions on the diagonal."
+       },
+       {
+        "nb": "Stek fisken i olje i en varm panne, ca. 1 minutt på hver side. Hvil 2 minutter.",
+        "en": "Sear the fish in oil in a hot pan, about 1 minute per side. Rest for 2 minutes."
+       },
+       {
+        "nb": "Varm grønnsakene raskt i litt av det brune smøret. Skjær fisken i tykke skiver og server på grønnsakene med resten av smøret over.",
+        "en": "Warm the vegetables quickly in a little of the brown butter. Slice the fish thickly and serve on the vegetables with the rest of the butter over."
+       }
+      ]
+     }
+    },
+    {
+     "id": "piggvar-soubise",
+     "eyebrow": {
+      "nb": "Fisk",
+      "en": "Fish"
+     },
+     "name": {
+      "nb": "Piggvar på soubise med nage",
+      "en": "Turbot on soubise with nage"
+     },
+     "desc": {
+      "nb": "Stekt piggvar på myk løkpuré, med en lett, klar buljong av grønnsaker og sitron.",
+      "en": "Pan-fried turbot on soft onion purée, with a light, clear vegetable and lemon broth."
+     },
+     "wine": {
+      "nb": "Chardonnay, moden hvit burgund",
+      "en": "Chardonnay, mature white Burgundy"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "1 time 30 minutter",
+       "en": "1 hour 30 minutes"
+      },
+      "note": {
+       "nb": "Soubisen og nagen kan lages dagen før. Piggvar er fast og tåler godt å stekes på benet, men filet er enklere.",
+       "en": "The soubise and nage can be made the day before. Turbot is firm and cooks well on the bone, but fillets are easier."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "Piggvar",
+         "en": "Turbot"
+        },
+        "items": [
+         {
+          "nb": "6 filetbiter piggvar à ca. 100 g",
+          "en": "6 turbot fillet pieces of about 100 g each"
+         },
+         {
+          "nb": "2 ss smør",
+          "en": "2 tbsp butter"
+         },
+         {
+          "nb": "Salt",
+          "en": "Salt"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Soubise",
+         "en": "Soubise"
+        },
+        "items": [
+         {
+          "nb": "500 g gul løk, i tynne skiver",
+          "en": "500 g yellow onions, thinly sliced"
+         },
+         {
+          "nb": "60 g smør",
+          "en": "60 g butter"
+         },
+         {
+          "nb": "1 dl fløte",
+          "en": "1 dl cream"
+         },
+         {
+          "nb": "Salt",
+          "en": "Salt"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Nage",
+         "en": "Nage"
+        },
+        "items": [
+         {
+          "nb": "1 gulrot, 1 stangselleri og 1 fennikel, i tynne skiver",
+          "en": "1 carrot, 1 celery stalk and 1 fennel bulb, thinly sliced"
+         },
+         {
+          "nb": "1 sjalottløk",
+          "en": "1 shallot"
+         },
+         {
+          "nb": "1 dl hvitvin",
+          "en": "1 dl white wine"
+         },
+         {
+          "nb": "5 dl vann",
+          "en": "500 ml water"
+         },
+         {
+          "nb": "1 laurbærblad og 5 pepperkorn",
+          "en": "1 bay leaf and 5 peppercorns"
+         },
+         {
+          "nb": "3 skiver sitron",
+          "en": "3 lemon slices"
+         },
+         {
+          "nb": "50 g kaldt smør",
+          "en": "50 g cold butter"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Soubise: stek løken i smør på svak varme under lokk i 30–40 minutter uten at den tar farge. Tilsett fløte, kok opp, blend glatt og smak til med salt.",
+        "en": "Soubise: cook the onions in butter over low heat under a lid for 30–40 minutes without colouring. Add the cream, bring to the boil, blend until smooth and season with salt."
+       },
+       {
+        "nb": "Nage: kok grønnsaker, sjalottløk, vin, vann, laurbær, pepperkorn og sitron i 20 minutter. Sil og kok inn til ca. 3 dl.",
+        "en": "Nage: simmer the vegetables, shallot, wine, water, bay leaf, peppercorns and lemon for 20 minutes. Strain and reduce to about 300 ml."
+       },
+       {
+        "nb": "Salt fisken og stek den i smør i en middels varm panne, 3 minutter på første side og 1–2 minutter på den andre. Hvil 2 minutter.",
+        "en": "Salt the fish and fry it in butter in a medium-hot pan, 3 minutes on the first side and 1–2 minutes on the other. Rest for 2 minutes."
+       },
+       {
+        "nb": "Varm nagen og rør inn kaldt smør til den er lett og blank. Smak til med salt og litt sitron.",
+        "en": "Heat the nage and whisk in the cold butter until light and glossy. Season with salt and a little lemon."
+       },
+       {
+        "nb": "Skje en klatt varm soubise på tallerkenen, legg fisken oppå og hell nage rundt.",
+        "en": "Spoon a dollop of warm soubise onto the plate, lay the fish on top and pour the nage around."
+       }
+      ]
+     }
+    },
+    {
+     "id": "secreto-fiken",
+     "eyebrow": {
+      "nb": "Gris",
+      "en": "Pork"
+     },
+     "name": {
+      "nb": "Ibérico secreto med glassert fiken",
+      "en": "Ibérico secreto with glazed figs"
+     },
+     "desc": {
+      "nb": "Saktegaret og svidd secreto med fiken glassert i honning og balsamico.",
+      "en": "Slowly cooked and seared secreto with figs glazed in honey and balsamic."
+     },
+     "wine": {
+      "nb": "Blanc de blancs, musserende chardonnay",
+      "en": "Blanc de blancs, sparkling Chardonnay"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "1 time 30 minutter",
+       "en": "1 hour 30 minutes"
+      },
+      "note": {
+       "nb": "Secreto er ikke så godt hvis den blir gjennomstekt, så hold kjernen ved 54 °C. Fikenene må være modne.",
+       "en": "Secreto is not as good when cooked through, so keep the core at 54 °C. The figs must be ripe."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "Secreto",
+         "en": "Secreto"
+        },
+        "items": [
+         {
+          "nb": "700 g secreto ibérico",
+          "en": "700 g secreto ibérico"
+         },
+         {
+          "nb": "Flaksalt og pepper",
+          "en": "Flaky salt and pepper"
+         },
+         {
+          "nb": "2 ss smør og noen kvister timian",
+          "en": "2 tbsp butter and a few sprigs of thyme"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Glassert fiken",
+         "en": "Glazed figs"
+        },
+        "items": [
+         {
+          "nb": "6 modne fiken, halvert",
+          "en": "6 ripe figs, halved"
+         },
+         {
+          "nb": "1 ss smør",
+          "en": "1 tbsp butter"
+         },
+         {
+          "nb": "1 ss honning",
+          "en": "1 tbsp honey"
+         },
+         {
+          "nb": "1 ss balsamico",
+          "en": "1 tbsp balsamic vinegar"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Salt secretoen og la den hvile i kjøleskapet noen timer. Ta den ut 1 time før ovnen.",
+        "en": "Salt the secreto and let it rest in the fridge for a few hours. Take it out 1 hour before the oven."
+       },
+       {
+        "nb": "Sett ovnen på 55 °C og stek secretoen til kjernen er ca. 54 °C, ca. 1 time.",
+        "en": "Set the oven to 55 °C and cook the secreto until the core is about 54 °C, about 1 hour."
+       },
+       {
+        "nb": "Fiken: smelt smør og honning i en panne, legg fikenene med snittsiden ned i 2 minutter, og avglasér med balsamico. Ta dem opp.",
+        "en": "Figs: melt the butter and honey in a pan, lay the figs cut side down for 2 minutes, and deglaze with the balsamic. Take them out."
+       },
+       {
+        "nb": "Svis secretoen hardt i smør og timian, 1–2 minutter per side. Hvil i 8 minutter.",
+        "en": "Sear the secreto hard in butter and thyme, 1–2 minutes per side. Rest for 8 minutes."
+       },
+       {
+        "nb": "Skjær i skiver og server med fikenene og pannesaften.",
+        "en": "Slice and serve with the figs and the pan juices."
+       }
+      ]
+     }
+    },
+    {
+     "id": "lammecarre",
+     "eyebrow": {
+      "nb": "Lam",
+      "en": "Lamb"
+     },
+     "name": {
+      "nb": "Lammecarré",
+      "en": "Rack of lamb"
+     },
+     "desc": {
+      "nb": "Rosa lammecarré med bakt sjalottløk og en mørk rødvinssjy.",
+      "en": "Pink rack of lamb with baked shallots and a dark red wine jus."
+     },
+     "wine": {
+      "nb": "Tempranillo (Rioja) eller nebbiolo (Barolo)",
+      "en": "Tempranillo (Rioja) or Nebbiolo (Barolo)"
+     },
+     "links": [],
+     "recipe": {
+      "serves": {
+       "nb": "6 personer",
+       "en": "Serves 6"
+      },
+      "time": {
+       "nb": "1 time",
+       "en": "1 hour"
+      },
+      "note": {
+       "nb": "Hvil kjøttet godt før du skjærer. Sjyen kan lages dagen før.",
+       "en": "Rest the meat well before slicing. The jus can be made the day before."
+      },
+      "groups": [
+       {
+        "name": {
+         "nb": "Lam",
+         "en": "Lamb"
+        },
+        "items": [
+         {
+          "nb": "2 lammecarré à ca. 600 g, trimmet",
+          "en": "2 racks of lamb of about 600 g each, trimmed"
+         },
+         {
+          "nb": "Salt og pepper",
+          "en": "Salt and pepper"
+         },
+         {
+          "nb": "2 ss olje",
+          "en": "2 tbsp oil"
+         },
+         {
+          "nb": "4 kvister rosmarin og 4 fedd hvitløk",
+          "en": "4 sprigs of rosemary and 4 garlic cloves"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Bakt sjalottløk",
+         "en": "Baked shallots"
+        },
+        "items": [
+         {
+          "nb": "12 små sjalottløk, med skall",
+          "en": "12 small shallots, in their skins"
+         },
+         {
+          "nb": "1 ss olivenolje",
+          "en": "1 tbsp olive oil"
+         }
+        ]
+       },
+       {
+        "name": {
+         "nb": "Sjy",
+         "en": "Jus"
+        },
+        "items": [
+         {
+          "nb": "3 dl lammekraft eller oksekraft",
+          "en": "300 ml lamb or beef stock"
+         },
+         {
+          "nb": "1 dl rødvin",
+          "en": "1 dl red wine"
+         },
+         {
+          "nb": "1 ss kaldt smør",
+          "en": "1 tbsp cold butter"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "nb": "Ta lammet ut av kjøleskapet 1 time før. Sett ovnen på 180 °C. Salt og pepre.",
+        "en": "Take the lamb out of the fridge 1 hour ahead. Set the oven to 180 °C. Salt and pepper."
+       },
+       {
+        "nb": "Legg sjalottløken i ovnen med olivenolje i 25–30 minutter til den er myk.",
+        "en": "Put the shallots in the oven with the olive oil for 25–30 minutes until soft."
+       },
+       {
+        "nb": "Sjy: kok inn rødvinen til nesten tørt, tilsett kraft og kok inn til ca. halvparten. Rør inn kaldt smør og smak til.",
+        "en": "Jus: reduce the red wine until almost dry, add the stock and reduce by about half. Whisk in the cold butter and season."
+       },
+       {
+        "nb": "Brun carréene godt på alle sider i olje, tilsett rosmarin og hvitløk mot slutten. Legg dem i ovnen i 10–12 minutter, til kjernen er ca. 54 °C. Hvil i 10 minutter.",
+        "en": "Brown the racks well on all sides in oil, adding the rosemary and garlic at the end. Put them in the oven for 10–12 minutes, until the core is about 54 °C. Rest for 10 minutes."
+       },
+       {
+        "nb": "Skjær i koteletter og server med sjalottløk og sjy.",
+        "en": "Cut into chops and serve with the shallots and jus."
+       }
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -507,6 +507,8 @@ def page_book(r):
 </body></html>'''
 
 FEST_FONT = '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">\n'
+FEST_FONT_VAR = '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">\n'
+def _fest_font(th): return {'modern': FEST_FONT, 'var': FEST_FONT_VAR}.get(th, '')
 def _fest_data(): return json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))
 
 def _recipe_html(rc):
@@ -534,8 +536,9 @@ def page_fest():
             ims.append(u)
         cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img src="{E(u)}" alt="" loading="lazy">' if u else '') + '</span>' for k, u in enumerate(ims[:7]))
         cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
-        cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fest-collage">{cells}</span><span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
-    h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT)
+        cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:7])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
+        cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
+    h = head(t('Fest – 7-retters menyer | ', 'Feast – seven-course menus | ') + NAME, t('Ulike 7-retters menyer med oppskrifter.', 'Different seven-course menus with recipes.'), 'fest/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + FEST_FONT + FEST_FONT_VAR)
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
@@ -567,7 +570,7 @@ def page_fest_menu(m):
   <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
   <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
 </section>'''
-    h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
+    h = head(t('Fest – ', 'Feast – ') + m['title'][LANG] + ' | ' + NAME, t('Festmeny i syv retter.', 'A seven-course feast menu.'), f'fest/{m["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + _fest_font(th))
     return h + f'''
 <body class="kb th-{th}">
 {header(depth, 'fest')}
@@ -589,7 +592,7 @@ def page_fest_course(m, c):
         flat += len(g['items'])
     steps = ''.join(f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(x[L_])}</p></li>' for n, x in enumerate(rc['steps'], 1))
     wine = f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][L_])}</p>' if c.get('wine') else ''
-    h = head(c['name'][L_] + ' | ' + m['title'][L_] + ' | ' + NAME, c['desc'][L_], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + (FEST_FONT if th == 'modern' else ''))
+    h = head(c['name'][L_] + ' | ' + m['title'][L_] + ' | ' + NAME, c['desc'][L_], f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<meta name="robots" content="noindex,follow">\n' + _fest_font(th))
     return h + f'''
 <body class="page-recipe th-{th}" data-slug="fest-{E(m['id'])}-{E(c['id'])}">
 {header(depth, 'fest')}

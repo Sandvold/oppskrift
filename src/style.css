@@ -319,3 +319,19 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .fc-big{grid-column:span 2;grid-row:span 2}
 .fc-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .fest-card:hover .fc-cell img{transform:scale(1.06)}
+/* Vår: lys og luftig */
+.th-var{--vg:'Cormorant Garamond','Fraunces',Georgia,serif;--vk:#E6EDD8;--vi:#25402F;--va:#6B8F4E}
+.th-var .fest-hero{background:var(--vk);color:var(--vi);padding:92px 0 76px}
+.th-var .fest-kicker{color:var(--va);font-family:var(--vg);font-size:15px;letter-spacing:.32em}
+.th-var .fest-hero h1{font-family:var(--vg);font-style:italic;font-weight:500;color:var(--vi);font-size:clamp(64px,13vw,150px);line-height:.9;letter-spacing:-.02em}
+.th-var .fest-orn{background:var(--va)}.th-var .fest-orn::after{background:var(--va)}
+.th-var .fest-hero p{color:#4B6454;font-family:var(--vg);font-size:21px;line-height:1.5}
+.th-var .fest-course h3{font-family:var(--vg);font-weight:500;font-size:clamp(30px,4.6vw,44px);font-style:italic}
+.th-var .fest-nr{font-family:var(--vg);color:var(--va);font-size:18px}
+.th-var .fest-links a{border-color:var(--va);color:var(--vi)}.th-var .fest-links a:hover{background:var(--va);color:#fff}
+.th-var .fest-wine span{color:var(--va);border-color:var(--va)}
+.th-var .fest-end{font-family:var(--vg);color:var(--va)}
+.th-var-card .fest-card-t{font-family:'Cormorant Garamond','Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(32px,4vw,44px)}
+.th-var-card .fest-kicker-d{color:#6B8F4E}
+.fest-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:5/2;background:#E6EDD8;color:#25402F;text-align:center;padding:0 16px}
+.fest-cover .serif{font-size:clamp(14px,1.5vw,19px);font-style:italic;letter-spacing:.12em;white-space:nowrap}
