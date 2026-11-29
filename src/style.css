@@ -112,6 +112,7 @@ h1,h2,h3{margin:0;line-height:1.15;color:var(--ink)}
 .scale{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:16px;font-size:12px;font-weight:700;color:var(--muted)}
 .scale button{min-height:36px;min-width:44px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 .scale button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.ing-note{font-size:14px;font-style:italic;color:var(--muted,#5a5a5a);margin:8px 0 0}
 .ing-group{font-size:16px;margin:18px 0 6px;color:var(--forest)}
 .ing-list{list-style:none;margin:0;padding:0}
 .ing-list li{padding:10px 0;border-bottom:1px solid rgba(230,223,211,.7)}.ing-list li:last-child{border:0}

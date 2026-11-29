@@ -340,7 +340,7 @@ def page_recipe(r):
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
-            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>'
+            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>' + (f'<p class="ing-note">{E(g["note"])}</p>' if g.get('note') else '')
     steps = ''; n = 0
     for s in r['steps']:
         if isinstance(s, dict): steps += f'<li class="step-head" role="presentation"><h3>{E(s["heading"])}</h3></li>'
@@ -465,7 +465,7 @@ def page_book(r):
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
-            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>'
+            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>' + (f'<p class="ing-note">{E(g["note"])}</p>' if g.get('note') else '')
     steps = ''; n = 0
     for s_ in r['steps']:
         if isinstance(s_, dict): steps += f'<h3 class="bk-sub">{E(s_["heading"])}</h3>'
