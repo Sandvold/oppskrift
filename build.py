@@ -234,7 +234,7 @@ def card(r, depth):
     search = ' '.join([r['title'], ' '.join(r['tags']), ' '.join(CATMAP[x][1] for x in r['cats']), ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
     im = local_img(r, 640, depth) or img_url(r['image'], 640)
     return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-ord="{new_first.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
-  <div class="card-img img-box"><img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
+  <div class="card-img img-box"><img src="{E(im)}" alt="{E(r['title'])}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="{t('Lagre','Save')} {E(r['title'])} {t('i favoritter','to favorites')}">{fav_svg()}</button>
   <div class="card-body">
     <div class="card-meta">⏱ {E(r['time'])} · {len(r['flat'])} {t('ingredienser','ingredients')}</div>
@@ -252,7 +252,7 @@ def page_index():
     chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{ROMAN[i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': LANG,
           'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR}}
-    h = head(t('Oppskrifter: fisk, taco, thai og pasta – testet hjemme | Oppskrift', 'Recipes: fish, tacos, Thai and pasta – tested at home | Recipes'), t('Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'Homemade recipes for fish and seafood, Thai, tacos, pasta, bread and dessert. All tested at home, with times, quantities and step-by-step instructions.'), 'index.html', depth,
+    h = head(t('Oppskrifter: fisk, taco, thai og pasta | Oppskrift', 'Recipes: fish, tacos, Thai and pasta | Recipes'), t('Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'Homemade recipes for fish and seafood, Thai, tacos, pasta, bread and dessert. All tested at home, with times, quantities and step-by-step instructions.'), 'index.html', depth,
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     return h + f'''
 <body class="page-home">
@@ -336,7 +336,12 @@ def page_recipe(r):
         {'@type': 'ListItem', 'position': 1, 'name': t('Oppskrifter', 'Recipes'), 'item': SITE + '/' + LANGDIR},
         {'@type': 'ListItem', 'position': 2, 'name': cat[1], 'item': f'{SITE}/{LANGDIR}kategori/{cat[0]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': r['h1']}]}
-    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else None))
+    faq = [(t(f"Hva er {r['h1']}?", f"What is {r['h1']}?"), desc),
+           (t(f"Hvor lang tid tar {r['h1']}?", f"How long does {r['h1']} take?"), t(f"Regn med ca. {r['time']} totalt.", f"Allow about {r['time']} in total."))]
+    if r['servings']: faq.append((t('Hvor mange porsjoner gir oppskriften?', 'How many does the recipe serve?'), t(f"Oppskriften gir {r['servings']}. Bruk skaleringsknappene over ingredienslisten for å endre mengden.", f"The recipe makes {r['servings']}. Use the scale buttons above the ingredient list to change the amount.")))
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+    faq_html = f'<section class="faq" aria-labelledby="faq-h"><h2 class="serif" id="faq-h">{t("Vanlige spørsmål","Frequently asked questions")}</h2>' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in faq) + '</section>'
+    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else None))
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
@@ -388,6 +393,7 @@ def page_recipe(r):
     </section>
   </div>
   </article>
+  {faq_html}
   <nav class="pn-row no-print" aria-label="{t('Flere oppskrifter','More recipes')}">{nav}</nav>
   <section class="more no-print"><h2 class="serif">{t('Flere i','More in')} {E(cat[1])}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
 </main>
@@ -421,12 +427,13 @@ def page_kokebok():
         for k, r in enumerate(items, 1):
             im = local_img(r, 640, depth) or img_url(r['image'], 640)
             first = r['steps_text'][0] if r['steps_text'] else ''
-            cards += f'''<article class="kb-card"><div class="kb-thumb img-box">{f'<img src="{E(im)}" alt="" loading="lazy" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''}</div>
+            cards += f'''<article class="kb-card"><div class="kb-thumb img-box">{f'<img src="{E(im)}" alt="{E(r["title"])}" loading="lazy" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''}</div>
   <div class="kb-card-body"><div class="kb-nr">{t('Nr.','No.')} {ROMAN[i]}.{k} · ⏱ {E(r['time'])}</div><h3><a class="stretch" href="{url('kokebok/' + r['slug'] + '.html', depth)}">{E(r['h1'])}</a></h3><p>{E(first)}</p><span class="kb-more">{len(r['flat'])} {t('ingredienser','ingredients')} · {t('Åpne bokoppslag →','Open book spread →')}</span></div></article>'''
         chaps += f'''<section id="kapittel-{ROMAN[i]}" class="kb-chapter"><div class="kb-chap-head"><div><span class="kb-eyebrow">{t('Kapittel','Chapter')} {ROMAN[i]}</span><h2 class="serif">{E(c[1])}</h2><p>{E(c[2])}</p></div><span class="kb-count">{len(items)} {t('oppskrifter','recipes')}</span></div><div class="kb-grid">{cards}</div></section>'''
     n = len(recipes)
     years = sorted({r['published'][:4] for r in recipes})
-    h = head(t(f'Kokeboken – oppskrifter samlet i {NUMW[len(CATS)]} kapitler | ', f'The cookbook – recipes collected in {NUMW[len(CATS)]} chapters | ') + NAME, t(f'Kokeboken samler {n} hjemmetestede oppskrifter i {NUMW[len(CATS)]} kapitler: ', f'The cookbook collects {n} home-tested recipes in {NUMW[len(CATS)]} chapters: ') + ', '.join(c[1].lower() for c in CATS) + t('. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.', '. Read them as book spreads with ingredients and method side by side.'), 'kokebok/index.html', depth)
+    kb_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': t('Kokeboken', 'The cookbook'), 'numberOfItems': n, 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f"{SITE}/{LANGDIR}{r['slug']}.html"} for i, r in enumerate(site_order, 1)]}
+    h = head(t(f'Kokeboken – oppskrifter samlet i {NUMW[len(CATS)]} kapitler | ', f'The cookbook – recipes collected in {NUMW[len(CATS)]} chapters | ') + NAME, t(f'Kokeboken samler {n} hjemmetestede oppskrifter i {NUMW[len(CATS)]} kapitler: ', f'The cookbook collects {n} home-tested recipes in {NUMW[len(CATS)]} chapters: ') + ', '.join(c[1].lower() for c in CATS) + t('. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.', '. Read them as book spreads with ingredients and method side by side.'), 'kokebok/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(kb_ld, ensure_ascii=False) + '</script>')
     return h + f'''
 <body class="kb kb-index">
 {header(depth, 'kokebok')}
