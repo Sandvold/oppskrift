@@ -52,3 +52,34 @@ for r in recipes:
     canvas.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
     made += 1
 print('pin-bilder laget:', made)
+
+# --- Festmeny-pins: 2x2-kollasj av rettene + tittel (src/pins/fest-<id>.jpg) ---
+fest = json.loads((ROOT / 'data/fest.json').read_text(encoding='utf-8'))['menus']
+made = 0
+for m in fest:
+    dst = OUT / f'fest-{m["id"]}.jpg'
+    if dst.exists() and not force: continue
+    names = [c['image'] for c in m['courses'] if c.get('image')]
+    names = [n for n in names if (ROOT / f'src/img/{n}-640.jpg').exists()][:4]
+    if len(names) < 4: continue
+    ph = H - BAND
+    canvas = Image.new('RGB', (W, H), (24, 32, 38))
+    cw, ch = W // 2, ph // 2
+    for i, n in enumerate(names):
+        im = Image.open(ROOT / f'src/img/{n}-640.jpg').convert('RGB')
+        s = max(cw / im.width, ch / im.height)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        l, t = (im.width - cw) // 2, (im.height - ch) // 2
+        canvas.paste(im.crop((l, t, l + cw, t + ch)), ((i % 2) * cw, (i // 2) * ch))
+    d = ImageDraw.Draw(canvas)
+    d.rectangle((W // 2 - 2, 0, W // 2 + 2, ph), fill=(24, 32, 38)); d.rectangle((0, ph // 2 - 2, W, ph // 2 + 2), fill=(24, 32, 38))
+    d.rectangle((60, ph + 30, 140, ph + 34), fill=(214, 150, 90))
+    d.text((60, ph + 50), 'FESTMENY · 7 RETTER', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
+    title = m['title']['nb']; size = 96
+    while d.textlength(title, font=ImageFont.truetype(FONT, size)) > W - 120 and size > 40: size -= 4
+    d.text((60, ph + 110), title, font=ImageFont.truetype(FONT, size), fill=(250, 246, 240))
+    d.text((60, ph + 250), 'Oppskrifter og vintype til hver rett', font=ImageFont.truetype(SMALL, 34), fill=(235, 228, 218))
+    d.text((60, H - 70), 'oppskrift.sandvold.as', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
+    canvas.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
+    made += 1
+print('festmeny-pins laget:', made)
