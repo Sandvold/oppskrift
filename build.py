@@ -177,6 +177,7 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(canon)}">
 <link rel="alternate" type="application/rss+xml" title="Oppskrifter" href="/feed.xml">
+<meta name="p:domain_verify" content="1b58911ae4f6f53c37198d80fcaada08"/>
 {alts}<meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{E(title)}">
