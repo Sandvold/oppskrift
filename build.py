@@ -792,18 +792,6 @@ if not PREVIEW:
         _items += (f'<item><title>{E(r["title"])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
                    f'<pubDate>{_rfc(r["published"])}</pubDate><description>{E(sd)}</description>'
                    f'<enclosure url="{iu}" type="image/jpeg" length="0"/><media:content url="{iu}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>\n')
-    _MON = {'januar':1,'februar':2,'mars':3,'april':4,'mai':5,'juni':6,'juli':7,'august':8,'september':9,'oktober':10,'november':11,'desember':12}
-    for _m in _fest_data()['menus']:
-        _pin = ROOT / f'src/pins/fest-{_m["id"]}.jpg'
-        if not _pin.exists(): continue
-        _d = (_m.get('date') or {}).get('nb', ''); _mm = re.match(r'(\d+)\.\s+(\w+)\s+(\d{4})', _d)
-        _iso = f'{_mm.group(3)}-{_MON[_mm.group(2)]:02d}-{int(_mm.group(1)):02d}' if _mm and _mm.group(2) in _MON else '2026-11-28'
-        _l = f'{SITE}/fest/{_m["id"]}/'; _iu = f'{SITE}/pins/fest-{_m["id"]}.jpg'
-        _n = [c['name']['nb'] if isinstance(c.get('name'), dict) else c.get('name', '') for c in _m['courses']]
-        _desc = f'7-retters festmeny: ' + fest_short(_n, 110) + '. Oppskrifter og vintype til hver rett.'
-        _items += (f'<item><title>Festmeny: {E(_m["title"]["nb"])} – 7 retter</title><link>{_l}</link><guid isPermaLink="true">{_l}</guid>'
-                   f'<pubDate>{_rfc(_iso)}</pubDate><description>{E(_desc)}</description>'
-                   f'<enclosure url="{_iu}" type="image/jpeg" length="0"/><media:content url="{_iu}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>\n')
     write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
           f'<title>{E(NAME)} – Kristoffer Sandvold</title><link>{SITE}/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>'
           '<description>Oppskrifter, festmenyer og kokebok.</description><language>nb</language>\n' + _items + '</channel></rss>\n')
