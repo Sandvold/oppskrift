@@ -176,6 +176,7 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(canon)}">
+<link rel="alternate" type="application/rss+xml" title="Oppskrifter" href="/feed.xml">
 {alts}<meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{E(title)}">
@@ -748,6 +749,7 @@ if DIST.exists(): shutil.rmtree(DIST)
 DIST.mkdir()
 for f in ['style.css', 'app.js', 'favicon.svg', 'logo.png']: shutil.copy(ROOT / 'src' / f, DIST / f)
 shutil.copytree(ROOT / 'src/img', DIST / 'img')
+if (ROOT / 'src/pins').exists(): shutil.copytree(ROOT / 'src/pins', DIST / 'pins')
 for _lang in ('nb', 'en'):
     prep(_lang)
     FCANON.clear(); FCANON.update(fest_canon())
@@ -774,6 +776,24 @@ if not PREVIEW:
         return f'<url><loc>{u}</loc><lastmod>{dates.get(path, TODAY)}</lastmod>{alts}</url>\n'
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(entry(pth, L) for pth in rel for L in ('nb', 'en')) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    # RSS-feed (Pinterest henter nye oppskrifter herfra og lager pins automatisk)
+    def _rfc(d):
+        import datetime, email.utils
+        return email.utils.format_datetime(datetime.datetime.fromisoformat(d + 'T08:00:00+00:00'))
+    _items = ''
+    for r in [x for x in new_first if x['slug'] not in FCANON][:30]:
+        n = LOCAL.get(r['slug'])
+        if not n: continue
+        pin = ROOT / f'src/pins/{n}.jpg'
+        iu = f'{SITE}/pins/{n}.jpg' if pin.exists() else f'{SITE}/img/{n}-1200.jpg'
+        link = f'{SITE}/{r["slug"]}.html'
+        sd = SEO_NB.get(r['slug'], {}).get('d') or r.get('note', '')
+        _items += (f'<item><title>{E(r["title"])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
+                   f'<pubDate>{_rfc(r["published"])}</pubDate><description>{E(sd)}</description>'
+                   f'<enclosure url="{iu}" type="image/jpeg" length="0"/><media:content url="{iu}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>\n')
+    write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+          f'<title>{E(NAME)} – Kristoffer Sandvold</title><link>{SITE}/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>'
+          '<description>Oppskrifter, festmenyer og kokebok.</description><language>nb</language>\n' + _items + '</channel></rss>\n')
     adsfile = ROOT / 'src/ads.txt'
     if adsfile.exists(): shutil.copy(adsfile, DIST / 'ads.txt')
     # 301-omdirigering av gamle Blogger-etiketter til nye kategorisider
