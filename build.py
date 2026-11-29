@@ -782,7 +782,8 @@ if not PREVIEW:
         import datetime, email.utils
         return email.utils.format_datetime(datetime.datetime.fromisoformat(d + 'T08:00:00+00:00'))
     _items = ''
-    for r in [x for x in new_first if x['slug'] not in FCANON][:30]:
+    FEED_SKIP = {'2026/11/char-siu-ribbe-kalrabistappe', '2026/11/pinnekjott-patatas-bravas'}  # pinnes manuelt 25. des.
+    for r in [x for x in new_first if x['slug'] not in FCANON and x['slug'] not in FEED_SKIP][:30]:
         n = LOCAL.get(r['slug'])
         if not n: continue
         pin = ROOT / f'src/pins/{n}.jpg'
