@@ -1525,5 +1525,139 @@
       "Varm opp en stor dampkoker på middels høy varme. Damp baoene i 8 minutter, til de har blåst seg opp og er luftige. Du må dampe dem i flere omganger.",
       "Åpne hver bao forsiktig, fyll med fyll etter eget ønske og server mens de er varme."
     ]
+  },
+  {
+    "slug": "2026/11/char-siu-ribbe-kalrabistappe",
+    "published": "2026-11-29",
+    "image": "",
+    "title": "Char siu-ribbe med lun kålrabistappe",
+    "tags": [
+      "Svin",
+      "Asiatisk",
+      "Rester",
+      "Julemat",
+      "Kjøtt"
+    ],
+    "time": "25 min",
+    "minutes": 25,
+    "servings": "4 personer",
+    "note": "Rester av julemiddagen i ny drakt: kokt og stekt ribbe får ny stekeskorpe og vendes i en blank, tykkflytende char siu-glasur. Den søte kålrabistappen er et mykt underlag, og syltet rødløk og vårløk skjærer gjennom fettet. Server i myk tortilla, dampede bao-brød eller til nykokt ris. Ribben tåler ikke lang koking på nytt, så bruningen skal gå raskt.",
+    "groups": [
+      {
+        "name": "Ribbe og glasur",
+        "items": [
+          "600–800 g ferdigstekt ribbe, i terninger eller tykke skiver (svor skåret av og eventuelt sprøstekt separat)",
+          "4 ss hoisinsaus",
+          "2 ss lys soyasaus",
+          "1 ts mørk soyasaus (for dyp farge)",
+          "2 ss flytende honning eller brunt sukker",
+          "1 ss eplesidereddik eller riseddik",
+          "1 ts kinesisk femkrydder",
+          "1 fedd hvitløk, finrevet",
+          "1 ss fersk ingefær, finrevet"
+        ]
+      },
+      {
+        "name": "Kålrabistappe",
+        "items": [
+          "300–400 g rester av kålrabistappe"
+        ]
+      },
+      {
+        "name": "Tilbehør",
+        "items": [
+          "Syltet rødløk",
+          "Finsnittet vårløk",
+          "Ferske bønnespirer",
+          "Frisk koriander",
+          "Finsnittet chili (valgfritt)",
+          "Tortilla, bao-brød eller ris"
+        ]
+      }
+    ],
+    "steps": [
+      "Rør sammen hoisinsaus, lys og mørk soyasaus, honning, eddik, femkrydder, revet hvitløk og ingefær i en liten kjele eller bolle.",
+      "Skjær ribben i jevne biter på ca. 2–3 cm. Varm en tørr stekepanne på høy varme (bruk litt nøytral olje hvis ribben er mager). Brun bitene raskt på flere sider til de får stekeskorpe og fast form, ca. 2–3 minutter.",
+      "Skru ned varmen til middels lav. Hell glasuren i pannen og vend ribbebitene hele tiden i 1–2 minutter, til glasuren bobler, tykner og legger seg som en blank, klebrig hinne rundt kjøttet. Pass på at sukkeret ikke svir seg.",
+      "Varm kålrabistappen forsiktig opp og smak eventuelt til med en dråpe eddik eller smør. Server ribben over en skje lun kålrabistappe, eller fyll varme tortillaer eller bao med kålrabistappe i bunn, char siu-ribbe, syltet rødløk, bønnespirer og vårløk på toppen.",
+      "Tips: Lynstekt rosenkål passer fint til. Del dem i to og stek dem med snittflaten ned i varm panne til de er nøttebrune og fortsatt sprø i kjernen, og vend dem i litt soyasaus, sesamolje og ristede sesamfrø."
+    ]
+  },
+  {
+    "slug": "2026/11/pinnekjott-patatas-bravas",
+    "published": "2026-11-29",
+    "image": "",
+    "title": "Pinnekjøtt med patatas bravas",
+    "tags": [
+      "Lam",
+      "Spansk",
+      "Rester",
+      "Julemat",
+      "Kjøtt",
+      "Festmat"
+    ],
+    "time": "45 min",
+    "minutes": 45,
+    "servings": "4 personer",
+    "note": "Rester av pinnekjøtt og julepoteter med spansk drakt. Store stykker pinnekjøtt stekes hardt så fettet karamelliseres og kjøttet blir sprøtt utenpå, mens kalde poteter blir til sprø patatas bravas med hvitløksaioli og en frisk eple- og rødløksalat. En skål lun kålrabistappe på bordet er et mildt motstykke til det salte kjøttet.",
+    "groups": [
+      {
+        "name": "Pinnekjøtt",
+        "items": [
+          "600–800 g ferdig dampet pinnekjøtt, i så store, sammenhengende stykker som mulig"
+        ]
+      },
+      {
+        "name": "Patatas bravas",
+        "items": [
+          "500–600 g kokte, kalde julepoteter, delt i grove biter",
+          "2 ss olivenolje",
+          "1 ts røkt paprikapulver (pimentón)",
+          "Flaksalt"
+        ]
+      },
+      {
+        "name": "Bravas-saus",
+        "items": [
+          "1 ss olivenolje",
+          "1 sjalottløk, finhakket",
+          "1 fedd hvitløk, finhakket",
+          "1 ts røkt paprikapulver (pimentón)",
+          "½ ts chiliflak eller cayennepepper",
+          "½ boks hakkede tomater (ca. 200 g)",
+          "1 ts rødvinseddik eller sherryeddik",
+          "½ ts sukker",
+          "Salt"
+        ]
+      },
+      {
+        "name": "Aioli",
+        "items": [
+          "1,5 dl god aioli, smakt til med litt sitronsaft og et hint røkt paprika"
+        ]
+      },
+      {
+        "name": "Eple- og rødløksalat",
+        "items": [
+          "1 syrlig norsk eple, i tynne staver eller skiver",
+          "½ rødløk, i tynne ringer",
+          "Litt sitronsaft",
+          "Bladpersille"
+        ]
+      },
+      {
+        "name": "Valgfritt",
+        "items": [
+          "200–300 g lun kålrabistappe"
+        ]
+      }
+    ],
+    "steps": [
+      "Surr sjalottløk og hvitløk mykt i olivenolje i en liten kjele. Rør inn paprikapulver og chiliflak i 30 sekunder, tilsett tomater, eddik og sukker, og la sausen småkoke i 10–12 minutter til den tykner. Smak til med salt og kjør den eventuelt glatt med stavmikser.",
+      "Del de kalde potetene i munnfullstore biter. Stek dem i rikelig med olivenolje på middels høy varme i 10–12 minutter, til de er gjennomvarme og har en sprø, gyllen skorpe. Krydre med paprikapulver og litt flaksalt mot slutten.",
+      "Tørk lett av pinnekjøttet. Legg stykkene med fettsiden ned i en varm stekepanne eller på varm grill. Stek på høy varme i 3–4 minutter per side, til fettet har smeltet ut og overflaten er dypbrun og karamellisert.",
+      "Vend eple og rødløk raskt i sitronsaft og hakket persille. Anrett de sprø potetene med varm bravas-saus og rause klatter kald aioli, legg pinnekjøttet ved siden av og topp med eple- og rødløksalaten. Sett gjerne en skål lun kålrabistappe på bordet.",
+      "Tips: Lynstekt rosenkål passer også. Del dem i to, stek dem med snittflaten ned i varm panne til de er nøttebrune og fortsatt sprø i kjernen, og vend dem i olivenolje, hvitløk, sitronsaft og flaksalt."
+    ]
   }
 ]

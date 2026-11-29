@@ -1525,5 +1525,141 @@
       "t": "Steamed bao buns – soft Chinese buns",
       "d": "Soft, fluffy steamed bao buns with a chopstick fold. Makes 18 and goes perfectly with braised pork shoulder, pickled vegetables and herbs."
     }
+  },
+  "2026/11/char-siu-ribbe-kalrabistappe": {
+    "title": "Char siu ribs with warm swede mash",
+    "tags": [
+      "Pork",
+      "Asian",
+      "Leftovers",
+      "Christmas",
+      "Meat"
+    ],
+    "time": "25 min",
+    "servings": "4 servings",
+    "note": "Christmas leftovers in a new guise: cooked, roasted pork ribs get a fresh crust and are tossed in a glossy, sticky char siu glaze. The sweet swede mash is a soft base, and pickled red onion and spring onion cut through the fat. Serve in soft tortillas, steamed bao buns or with freshly cooked rice. The ribs don't take well to long reheating, so the browning should be quick.",
+    "groups": [
+      {
+        "name": "Pork and glaze",
+        "items": [
+          "600–800 g cooked roast pork ribs, in cubes or thick slices (crackling cut off and, if you like, crisped separately)",
+          "4 tbsp hoisin sauce",
+          "2 tbsp light soy sauce",
+          "1 tsp dark soy sauce (for deep colour)",
+          "2 tbsp runny honey or brown sugar",
+          "1 tbsp apple cider vinegar or rice vinegar",
+          "1 tsp Chinese five-spice",
+          "1 garlic clove, finely grated",
+          "1 tbsp fresh ginger, finely grated"
+        ]
+      },
+      {
+        "name": "Swede mash",
+        "items": [
+          "300–400 g leftover swede mash"
+        ]
+      },
+      {
+        "name": "To serve",
+        "items": [
+          "Pickled red onion",
+          "Finely sliced spring onion",
+          "Fresh bean sprouts",
+          "Fresh coriander",
+          "Finely sliced chilli (optional)",
+          "Tortillas, bao buns or rice"
+        ]
+      }
+    ],
+    "steps": [
+      "Stir together the hoisin, light and dark soy sauce, honey, vinegar, five-spice, grated garlic and ginger in a small pan or bowl.",
+      "Cut the pork into even 2–3 cm pieces. Heat a dry frying pan over high heat (use a little neutral oil if the pork is lean). Brown the pieces quickly on several sides until crusty and firm, about 2–3 minutes.",
+      "Lower the heat to medium-low. Pour in the glaze and keep turning the pork for 1–2 minutes, until the glaze bubbles, thickens and coats the meat in a glossy, sticky layer. Watch that the sugar doesn't burn.",
+      "Warm the swede mash gently and season with a drop of vinegar or butter if you like. Serve the pork over a spoonful of warm mash, or fill warm tortillas or bao with mash at the bottom, char siu pork, pickled red onion, bean sprouts and spring onion on top.",
+      "Tip: Quick-fried Brussels sprouts go well. Halve them and fry cut-side down in a hot pan until nutty brown and still crisp in the middle, then toss in a little soy sauce, sesame oil and toasted sesame seeds."
+    ],
+    "seo": {
+      "t": "Char siu ribs with swede mash – Christmas leftovers",
+      "d": "Leftover roast pork ribs turn into glossy char siu ribs with hoisin, soy and five-spice, served on warm swede mash with pickled red onion and spring onion. Ready in 25 minutes.",
+      "y": "4 servings"
+    }
+  },
+  "2026/11/pinnekjott-patatas-bravas": {
+    "title": "Pinnekjøtt with patatas bravas",
+    "tags": [
+      "Lamb",
+      "Spanish",
+      "Leftovers",
+      "Christmas",
+      "Meat",
+      "Feast"
+    ],
+    "time": "45 min",
+    "servings": "4 servings",
+    "note": "Leftover pinnekjøtt (Norwegian cured lamb ribs) and Christmas potatoes in Spanish dress. Large pieces of lamb are fried hard so the fat caramelises and the meat turns crisp on the outside, while cold potatoes become crisp patatas bravas with garlic aioli and a fresh apple and red onion salad. A bowl of warm swede mash on the table is a mild counterpart to the salty meat.",
+    "groups": [
+      {
+        "name": "Pinnekjøtt",
+        "items": [
+          "600–800 g cooked, steamed pinnekjøtt, in as large, intact pieces as possible"
+        ]
+      },
+      {
+        "name": "Patatas bravas",
+        "items": [
+          "500–600 g cooked, cold Christmas potatoes, in coarse pieces",
+          "2 tbsp olive oil",
+          "1 tsp smoked paprika (pimentón)",
+          "Flaky salt"
+        ]
+      },
+      {
+        "name": "Bravas sauce",
+        "items": [
+          "1 tbsp olive oil",
+          "1 shallot, finely chopped",
+          "1 garlic clove, finely chopped",
+          "1 tsp smoked paprika (pimentón)",
+          "½ tsp chilli flakes or cayenne pepper",
+          "½ can chopped tomatoes (about 200 g)",
+          "1 tsp red wine vinegar or sherry vinegar",
+          "½ tsp sugar",
+          "Salt"
+        ]
+      },
+      {
+        "name": "Aioli",
+        "items": [
+          "1.5 dl good aioli, seasoned with a little lemon juice and a hint of smoked paprika"
+        ]
+      },
+      {
+        "name": "Apple and red onion salad",
+        "items": [
+          "1 tart Norwegian apple, in thin sticks or slices",
+          "½ red onion, in thin rings",
+          "A little lemon juice",
+          "Flat-leaf parsley"
+        ]
+      },
+      {
+        "name": "Optional",
+        "items": [
+          "200–300 g warm swede mash"
+        ]
+      }
+    ],
+    "steps": [
+      "Sweat the shallot and garlic gently in olive oil in a small pan. Stir in the paprika and chilli flakes for 30 seconds, add the tomatoes, vinegar and sugar, and simmer for 10–12 minutes until thickened. Season with salt and blend smooth with a stick blender if you like.",
+      "Cut the cold potatoes into bite-sized pieces. Fry them in plenty of olive oil over medium-high heat for 10–12 minutes, until heated through with a crisp, golden crust. Season with paprika and a little flaky salt towards the end.",
+      "Pat the pinnekjøtt lightly dry. Place the pieces fat-side down in a hot frying pan or on a hot grill. Fry over high heat for 3–4 minutes per side, until the fat has rendered and the surface is deep brown and caramelised.",
+      "Toss the apple and red onion quickly in lemon juice and chopped parsley. Serve the crisp potatoes with warm bravas sauce and generous spoonfuls of cold aioli, put the pinnekjøtt alongside and top with the apple and onion salad. Put a bowl of warm swede mash on the table if you like.",
+      "Tip: Quick-fried Brussels sprouts work here too. Halve them, fry cut-side down in a hot pan until nutty brown and still crisp in the middle, and toss in olive oil, garlic, lemon juice and flaky salt."
+    ],
+    "seo": {
+      "t": "Pinnekjøtt with patatas bravas – Christmas leftovers",
+      "d": "Crisp-fried pinnekjøtt and cooked Christmas potatoes as patatas bravas with bravas sauce, aioli and an apple and red onion salad. A fresh Spanish take on Christmas leftovers.",
+      "y": "4 servings"
+    }
   }
 }
