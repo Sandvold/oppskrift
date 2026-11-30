@@ -1661,5 +1661,50 @@
       "d": "Crisp-fried pinnekjøtt and cooked Christmas potatoes as patatas bravas with bravas sauce, aioli and an apple and red onion salad. A fresh Spanish take on Christmas leftovers.",
       "y": "4 servings"
     }
+  },
+  "2026/11/julekjeks-appelsin-sjokolade": {
+    "title": "Christmas cookies with orange and chocolate",
+    "tags": [
+      "Dessert",
+      "Christmas",
+      "Cookies",
+      "Baking"
+    ],
+    "time": "35 min",
+    "servings": "12 cookies",
+    "note": "Soft Christmas cookies with orange zest, cinnamon and clove, packed with chopped chocolate. Bake the dough straight away or rest it in the fridge for up to two days – the cookies come out extra soft in the middle.",
+    "groups": [
+      {
+        "name": "Dough",
+        "items": [
+          "110 g butter",
+          "75 g light brown sugar",
+          "75 g sugar",
+          "1 tsp vanilla extract",
+          "1 large egg",
+          "1 orange, zest only",
+          "1 tsp cinnamon",
+          "1 tsp baking powder",
+          "1 pinch ground clove",
+          "200 g plain flour",
+          "1 pinch salt",
+          "200 g baking chocolate, chopped",
+          "Flaky sea salt, for sprinkling"
+        ]
+      }
+    ],
+    "steps": [
+      "Melt the butter in a small pan over low heat. Take the pan off the heat while a few small pieces are still unmelted, as they will melt in the residual heat. Let the butter cool for a few minutes so the egg does not set when it goes in.",
+      "Stir in the brown sugar and the sugar and mix well. Add the vanilla extract and the egg, and stir until the mixture turns slightly paler and yellower.",
+      "Grate the zest of the orange (only the orange part) into the mixture. Sift over the cinnamon, baking powder, clove, salt and flour, and mix until it just comes together into a dough. Do not overwork it. Fold in the chopped chocolate.",
+      "The dough can be baked straight away, or rest in the fridge for up to two days. Chilled dough gives cookies that are a little softer in the middle.",
+      "Preheat the oven to 180 °C (350 °F). Take 1.5–2 heaped ordinary spoonfuls of dough (about 1.5–2 tablespoons), roll it into a ball, press lightly on top and sprinkle over a little sea salt. Place the cookies well apart on a baking tray lined with baking paper, as they spread in the oven.",
+      "Bake for 9–10 minutes. The cookies should still be quite soft when they come out. Leave them on the tray until firm enough to move to a wire rack. Makes 12 cookies."
+    ],
+    "seo": {
+      "t": "Christmas cookies with orange and chocolate – soft sea salt chocolate cookies",
+      "d": "Soft Christmas cookies with orange zest, cinnamon, clove, chopped chocolate and flaky sea salt. The dough can rest for up to two days. Makes 12 cookies.",
+      "y": "12 cookies"
+    }
   }
 }
