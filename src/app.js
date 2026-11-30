@@ -24,7 +24,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fav]'); if (!b) return;
     e.preventDefault(); var id = b.dataset.fav, i = favs.indexOf(id);
-    if (i > -1) { favs.splice(i, 1); toast(L('Fjernet fra favoritter', 'Removed from favorites')); } else { favs.push(id); toast(L('Lagret i favoritter', 'Saved to favorites')); }
+    if (i > -1) { favs.splice(i, 1); toast(L('Fjernet fra favoritter', 'Removed from favorites')); } else { favs.push(id); toast(L('Lagret i favoritter', 'Saved to favorites')); try { if (window.gtag) gtag('event', 'save_recipe', { recipe: id }); } catch (x) {} }
     save(); if ($('#grid')) applyFilters();
   });
   refreshFavs();
