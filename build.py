@@ -321,7 +321,10 @@ def page_recipe(r):
     cat = CATMAP[r['cat']]
     same = [x for x in site_order if x['cat'] == r['cat']]
     i = same.index(r); prv = same[i - 1] if i > 0 else None; nxt = same[i + 1] if i < len(same) - 1 else None
-    related = [x for x in same if x is not r][:3]
+    rt = {t.lower() for t in r['tags']}
+    def _score(x):
+        return 2 * len(rt & {t.lower() for t in x['tags']}) + (1 if x['cat'] == r['cat'] else 0)
+    related = sorted([x for x in site_order if x is not r], key=lambda x: -_score(x))[:3]
     big = local_img(r, 1200, depth) or img_url(r['image'], 1000)
     bigabs = local_img(r, 1200) or big
     seo = SEO[r['slug']]; desc = seo['d']
@@ -395,7 +398,7 @@ def page_recipe(r):
   </article>
   {faq_html}
   <nav class="pn-row no-print" aria-label="{t('Flere oppskrifter','More recipes')}">{nav}</nav>
-  <section class="more no-print"><h2 class="serif">{t('Flere i','More in')} {E(cat[1])}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
+  <section class="more no-print"><h2 class="serif">{t('Beslektede oppskrifter','Related recipes')}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
 </main>
 {footer(depth)}
 {index_json(depth)}
