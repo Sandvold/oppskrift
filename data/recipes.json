@@ -68,8 +68,8 @@
       {
         "name": "Salsa Verde",
         "items": [
-          "0,8 dl eddik",
-          "0,6 dl olivenolje",
+          "1 dl eddik",
+          "0,5 dl olivenolje",
           "3ss ristede pinjekjerner",
           "2ss hakket dill",
           "1ts chili",
@@ -401,8 +401,8 @@
         "name": "",
         "items": [
           "1/2 kålhode",
-          "1,3 dl eplecidereddik",
-          "0,6 dl vann",
+          "1,5 dl eplecidereddik",
+          "0,5 dl vann",
           "2 ts salt",
           "2 hvitløksfedd",
           "1 chili, delt i biter",
@@ -618,8 +618,8 @@
       }
     ],
     "steps": [
-      "1,7 dl feta/queso fresco/cotija eller annen fersk ost",
-      "0,8 dl urter, gjerne gressløk",
+      "2 dl feta/queso fresco/cotija eller annen fersk ost",
+      "1 dl urter, gjerne gressløk",
       "Salt og peppre maiskolbene før du griller dem til de er ferdige, ca 15 min kan gjerne få litt forkullet farge.",
       "Skjær av maisen fra kolben, del opp osten i biter og finnhakk urtene, bland dette sammen med saften av limene. Kan både serveres lunken og kald."
     ]
@@ -947,12 +947,12 @@
       {
         "name": "Deig",
         "items": [
-          "1,9 dl melk",
+          "2 dl melk",
           "2 ts gjær",
-          "0,6 dl sukker",
+          "0,5 dl sukker",
           "1 egg",
           "1 eggeplomme",
-          "0,6 dl smør",
+          "0,5 dl smør",
           "7,5 dl mel",
           "1ts salt"
         ]
@@ -960,9 +960,9 @@
       {
         "name": "Fyll",
         "items": [
-          "1,7 dl brunt sukker",
+          "1,5 dl brunt sukker",
           "2ts kanel",
-          "0,6 dl smør"
+          "0,5 dl smør"
         ]
       },
       {
@@ -970,7 +970,7 @@
         "items": [
           "100g kremost",
           "3ss smør",
-          "1,9 dl melis",
+          "2 dl melis",
           "1/2 ts vaniljeekstrakt"
         ]
       }
