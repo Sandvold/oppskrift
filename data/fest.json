@@ -915,7 +915,151 @@
         }
       ],
       "cover": "havabbor-sashimi",
-      "theme": "tapas"
+      "theme": "tapas",
+      "prep": {
+        "days": [
+          {
+            "c": {
+              "nb": "Secreto ibérico",
+              "en": "Ibérico secreto"
+            },
+            "nb": "Lag druekompotten (druer, sukker og sherryeddik, ca. 10–15 minutter), rør inn smør og sett den kaldt. Salt secretoen og la den ligge i kjøleskapet.",
+            "en": "Make the grape compote (grapes, sugar and sherry vinegar, about 10–15 minutes), stir in butter and chill it. Salt the secreto and leave it in the fridge."
+          },
+          {
+            "c": {
+              "nb": "Côte de bœuf",
+              "en": "Côte de bœuf"
+            },
+            "nb": "Kvelden før: salt oksen kraftig på alle sider (ca. 10 g salt per kilo) og la den stå åpent i kjøleskapet.",
+            "en": "The night before: salt the beef generously on all sides (about 10 g salt per kilo) and leave it uncovered in the fridge."
+          },
+          {
+            "c": {
+              "nb": "Côte de bœuf",
+              "en": "Côte de bœuf"
+            },
+            "nb": "Kok opp rødvinseddik, sukker og salt og hell over sjalottløken i en krukke. La stå minst noen timer.",
+            "en": "Boil red wine vinegar, sugar and salt and pour over the shallots in a jar. Leave for at least a few hours."
+          }
+        ],
+        "before": [
+          {
+            "c": {
+              "nb": "Alle oster",
+              "en": "All cheeses"
+            },
+            "nb": "Ta ostene ut av kjøleskapet ca. 1 time før servering. Skjær Comté, Parmigiano og Ossau-Iraty, og legg dem på brettet. Rist valnøttene tørt i en panne (også til blåmuggosten).",
+            "en": "Take the cheeses out of the fridge about 1 hour before serving. Cut the Comté, Parmigiano and Ossau-Iraty and arrange them on the board. Toast the walnuts in a dry pan (also for the blue cheese)."
+          },
+          {
+            "c": {
+              "nb": "Skinker",
+              "en": "Hams"
+            },
+            "nb": "Ta skinkene ut 30–45 minutter før servering. Legg San Daniele på det ene fatet og bellotaen på et eget lite fat.",
+            "en": "Take the hams out 30–45 minutes before serving. Put the San Daniele on one plate and the bellota on a small plate of its own."
+          },
+          {
+            "c": {
+              "nb": "Sashimi og crudo",
+              "en": "Sashimi and crudo"
+            },
+            "nb": "Lag soyadressingen. Fileter grapefrukten, skrap ut pasjonsfrukten og skjær chilien. Skjær fisken og legg den på kalde fat, tett dekket med plastfolie, kaldt.",
+            "en": "Make the soy dressing. Segment the grapefruit, scrape out the passion fruit and slice the chilli. Slice the fish and put it on cold plates, covered tightly with cling film, kept cold."
+          },
+          {
+            "c": {
+              "nb": "Miso-dashi",
+              "en": "Miso dashi"
+            },
+            "nb": "Skjær doradaen i tynne skiver og legg 3–4 skiver i hver av ti kopper. Ha dashien og misoen klar.",
+            "en": "Slice the dorade thinly and put 3–4 slices in each of ten cups. Have the dashi and miso ready."
+          },
+          {
+            "c": {
+              "nb": "Secreto og côte de bœuf",
+              "en": "Secreto and côte de bœuf"
+            },
+            "nb": "Ta kjøttet ut ca. 1 time før ovnen. Sett ovnen på 55 °C: secretoen inn i ca. 1 time (kjerne 54 °C), oksen i ca. 1 time (kjerne 50 °C). Begge kan stå lunkne til de skal svises.",
+            "en": "Take the meat out about 1 hour before the oven. Set the oven to 55 °C: secreto in for about 1 hour (core 54 °C), the beef for about 1 hour (core 50 °C). Both can stay lukewarm until they are seared."
+          },
+          {
+            "c": {
+              "nb": "Secreto",
+              "en": "Secreto"
+            },
+            "nb": "Lag jordskokkpuréen og hold den varm. Karamelliser pærene og stek soppen.",
+            "en": "Make the Jerusalem artichoke purée and keep it warm. Caramelise the pears and fry the mushrooms."
+          },
+          {
+            "c": {
+              "nb": "Côte de bœuf",
+              "en": "Côte de bœuf"
+            },
+            "nb": "Blanchér brokkolinien 1–2 minutter og avkjøl i isvann.",
+            "en": "Blanch the broccolini for 1–2 minutes and chill in iced water."
+          },
+          {
+            "c": {
+              "nb": "Blåmuggost",
+              "en": "Blue cheese"
+            },
+            "nb": "Ta osten ut ca. 1 time før servering og grovhakk de ristede valnøttene.",
+            "en": "Take the cheese out about 1 hour before serving and roughly chop the toasted walnuts."
+          }
+        ],
+        "during": [
+          {
+            "c": {
+              "nb": "Sashimi og crudo",
+              "en": "Sashimi and crudo"
+            },
+            "nb": "Rett før servering: dryss over dressing, vårløk, ingefær og chili på sashimien, og legg grapefrukt, pasjonsfrukt og chili på crudoen med olivenolje og flaksalt.",
+            "en": "Just before serving: spoon the dressing, spring onion, ginger and chilli over the sashimi, and add grapefruit, passion fruit and chilli to the crudo with olive oil and flaky salt."
+          },
+          {
+            "c": {
+              "nb": "Miso-dashi",
+              "en": "Miso dashi"
+            },
+            "nb": "Varm dashien til 65–70 °C, rør inn misoen, hell over fisken og la stå ca. 1 minutt. Dryss på vårløk.",
+            "en": "Heat the dashi to 65–70 °C, stir in the miso, pour over the fish and leave for about 1 minute. Add spring onion."
+          },
+          {
+            "c": {
+              "nb": "Skinker og oster",
+              "en": "Hams and cheeses"
+            },
+            "nb": "Server fatene. Ta bellotaen sist, og la gjestene dryppe honning selv.",
+            "en": "Serve the plates. Take the bellota last, and let guests drizzle the honey themselves."
+          },
+          {
+            "c": {
+              "nb": "Secreto ibérico",
+              "en": "Ibérico secreto"
+            },
+            "nb": "Svis secretoen hardt i smør og timian, 1–2 minutter per side. Hvil ca. 10 minutter, skjær og server med puré, sopp, pære og kompott.",
+            "en": "Sear the secreto hard in butter and thyme, 1–2 minutes per side. Rest for about 10 minutes, slice and serve with purée, mushrooms, pear and compote."
+          },
+          {
+            "c": {
+              "nb": "Côte de bœuf",
+              "en": "Côte de bœuf"
+            },
+            "nb": "Svis oksen hardt, 1–2 minutter per side, og hvil 10 minutter. Skyll pannen med rødvin og kraft, kok inn og rør i kaldt smør. Stek brokkolinien i smør med sitron, og skjær oksen tynt mot fibrene.",
+            "en": "Sear the beef hard, 1–2 minutes per side, and rest for 10 minutes. Deglaze the pan with red wine and stock, reduce and stir in cold butter. Fry the broccolini in butter with lemon, and slice the beef thinly against the grain."
+          },
+          {
+            "c": {
+              "nb": "Blåmuggost",
+              "en": "Blue cheese"
+            },
+            "nb": "Drypp honning over rett før servering og dryss på valnøttene.",
+            "en": "Drizzle with honey just before serving and scatter the walnuts over."
+          }
+        ]
+      }
     },
     {
       "id": "moderne-kjokken",
@@ -1775,7 +1919,167 @@
         }
       ],
       "cover": "m7-lam",
-      "theme": "modern"
+      "theme": "modern",
+      "prep": {
+        "days": [
+          {
+            "c": {
+              "nb": "Teriyaki-blini",
+              "en": "Teriyaki blini"
+            },
+            "nb": "Kok teriyakien (soya, mirin, sukker og ingefær) i 8–10 minutter til den er sirupsaktig, og la den kjøle.",
+            "en": "Cook the teriyaki (soy, mirin, sugar and ginger) for 8–10 minutes until syrupy, and let it cool."
+          },
+          {
+            "c": {
+              "nb": "Yuzukaviar",
+              "en": "Yuzu caviar"
+            },
+            "nb": "Bland vann, sukker, xantangum, alginat og natriumcitrat med stavmikser, rør inn yuzujuicen og sett kaldt i minst 30 minutter så luftbobler slipper.",
+            "en": "Blend water, sugar, xanthan gum, alginate and sodium citrate with a stick blender, stir in the yuzu juice and chill for at least 30 minutes so air bubbles escape."
+          },
+          {
+            "c": {
+              "nb": "Løksuppe",
+              "en": "Onion soup"
+            },
+            "nb": "Lag hele suppen: karamelliser løken i 45–60 minutter, kok inn vinen, tilsett kraft, timian og laurbær og la putre 25–30 minutter. Kjøl og sett kaldt.",
+            "en": "Make the whole soup: caramelise the onions for 45–60 minutes, reduce the wine, add stock, thyme and bay leaf and simmer for 25–30 minutes. Cool and refrigerate."
+          },
+          {
+            "c": {
+              "nb": "Vaktel",
+              "en": "Quail"
+            },
+            "nb": "Lag maisskummassen: kok mais, fløte og melk i 8–10 minutter, blend glatt og press gjennom en fin sil. Lag også karrisausen (karripasta, kokosmelk og kraft, 10 minutter) og smak til.",
+            "en": "Make the corn foam base: cook corn, cream and milk for 8–10 minutes, blend smooth and push through a fine sieve. Also make the curry sauce (curry paste, coconut milk and stock, 10 minutes) and season it."
+          },
+          {
+            "c": {
+              "nb": "Tørrlagret côte de bœuf",
+              "en": "Dry-aged côte de bœuf"
+            },
+            "nb": "Kvelden før: salt oksen kraftig på alle sider og la den stå åpent i kjøleskapet.",
+            "en": "The night before: salt the beef generously on all sides and leave it uncovered in the fridge."
+          }
+        ],
+        "before": [
+          {
+            "c": {
+              "nb": "Yuzukaviar",
+              "en": "Yuzu caviar"
+            },
+            "nb": "Drypp yuzublandingen i kalsiumlaktatbadet, la perlene stå ca. 1 minutt og skyll dem. Oppbevar dem i litt nøytral olje.",
+            "en": "Drip the yuzu mixture into the calcium lactate bath, leave the pearls for about 1 minute and rinse them. Keep them in a little neutral oil."
+          },
+          {
+            "c": {
+              "nb": "Blini",
+              "en": "Blini"
+            },
+            "nb": "Rør blinirøren og stek de små blinien i smør, ca. 1 minutt per side.",
+            "en": "Mix the blini batter and fry the small blini in butter, about 1 minute per side."
+          },
+          {
+            "c": {
+              "nb": "Carpaccio",
+              "en": "Carpaccio"
+            },
+            "nb": "Skjær fisken så tynt som mulig og legg den på et kaldt fat, dekket og kaldt. Høvl fennikelen, legg den i isvann i 5 minutter og tørk den.",
+            "en": "Slice the fish as thinly as you can and put it on a cold plate, covered and chilled. Shave the fennel, soak it in iced water for 5 minutes and dry it."
+          },
+          {
+            "c": {
+              "nb": "Sjøkreps",
+              "en": "Langoustine"
+            },
+            "nb": "Bland gratineringen (smør, hvitløk, chili, limeskall, urter og panko), legg krepsene med kjøttsiden opp på et stekebrett og stryk den over.",
+            "en": "Mix the topping (butter, garlic, chilli, lime zest, herbs and panko), put the langoustines flesh side up on a baking tray and spread it over."
+          },
+          {
+            "c": {
+              "nb": "Lammecarré og okse",
+              "en": "Lamb and beef"
+            },
+            "nb": "Ta lammet ut 1 time før og oksen 1 time før ovnen. Sett ovnen på 55 °C og stek oksen til kjernen er ca. 50 °C (1–1,5 time).",
+            "en": "Take the lamb out 1 hour ahead and the beef 1 hour before the oven. Set the oven to 55 °C and cook the beef to a core of about 50 °C (1–1.5 hours)."
+          },
+          {
+            "c": {
+              "nb": "Okse og lam",
+              "en": "Beef and lamb"
+            },
+            "nb": "Lag kantarellsjyen (tørrstek kantarellene, smør, sjalottløk, vin og kraft, kaldt smør til slutt). Blanchér aspargesen i 1–2 minutter.",
+            "en": "Make the chanterelle jus (dry-fry the chanterelles, butter, shallot, wine and stock, cold butter at the end). Blanch the asparagus for 1–2 minutes."
+          },
+          {
+            "c": {
+              "nb": "Vaktel",
+              "en": "Quail"
+            },
+            "nb": "Fyll det varme maisskummet på espumaflasken, sett på 1 patron, rist og hold flasken i vannbad på ca. 60 °C.",
+            "en": "Fill the warm corn base into the espuma bottle, add 1 cartridge, shake and keep the bottle in a water bath at about 60 °C."
+          }
+        ],
+        "during": [
+          {
+            "c": {
+              "nb": "Blini",
+              "en": "Blini"
+            },
+            "nb": "Pensle blinien med teriyaki, legg på crème fraîche og topp med yuzukaviar rett før servering.",
+            "en": "Brush the blini with teriyaki, add crème fraîche and top with yuzu caviar just before serving."
+          },
+          {
+            "c": {
+              "nb": "Carpaccio",
+              "en": "Carpaccio"
+            },
+            "nb": "Dryss over fennikel og fennikelgrønt, sitronskall, sitronsaft, olivenolje, flaksalt og pepper.",
+            "en": "Scatter over fennel and fennel fronds, lemon zest, lemon juice, olive oil, flaky salt and pepper."
+          },
+          {
+            "c": {
+              "nb": "Vaktel",
+              "en": "Quail"
+            },
+            "nb": "Stek vaktelbrystene 2–3 minutter på skinnsiden og 1 minutt på den andre, hvil 3 minutter. Anrett med karri, skum og vaktel.",
+            "en": "Fry the quail breasts 2–3 minutes skin side down and 1 minute on the other side, rest for 3 minutes. Plate with curry, foam and quail."
+          },
+          {
+            "c": {
+              "nb": "Sjøkreps",
+              "en": "Langoustine"
+            },
+            "nb": "Grill øverst i ovnen på høyeste varme i 3–4 minutter. Server med limebåter.",
+            "en": "Grill at the top of the oven on the highest heat for 3–4 minutes. Serve with lime wedges."
+          },
+          {
+            "c": {
+              "nb": "Løksuppe",
+              "en": "Onion soup"
+            },
+            "nb": "Varm suppen. Legg ostedryssede baguetteskiver under grillen, hell suppen i varme kopper og legg en crouton oppå.",
+            "en": "Heat the soup. Grill cheese-topped baguette slices, pour the soup into warm cups and top with a crouton."
+          },
+          {
+            "c": {
+              "nb": "Lammecarré",
+              "en": "Lamb rack"
+            },
+            "nb": "Brun carréene og sett dem i 180 °C ovn i 10–12 minutter (kjerne ca. 54 °C), hvil 10 minutter. Stek aspargesen raskt i smør og bland myntesalaten rett før servering.",
+            "en": "Brown the racks and put them in a 180 °C oven for 10–12 minutes (core about 54 °C), rest for 10 minutes. Fry the asparagus quickly in butter and toss the mint salad just before serving."
+          },
+          {
+            "c": {
+              "nb": "Tørrlagret côte de bœuf",
+              "en": "Dry-aged côte de bœuf"
+            },
+            "nb": "Svis oksen hardt, 1–2 minutter per side, hvil 10 minutter, skjær tynt mot fibrene og server med sjyen.",
+            "en": "Sear the beef hard, 1–2 minutes per side, rest for 10 minutes, slice thinly against the grain and serve with the jus."
+          }
+        ]
+      }
     },
     {
       "id": "var",
@@ -2558,7 +2862,135 @@
           },
           "image": "m2-lammecarre"
         }
-      ]
+      ],
+      "prep": {
+        "days": [
+          {
+            "c": {
+              "nb": "Hvit aspargessuppe",
+              "en": "White asparagus soup"
+            },
+            "nb": "Lag buljongen av skall og ender (20 minutter) og suppen: blend glatt, tilsett fløte og press gjennom en fin sil. Blanchér toppene. Kjøl alt.",
+            "en": "Make the stock from the peelings and ends (20 minutes) and the soup: blend smooth, add cream and push through a fine sieve. Blanch the tips. Chill everything."
+          },
+          {
+            "c": {
+              "nb": "Piggvar på soubise",
+              "en": "Turbot with soubise"
+            },
+            "nb": "Lag soubisen (løk i smør under lokk 30–40 minutter, fløte, blend) og nagen (kok 20 minutter, sil og kok inn til ca. 3 dl).",
+            "en": "Make the soubise (onions in butter under a lid for 30–40 minutes, cream, blend) and the nage (cook for 20 minutes, strain and reduce to about 3 dl)."
+          },
+          {
+            "c": {
+              "nb": "Grillet artisjokk",
+              "en": "Grilled artichoke"
+            },
+            "nb": "Kok artisjokkene i sitronvann i 25–30 minutter, la dem renne av og kjøle.",
+            "en": "Boil the artichokes in lemon water for 25–30 minutes, drain and cool."
+          },
+          {
+            "c": {
+              "nb": "Ibérico secreto",
+              "en": "Ibérico secreto"
+            },
+            "nb": "Salt secretoen og la den hvile i kjøleskapet.",
+            "en": "Salt the secreto and rest it in the fridge."
+          }
+        ],
+        "before": [
+          {
+            "c": {
+              "nb": "Nduja og burrata",
+              "en": "Nduja and burrata"
+            },
+            "nb": "Ta burrataen ut 1 time før. Bland tomatene med sherryeddik, olivenolje og salt (10 minutter), og smelt nduja med honning i 2–3 minutter. La den kjøle litt.",
+            "en": "Take the burrata out 1 hour ahead. Toss the tomatoes with sherry vinegar, olive oil and salt (10 minutes), and melt the nduja with honey for 2–3 minutes. Let it cool slightly."
+          },
+          {
+            "c": {
+              "nb": "Grillet artisjokk",
+              "en": "Grilled artichoke"
+            },
+            "nb": "Del artisjokkene, skrap ut kjernen og pensle med olivenolje. Rist pinjekjernene.",
+            "en": "Halve the artichokes, scrape out the choke and brush with olive oil. Toast the pine nuts."
+          },
+          {
+            "c": {
+              "nb": "Yellowtail",
+              "en": "Yellowtail"
+            },
+            "nb": "Brun smøret og rør inn sitron og dill. Blanchér sukkerertene og ertene og avkjøl i isvann. Ta fisken ut 15 minutter før steking.",
+            "en": "Brown the butter and stir in lemon and dill. Blanch the sugar snaps and peas and chill in iced water. Take the fish out 15 minutes before cooking."
+          },
+          {
+            "c": {
+              "nb": "Secreto og lam",
+              "en": "Secreto and lamb"
+            },
+            "nb": "Ta kjøttet ut 1 time før. Secretoen i 55 °C ovn i ca. 1 time (kjerne 54 °C). Skru deretter ovnen til 180 °C for lammet. Bak sjalottløken 25–30 minutter og lag rødvinssjyen.",
+            "en": "Take the meat out 1 hour ahead. Secreto in a 55 °C oven for about 1 hour (core 54 °C). Then turn the oven up to 180 °C for the lamb. Roast the shallots for 25–30 minutes and make the red wine jus."
+          }
+        ],
+        "during": [
+          {
+            "c": {
+              "nb": "Nduja og burrata",
+              "en": "Nduja and burrata"
+            },
+            "nb": "Halver burrataen og legg den på fat med tomatene. Skje over nduja, basilikum, olivenolje og flaksalt.",
+            "en": "Halve the burrata and put it on a plate with the tomatoes. Spoon over the nduja, basil, olive oil and flaky salt."
+          },
+          {
+            "c": {
+              "nb": "Hvit aspargessuppe",
+              "en": "White asparagus soup"
+            },
+            "nb": "Varm suppen og server med en topp, olivenolje og gressløk.",
+            "en": "Heat the soup and serve with a tip, olive oil and chives."
+          },
+          {
+            "c": {
+              "nb": "Grillet artisjokk",
+              "en": "Grilled artichoke"
+            },
+            "nb": "Grill snittsiden ned i en veldig varm panne i 3–4 minutter. Server med geitost, pinjekjerner, sitronskall, olivenolje og flaksalt.",
+            "en": "Grill cut side down in a very hot pan for 3–4 minutes. Serve with goat's cheese, pine nuts, lemon zest, olive oil and flaky salt."
+          },
+          {
+            "c": {
+              "nb": "Yellowtail",
+              "en": "Yellowtail"
+            },
+            "nb": "Stek ca. 1 minutt per side, hvil 2 minutter. Varm grønnsakene i det brune smøret og server fisken på dem.",
+            "en": "Fry for about 1 minute per side, rest for 2 minutes. Warm the vegetables in the brown butter and serve the fish on top."
+          },
+          {
+            "c": {
+              "nb": "Piggvar på soubise",
+              "en": "Turbot with soubise"
+            },
+            "nb": "Stek piggvaren 3 minutter på første side og 1–2 på den andre, hvil 2 minutter. Varm soubisen, og varm nagen med kaldt smør. Anrett.",
+            "en": "Fry the turbot 3 minutes on the first side and 1–2 on the other, rest for 2 minutes. Warm the soubise, and warm the nage with cold butter. Plate."
+          },
+          {
+            "c": {
+              "nb": "Ibérico secreto",
+              "en": "Ibérico secreto"
+            },
+            "nb": "Glasér fikenene i smør og honning (2 minutter, avglasér med balsamico). Svis secretoen 1–2 minutter per side og hvil 8 minutter.",
+            "en": "Glaze the figs in butter and honey (2 minutes, deglaze with balsamic). Sear the secreto 1–2 minutes per side and rest for 8 minutes."
+          },
+          {
+            "c": {
+              "nb": "Lammecarré",
+              "en": "Lamb rack"
+            },
+            "nb": "Brun carréene, legg dem i ovnen 10–12 minutter (kjerne ca. 54 °C) og hvil 10 minutter. Skjær i koteletter og server med sjalottløk og sjy.",
+            "en": "Brown the racks, put them in the oven for 10–12 minutes (core about 54 °C) and rest for 10 minutes. Cut into chops and serve with shallots and jus."
+          }
+        ]
+      }
     },
     {
       "id": "hav-og-storfe",
@@ -3417,7 +3849,127 @@
           },
           "image": "m3-ost"
         }
-      ]
+      ],
+      "prep": {
+        "days": [
+          {
+            "c": {
+              "nb": "Tomatconsommé",
+              "en": "Tomato consommé"
+            },
+            "nb": "Lag consommeen (ca. 2 timer, med avkjøling) og sett den kaldt. Skjær tomatterningene til servering.",
+            "en": "Make the consommé (about 2 hours, including cooling) and chill it. Dice the tomatoes for serving."
+          },
+          {
+            "c": {
+              "nb": "Bao av høyrygg",
+              "en": "Pork loin bao"
+            },
+            "nb": "Mariner høyryggen (soya, honning, hoisin, eddik, hvitløk og ingefær) i minst 2 timer, gjerne over natten.",
+            "en": "Marinate the pork loin (soy, honey, hoisin, vinegar, garlic and ginger) for at least 2 hours, preferably overnight."
+          }
+        ],
+        "before": [
+          {
+            "c": {
+              "nb": "Bao av høyrygg",
+              "en": "Pork loin bao"
+            },
+            "nb": "Elt baodeigen og hev den tildekket i 1 time. Lag den hurtigsyltede agurken (30 minutter). Stek høyryggen ved 150 °C til kjernen er 62 °C (ca. 45 minutter), pensle med marinaden og hvil 10 minutter. Del deigen i 12, form bao og hev 20 minutter.",
+            "en": "Knead the bao dough and let it rise covered for 1 hour. Make the quick-pickled cucumber (30 minutes). Roast the pork at 150 °C to a core of 62 °C (about 45 minutes), brushing with the marinade, and rest for 10 minutes. Divide the dough into 12, shape the bao and rise for 20 minutes."
+          },
+          {
+            "c": {
+              "nb": "Kveite i Sandefjordsmør",
+              "en": "Halibut in Sandefjord butter"
+            },
+            "nb": "Salt kveiten og la den ligge 15 minutter. Lag sausen (sjalottløk, vin og fiskekraft inn til 2 ss, fløte, kaldt smør) og hold den varm, men ikke over 60 °C.",
+            "en": "Salt the halibut and leave it for 15 minutes. Make the sauce (shallot, wine and fish stock reduced to 2 tbsp, cream, cold butter) and keep it warm, but not above 60 °C."
+          },
+          {
+            "c": {
+              "nb": "Mont d'Or",
+              "en": "Mont d'Or"
+            },
+            "nb": "Ta osten ut 1 time før. Kok potetene møre. Stikk hull i osten og stikk inn hvitløk og timian, drypp på vin og pakk esken i folie.",
+            "en": "Take the cheese out 1 hour ahead. Boil the potatoes until tender. Pierce the cheese, insert garlic and thyme, drizzle with wine and wrap the box in foil."
+          },
+          {
+            "c": {
+              "nb": "Entrecôte og kamskjell",
+              "en": "Entrecôte and scallops"
+            },
+            "nb": "Ta kjøttet ut 1 time før og sett ovnen på 120 °C. Lag det brune smøret med sitron og persille.",
+            "en": "Take the meat out 1 hour ahead and set the oven to 120 °C. Make the brown butter with lemon and parsley."
+          },
+          {
+            "c": {
+              "nb": "Ostefat",
+              "en": "Cheese plate"
+            },
+            "nb": "Ta osten ut 1 time før. Rist valnøttene tørt i 3 minutter.",
+            "en": "Take the cheese out 1 hour ahead. Toast the walnuts in a dry pan for 3 minutes."
+          }
+        ],
+        "during": [
+          {
+            "c": {
+              "nb": "Crudo av kveite",
+              "en": "Halibut crudo"
+            },
+            "nb": "Fryseren 15–20 minutter først. Skjær tynt og legg utover kalde tallerkener, dryss på flaksalt, limesaft og -skall, olivenolje, reddik og dill.",
+            "en": "Freezer for 15–20 minutes first. Slice thinly and spread over cold plates, then flaky salt, lime juice and zest, olive oil, radish and dill."
+          },
+          {
+            "c": {
+              "nb": "Kveite i Sandefjordsmør",
+              "en": "Halibut in Sandefjord butter"
+            },
+            "nb": "Pensle kveiten med smør og stek i 90 °C ovn til kjernen er 50 °C (15–20 minutter). Server med sausen.",
+            "en": "Brush the halibut with butter and cook in a 90 °C oven to a core of 50 °C (15–20 minutes). Serve with the sauce."
+          },
+          {
+            "c": {
+              "nb": "Tomatconsommé",
+              "en": "Tomato consommé"
+            },
+            "nb": "Legg tomatterningene i kalde skåler, hell over consommeen og drypp på noen dråper olje.",
+            "en": "Put the diced tomato in cold bowls, pour over the consommé and add a few drops of oil."
+          },
+          {
+            "c": {
+              "nb": "Bao av høyrygg",
+              "en": "Pork loin bao"
+            },
+            "nb": "Damp baoene i 10 minutter. Skjær høyryggen tynt og fyll med hoisin, kjøtt, agurk, vårløk og koriander.",
+            "en": "Steam the bao for 10 minutes. Slice the pork thinly and fill with hoisin, meat, cucumber, spring onion and coriander."
+          },
+          {
+            "c": {
+              "nb": "Mont d'Or",
+              "en": "Mont d'Or"
+            },
+            "nb": "Bak osten på et fat ved 200 °C i 20 minutter til midten er flytende. Server med varme poteter, ristet brød og cornichons.",
+            "en": "Bake the cheese on a plate at 200 °C for 20 minutes until the centre is molten. Serve with warm potatoes, toasted bread and cornichons."
+          },
+          {
+            "c": {
+              "nb": "Entrecôte og kamskjell",
+              "en": "Entrecôte and scallops"
+            },
+            "nb": "Stek kjøttet hardt 2 minutter per side, ovn i 10–15 minutter (kjerne 52 °C), hvil 10 minutter. Stek kamskjellene 1 minutt per side. Server med brunet smør.",
+            "en": "Sear the meat hard for 2 minutes per side, oven for 10–15 minutes (core 52 °C), rest for 10 minutes. Fry the scallops 1 minute per side. Serve with brown butter."
+          },
+          {
+            "c": {
+              "nb": "Ostefat",
+              "en": "Cheese plate"
+            },
+            "nb": "Legg osten på fat med honning, nøtter, frukt og brød.",
+            "en": "Put the cheese on a plate with honey, nuts, fruit and bread."
+          }
+        ]
+      }
     }
   ]
 }

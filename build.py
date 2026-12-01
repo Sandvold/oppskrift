@@ -592,7 +592,7 @@ def page_fest():
 <body class="kb">
 {header(depth, 'fest')}
 <main>
-  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike 7-retters menyer', 'Different seven-course menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten.', 'Complete seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook.')}</p></div></div>
+  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike 7-retters menyer', 'Different seven-course menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten. Menyene kan gjennomføres mens du selv sitter til bords, for det meste gjøres i forkant, og hver meny har en preppeliste.', 'Complete seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook. The menus can be run while you are seated at the table yourself: most of the work is done ahead, and every menu has a prep list.')}</p></div></div>
   <div class="wrap fest-wrap fest-wide"><div class="fest-cards">{cards}</div></div>
 </main>
 {footer(depth)}
@@ -615,9 +615,17 @@ def page_fest_menu(m):
         wine = f'<p class="fest-wine"><span>{t("Vin", "Wine")}</span>{E(c["wine"][LANG])}</p>' if c.get('wine') else ''
         items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1] if th == 'tapas' else f'{i:02d}'}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
+    tabs = prep = ''
+    if m.get('prep'):
+        tabs = f'<div class="fest-tabs" role="tablist"><button type="button" role="tab" class="on" data-ftabbtn="meny" aria-selected="true">{t("Meny", "Menu")}</button><button type="button" role="tab" data-ftabbtn="prep" aria-selected="false">{t("Preppeliste", "Prep list")}</button></div>'
+        secs = [('days', t('Dagen før / flere dager før', 'The day before / several days ahead'), t('Kan lages i god tid.', 'Can be made well in advance.')),
+                ('before', t('Før middag', 'Before dinner'), t('Alt som kan gjøres før gjestene kommer: kutting, marinader, saktestekt og lignende.', 'Everything that can be done before the guests arrive: cutting, marinades, slow-cooking and the like.')),
+                ('during', t('Under middagen', 'During dinner'), t('Det som gjøres siste liten, rett som servert.', 'What is done at the last minute, course by course.'))]
+        body = ''.join(f'<h2 class="serif prep-h">{h}</h2><p class="prep-sub">{sub}</p><ul class="prep-list">' + ''.join(f'<li><label><input type="checkbox" class="ing-cb"><span><strong>{E(x["c"][LANG])}.</strong> {E(x[LANG])}</span></label></li>' for x in m['prep'][k]) + '</ul>' for k, h, sub in secs)
+        prep = f'<div data-ftab="prep" hidden>{body}</div>'
     sec = f'''<section class="fest-menu">
-  <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p></div></div>
-  <div class="wrap fest-wrap"><ol class="fest-list">{items}</ol><p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
+  <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p><p class="fest-note">{t("Menyer du kan gjennomføre mens du selv sitter til bords. Det meste gjøres i forkant.", "Menus you can pull off while you are seated at the table yourself. Most of it is done ahead.")}</p></div></div>
+  <div class="wrap fest-wrap">{tabs}<div data-ftab="meny"><ol class="fest-list">{items}</ol></div>{prep}<p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
 </section>'''
     names = [c['name'][LANG] for c in m['courses']]
     il = []

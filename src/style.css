@@ -352,3 +352,16 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .th-hav-card .fest-card-t{font-family:'Playfair Display','Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,40px)}
 .th-hav-card .fest-kicker-d{color:#3E7A96}
 .th-hav-card .fest-cover{background:#14243A;color:#8FBFD6}
+
+/* Fest: header-notat, faner og preppeliste */
+.fest-note{margin:18px auto 0!important;font-size:15px!important;opacity:.9;font-style:italic}
+.fest-tabs{display:flex;gap:4px;justify-content:center;margin:0 auto 28px;width:max-content;max-width:100%;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px}
+.fest-tabs button{border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.fest-tabs button.on{background:var(--forest,#2c4a3b);color:#fff}
+.prep-h{font-size:28px;margin:36px 0 4px;text-align:left}
+.prep-sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.prep-list{list-style:none;margin:0 0 8px;padding:0}
+.prep-list li{border-top:1px solid var(--line)}
+.prep-list label{display:flex;gap:12px;padding:13px 2px;cursor:pointer;line-height:1.55;text-align:left}
+.prep-list input{margin-top:5px;flex:none}
+.prep-list input:checked+span{opacity:.5;text-decoration:line-through}
