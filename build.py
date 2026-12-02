@@ -44,6 +44,9 @@ CUISINE_SLUG = {  # slug -> (nb, en), satt av Kristoffer
     '2018/04/isgalt-med-gulerotpure-og-sopp': ('Moderne', 'Modern'), '2026/11/cote-de-boeuf-brokkolini-sjalottlok': ('Moderne', 'Modern'),
     '2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott': ('Moderne', 'Modern'),
     '2026/11/jordskokkpure': ('Tilbehør', 'Side dish'),
+    '2021/04/brownied': ('Dessert', 'Dessert'),
+    '2021/04/kanelboller-fungerer-egentlig-for-alle': ('Dessert', 'Dessert'),
+    '2026/11/blamuggost-honning-valnott': ('Dessert', 'Dessert'),
     '2026/11/kveite-crudo-grapefrukt-pasjonsfrukt': ('Italiensk', 'Italian'),
 }
 def cuisine_of(tags, cats, slug=None):
