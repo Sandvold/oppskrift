@@ -1715,8 +1715,8 @@
       "Byggmel"
     ],
     "image": "",
-    "time": "50 min i ovnen",
-    "minutes": 50,
+    "time": "12 timer heving + 50 min i ovnen",
+    "minutes": 770,
     "servings": "1 brød",
     "note": "Bakes i en Le Creuset-gryte på 3,7 liter.",
     "groups": [
@@ -1736,6 +1736,7 @@
     ],
     "steps": [
       "Bland alt sammen til deigen er uniform.",
+      "La deigen heve tildekket i 12 timer.",
       "Forvarm gryta (Le Creuset, 3,7 liter) i ovnen på 235 grader.",
       "Stek med lokk i 35 minutter.",
       "Ta av lokket og stek i 15 minutter på 200 grader."

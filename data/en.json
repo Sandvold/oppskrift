@@ -1709,7 +1709,7 @@
   },
   "2026/12/grytebrod": {
     "title": "Dutch oven bread",
-    "time": "50 min in the oven",
+    "time": "12 hours rising + 50 min in the oven",
     "servings": "Makes 1 loaf",
     "note": "Baked in a 3.7-litre Le Creuset pot.",
     "tags": [
@@ -1735,13 +1735,14 @@
     ],
     "steps": [
       "Mix everything together until the dough is uniform.",
+      "Let the dough rise, covered, for 12 hours.",
       "Preheat the pot (Le Creuset, 3.7 litres) in the oven at 235 °C.",
       "Bake with the lid on for 35 minutes.",
       "Remove the lid and bake for 15 minutes at 200 °C."
     ],
     "seo": {
       "t": "Dutch oven bread in a Le Creuset – wheat and barley",
-      "d": "Dutch oven bread from wheat and barley flour, baked with the lid on in a Le Creuset pot. A simple dough that gives a moist loaf with a crisp crust in about 50 minutes in the oven."
+      "d": "Dutch oven bread from wheat and barley flour with no kneading, risen 12 hours and baked with the lid on in a Le Creuset pot. A moist loaf with a crisp crust, 50 minutes in the oven."
     }
   }
 }
