@@ -35,6 +35,13 @@ CATS_EN = [
 ]
 CATS = CATS_NB
 CATMAP = {c[0]: c for c in CATS}
+def cuisine_of(tags, cats):
+    """Kjøkken ut fra tagger (ellers kategori). Tom streng hvis uklart, så vi ikke gjetter."""
+    l = [x.lower() for x in tags]
+    for keys, nb, en in [(['thai'], 'Thai', 'Thai'), (['asiatisk'], 'Asiatisk', 'Asian'), (['meksikansk', 'taco'], 'Meksikansk', 'Mexican'),
+                         (['italiensk', 'pasta', 'pizza'], 'Italiensk', 'Italian'), (['fransk'], 'Fransk', 'French'), (['middelhavet', 'middelhav'], 'Middelhavet', 'Mediterranean')]:
+        if any(k in l for k in keys): return nb if LANG == 'nb' else en
+    return ''
 def classify(tags):
     l = [t.lower() for t in tags]
     if any(t in l for t in ['thai', 'asiatisk']): return 'asiatisk-thai'
@@ -332,7 +339,9 @@ def page_recipe(r):
     ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['title'], 'datePublished': r['published'], 'inLanguage': LANG,
           'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': [CATMAP[x][1] for x in r['cats']],
           'keywords': ', '.join(r['tags']), 'recipeIngredient': r['flat'],
-          'recipeInstructions': [{'@type': 'HowToStep', 'text': s} for s in r['steps_text']]}
+          'recipeInstructions': [{'@type': 'HowToStep', 'name': t(f'Steg {i}', f'Step {i}'), 'text': s, 'url': f'{SITE}/{LANGDIR}{r["slug"]}.html#steg-{i}'} for i, s in enumerate(r['steps_text'], 1)]}
+    _cu = cuisine_of(r['tags'], r['cats'])
+    if _cu: ld['recipeCuisine'] = _cu
     if bigabs: ld['image'] = [bigabs]
     if r['servings']: ld['recipeYield'] = r['servings']
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -352,7 +361,7 @@ def page_recipe(r):
     steps = ''; n = 0
     for s in r['steps']:
         if isinstance(s, dict): steps += f'<li class="step-head" role="presentation"><h3>{E(s["heading"])}</h3></li>'
-        else: n += 1; steps += f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{LK(s, depth)}</p></li>'
+        else: n += 1; steps += f'<li class="step" id="steg-{n}" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{LK(s, depth)}</p></li>'
     chips = f'<span class="chip">⏱ {E(r["time"])}</span>' + (f'<span class="chip">{E(r["servings"])}</span>' if r['servings'] else '')
     tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
     nav = ''
@@ -661,13 +670,14 @@ def page_fest_course(m, c):
         groups += (f'<h3 class="ing-group">{E(nm)}</h3>' if nm else '') + '<ul class="ing-list">' + ''.join(
             f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x[L_])}">{E(x[L_])}</span></label></li>' for x in g['items']) + '</ul>'
         flat += len(g['items'])
-    steps = ''.join(f'<li class="step" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(x[L_])}</p></li>' for n, x in enumerate(rc['steps'], 1))
+    steps = ''.join(f'<li class="step" id="steg-{n}" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(x[L_])}</p></li>' for n, x in enumerate(rc['steps'], 1))
     wine = f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][L_])}</p>' if c.get('wine') else ''
     mins = fest_minutes(rc['time']['nb'])
     ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': c['name'][L_], 'inLanguage': LANG, 'author': {'@type': 'Person', 'name': AUTHOR}, 'description': c['desc'][L_],
           'recipeCategory': t('Festmeny', 'Feast menu') + ' – ' + c['eyebrow'][L_], 'keywords': ', '.join([t('festmeny', 'feast menu'), t('7-retters meny', 'seven-course menu'), m['title'][L_]]),
           'recipeYield': rc['serves'][L_], 'recipeIngredient': [x[L_] for g in rc['groups'] for x in g['items']],
-          'recipeInstructions': [{'@type': 'HowToStep', 'text': x[L_]} for x in rc['steps']]}
+          'recipeCuisine': t('Moderne europeisk', 'Modern European'),
+          'recipeInstructions': [{'@type': 'HowToStep', 'name': t(f'Steg {i}', f'Step {i}'), 'text': x[L_], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/{c["id"]}/#steg-{i}'} for i, x in enumerate(rc['steps'], 1)]}
     if mins: ld['totalTime'] = iso_dur(mins)
     if c.get('image'): ld['image'] = [fest_abs(c['image'], 1200)]
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
