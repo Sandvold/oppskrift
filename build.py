@@ -35,7 +35,18 @@ CATS_EN = [
 ]
 CATS = CATS_NB
 CATMAP = {c[0]: c for c in CATS}
-def cuisine_of(tags, cats):
+CUISINE_SLUG = {  # slug -> (nb, en), satt av Kristoffer
+    '2018/01/steinbit-med-varlk-og-chili': ('Asiatisk', 'Asian'), '2018/01/breiflabb-med-sitronvinaigrette': ('Asiatisk', 'Asian'),
+    '2026/11/julekjeks-appelsin-sjokolade': ('Jul', 'Christmas'),
+    '2026/11/skinkefat-san-daniele-iberico-bellota': ('Spansk', 'Spanish'), '2026/11/pinnekjott-patatas-bravas': ('Spansk', 'Spanish'),
+    '2021/04/pitabrd': ('Gresk', 'Greek'),
+    '2017/12/laks-med-rdbetesalsa': ('Moderne', 'Modern'), '2018/03/sei-med-paprika-og-spinat': ('Moderne', 'Modern'),
+    '2018/04/isgalt-med-gulerotpure-og-sopp': ('Moderne', 'Modern'), '2026/11/cote-de-boeuf-brokkolini-sjalottlok': ('Moderne', 'Modern'),
+    '2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott': ('Moderne', 'Modern'),
+    '2026/11/jordskokkpure': ('Tilbehør', 'Side dish'),
+}
+def cuisine_of(tags, cats, slug=None):
+    if slug in CUISINE_SLUG: return CUISINE_SLUG[slug][0 if LANG == 'nb' else 1]
     """Kjøkken ut fra tagger (ellers kategori). Tom streng hvis uklart, så vi ikke gjetter."""
     l = [x.lower() for x in tags]
     for keys, nb, en in [(['thai'], 'Thai', 'Thai'), (['asiatisk'], 'Asiatisk', 'Asian'), (['meksikansk', 'taco'], 'Meksikansk', 'Mexican'),
@@ -340,7 +351,7 @@ def page_recipe(r):
           'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': [CATMAP[x][1] for x in r['cats']],
           'keywords': ', '.join(r['tags']), 'recipeIngredient': r['flat'],
           'recipeInstructions': [{'@type': 'HowToStep', 'name': t(f'Steg {i}', f'Step {i}'), 'text': s, 'url': f'{SITE}/{LANGDIR}{r["slug"]}.html#steg-{i}'} for i, s in enumerate(r['steps_text'], 1)]}
-    _cu = cuisine_of(r['tags'], r['cats'])
+    _cu = cuisine_of(r['tags'], r['cats'], r['slug'])
     if _cu: ld['recipeCuisine'] = _cu
     if bigabs: ld['image'] = [bigabs]
     if r['servings']: ld['recipeYield'] = r['servings']
