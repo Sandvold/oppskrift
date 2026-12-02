@@ -1703,5 +1703,42 @@
       "Forvarm ovnen til 180 °C. Ta 1,5–2 toppede spiseskjeer deig (vanlige spiseskjeer, ikke amerikansk mål), rull den til en ball, press lett på toppen og dryss over litt havsalt. Legg kjeksene med god avstand på et stekebrett med bakepapir, for de glir utover i ovnen.",
       "Stek i 9–10 minutter. Kjeksene skal være ganske myke når de tas ut. La dem stå på brettet til de er faste nok til å flyttes over på en rist. Det blir 12 kjeks."
     ]
+  },
+  {
+    "slug": "2026/12/grytebrod",
+    "title": "Grytebrød i Le Creuset",
+    "published": "2026-12-02",
+    "tags": [
+      "Brød",
+      "Grytebrød",
+      "Bakst",
+      "Byggmel"
+    ],
+    "image": "",
+    "time": "50 min i ovnen",
+    "minutes": 50,
+    "servings": "1 brød",
+    "note": "Bakes i en Le Creuset-gryte på 3,7 liter.",
+    "groups": [
+      {
+        "name": "",
+        "items": [
+          "5 dl siktet hvetemel",
+          "2,5 dl finmalt hvetemel",
+          "1,25 dl grovmalt hvetemel",
+          "1,25 dl byggmel, grovt",
+          "1,25 dl byggmel",
+          "1 god klype salt",
+          "1 ts gjær",
+          "7,5 dl vann"
+        ]
+      }
+    ],
+    "steps": [
+      "Bland alt sammen til deigen er uniform.",
+      "Forvarm gryta (Le Creuset, 3,7 liter) i ovnen på 235 grader.",
+      "Stek med lokk i 35 minutter.",
+      "Ta av lokket og stek i 15 minutter på 200 grader."
+    ]
   }
 ]

@@ -1706,5 +1706,42 @@
       "d": "Soft Christmas cookies with orange zest, cinnamon, clove, chopped chocolate and flaky sea salt. The dough can rest for up to two days. Makes 12 cookies.",
       "y": "12 cookies"
     }
+  },
+  "2026/12/grytebrod": {
+    "title": "Dutch oven bread",
+    "time": "50 min in the oven",
+    "servings": "Makes 1 loaf",
+    "note": "Baked in a 3.7-litre Le Creuset pot.",
+    "tags": [
+      "Bread",
+      "Dutch oven bread",
+      "Baking",
+      "Barley flour"
+    ],
+    "groups": [
+      {
+        "name": "",
+        "items": [
+          "2 cups sifted wheat flour",
+          "1 cup finely milled wheat flour",
+          "1/2 cup coarsely milled wheat flour",
+          "1/2 cup coarse barley flour",
+          "1/2 cup barley flour",
+          "1 good pinch of salt",
+          "1 tsp yeast",
+          "3 cups water"
+        ]
+      }
+    ],
+    "steps": [
+      "Mix everything together until the dough is uniform.",
+      "Preheat the pot (Le Creuset, 3.7 litres) in the oven at 235 °C.",
+      "Bake with the lid on for 35 minutes.",
+      "Remove the lid and bake for 15 minutes at 200 °C."
+    ],
+    "seo": {
+      "t": "Dutch oven bread in a Le Creuset – wheat and barley",
+      "d": "Dutch oven bread from wheat and barley flour, baked with the lid on in a Le Creuset pot. A simple dough that gives a moist loaf with a crisp crust in about 50 minutes in the oven."
+    }
   }
 }
