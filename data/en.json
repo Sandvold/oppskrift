@@ -3,7 +3,7 @@
     "title": "Dorado with tomato salsa",
     "time": "30 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "If you cannot find dorado, sea bass, cod loin or skrei works just as well. Pat the fish completely dry with kitchen paper before frying so the skin crisps up. The tomato salsa can be made half an hour ahead so the flavors meld, and is best served at room temperature alongside crusty bread or new potatoes.",
     "tags": [
       "Fish",
       "Mediterranean"
@@ -43,7 +43,7 @@
     "title": "Arctic char with salsa verde",
     "time": "45 min",
     "servings": "Serves 4",
-    "note": "",
+    "note": "Arctic char has delicate flesh that dries out quickly if overcooked – pull it off the heat as soon as the center flakes easily. Trout or salmon can be used instead. The salsa verde can be made a few hours ahead and chilled; stir in a little extra olive oil if it thickens. Leftover sauce is also great on grilled meat or roasted potatoes.",
     "tags": [
       "Mexican",
       "Fish"
@@ -90,7 +90,7 @@
     "title": "Salmon with beetroot salsa",
     "time": "15 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Pre-cooked vacuum-packed beets make this a quick weeknight dinner in 15 minutes; if you have time, oven-roasted beets add even deeper sweetness. Season the salsa generously with lime so the acidity balances the salty feta and rich salmon. Serve with rice, couscous or warm flatbread.",
     "tags": [
       "Fish"
     ],
@@ -120,7 +120,7 @@
     "title": "Monkfish with lemon vinaigrette",
     "time": "20 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Monkfish is a firm fish that handles high heat and bold spices without falling apart. Trim away the thin gray membrane around the fillet if your fishmonger has not done it, otherwise the fish will curl up in the pan. The five spice and tart apple-lemon vinaigrette also pair well with wolffish or halibut.",
     "tags": [
       "Fish"
     ],
@@ -159,7 +159,7 @@
     "title": "Cacciatore",
     "time": "2 hours",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Bone-in, skin-on chicken thighs give far more flavor and juiciness than chicken breast in a long-simmered braise. Brown the pieces thoroughly before adding them to the sauce. The stew tastes even better the next day and pairs well with crusty bread, polenta or pasta. Leftovers freeze well.",
     "tags": [
       "Chicken",
       "Italian"
@@ -211,7 +211,7 @@
     "title": "Wolffish with spring onion and chili",
     "time": "30 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Wolffish is firm and juicy and holds its shape well in a sauce, though cod or monkfish works too. Adjust the chili to your heat preference, and use both the white and green parts of the spring onions – scatter the greens on at the end for freshness. Serve with steamed jasmine rice to soak up the sweet-savory soy glaze.",
     "tags": [
       "Fish"
     ],
@@ -253,7 +253,7 @@
     "title": "Halibut with zucchini mix",
     "time": "15 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Halibut is at its best when seared briefly so the center stays glossy and tender. Using both green and yellow zucchini adds color; avoid overcooking it so it keeps a slight bite. A generous squeeze of lemon right before serving lifts the whole dish. Cod loin or turbot are great substitutes.",
     "tags": [
       "Fish"
     ],
@@ -283,7 +283,7 @@
     "title": "Larb moo (Asian pork)",
     "time": "30 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Larb moo is a bright, aromatic Thai salad where the balance of sour lime, salty fish sauce, hot chili and fresh herbs is key. Taste and adjust the seasoning right at the end before folding in the mint and coriander. Serve in crisp little gem lettuce cups with jasmine or sticky rice on the side. Ground chicken works well instead of pork.",
     "tags": [
       "Thai",
       "Pork"
@@ -318,7 +318,7 @@
     "title": "Pad kra pao (spicy minced meat)",
     "time": "30 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Pad kra pao is Thai everyday cooking at its fastest – everything happens over high heat in minutes, so chop and measure before heating the pan. Thai holy basil from an Asian grocery gives the most authentic flavor, though regular basil works in a pinch. Top with a crispy-edged fried egg with a runny yolk and serve with jasmine rice.",
     "tags": [
       "Thai",
       "Meat"
@@ -353,7 +353,7 @@
     "title": "Pico de gallo",
     "time": "5 min",
     "servings": "Serves 4 as a side",
-    "note": "Good as a side for many dishes",
+    "note": "Great alongside many dishes, especially tacos, carnitas, grilled fish and nachos. Use ripe, firm tomatoes and scoop out the softest seeds if you want to keep the salsa from getting watery. Make it 20–30 minutes before serving so the lime mellows the raw onion; leftovers keep in the fridge for up to two days.",
     "tags": [
       "Side dish",
       "Mexican"
@@ -387,7 +387,7 @@
     "title": "Quick pickled cabbage",
     "time": "4 hours",
     "servings": "Serves 4 as a side",
-    "note": "Can be done faster",
+    "note": "Can be made faster by slicing the cabbage paper-thin with a mandoline and tossing it with salt and vinegar so it softens in ten minutes. It adds bright acidity and crunch to tacos, carnitas, burgers and rice bowls. Stored in a sealed jar in the fridge, it stays crisp for at least a week.",
     "tags": [
       "Side dish",
       "Mexican"
@@ -420,7 +420,7 @@
     "title": "Som tam (green papaya salad)",
     "time": "20 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Green unripe papaya is usually available at Asian grocery stores, while finely shredded pointed cabbage or kohlrabi makes a good substitute. Lightly pound the garlic and chili in a mortar – or mince them finely – so the flavors meld with the lime, fish sauce and palm sugar. Scatter the peanuts on right before serving so they stay crunchy.",
     "tags": [
       "Salad",
       "Side dish",
@@ -455,7 +455,7 @@
     "title": "Thai omelet",
     "time": "10 min",
     "servings": "Serves 1–2",
-    "note": "",
+    "note": "The secret to a fluffy Thai omelet with crispy lacy edges is plenty of hot oil in the pan and eggs whisked thoroughly with soy sauce. Fry quickly over high heat so it puffs up and turns golden. Serve straight from the pan over hot jasmine rice with sriracha or sweet chili sauce – ready in ten minutes.",
     "tags": [
       "Egg",
       "Thai"
@@ -484,7 +484,7 @@
     "title": "Pollock with bell pepper and spinach",
     "time": "30 min",
     "servings": "Serves 2–3",
-    "note": "",
+    "note": "Saithe (pollock) is an affordable, flavorful everyday fish that is often overlooked. Sear it over medium-high heat until it just flakes. The spinach wilts in seconds, so fold it in right at the end with lemon juice and fresh parsley. Serve with boiled potatoes, rice or crusty bread to mop up the pan juices.",
     "tags": [
       "Pollock",
       "Fish"
@@ -519,7 +519,7 @@
     "title": "Plaice with ginger and soy",
     "time": "40 min",
     "servings": "Amounts per person",
-    "note": "",
+    "note": "Plaice is thin and delicate and only needs a few minutes in a hot oven or pan – watch closely so it does not overcook. If you do not have ponzu sauce, simply mix a little extra soy sauce with fresh lemon or lime juice. The thin slices of ginger and fresh herbs make a fragrant dinner that pairs nicely with steamed rice.",
     "tags": [
       "Asian",
       "Fish",
@@ -559,7 +559,7 @@
     "title": "Roughhead grenadier (isgalt) with carrot purée and mushrooms",
     "time": "45 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "Grenadier is a firm, mild deep-sea fish that pairs nicely with sweet carrot purée and savory sautéed mushrooms. If you cannot find grenadier, cod, ling or tusk works just as well. The potato gives the purée a smoother, velvety texture, and the cooking water adjusts the consistency. A squeeze of lime at the end balances the butter and sweetness.",
     "tags": [
       "Roughhead grenadier",
       "Fish"
@@ -597,7 +597,7 @@
     "title": "Corn salad for tacos",
     "time": "30 min",
     "servings": "Serves 6–8",
-    "note": "",
+    "note": "Grilling caramelizes the corn and adds a smoky sweetness that makes this a staple on any taco table. Without a grill, char the cobs or kernels in a dry cast-iron skillet. The salad tastes great warm or chilled, and can easily be topped with crumbled feta, fresh coriander or chili flakes for extra kick.",
     "tags": [
       "Mexican",
       "Side dish",
@@ -628,7 +628,7 @@
     "title": "Pizza dough",
     "time": "40 min",
     "servings": "Serves 2 (one baking tray)",
-    "note": "Can happily sit overnight",
+    "note": "Works great left overnight in the fridge – cold fermentation for 12–24 hours develops deeper flavor, better crust bubbles and a dough that stretches easily without springing back. Bring the dough to room temperature at least an hour before shaping, and preheat the oven as hot as it goes with a baking stone or steel.",
     "tags": [
       "Pizza",
       "Italian"
@@ -661,7 +661,7 @@
     "title": "Pizza sauce 1 (fresh)",
     "time": "40 min–1 hour",
     "servings": "Enough for 3–4 pizzas",
-    "note": "",
+    "note": "Roasting whole tomatoes, onion and garlic before blending gives a sweeter, more concentrated pizza sauce than raw canned tomatoes. Go easy on the amount per pizza – a thin, even layer keeps the crust crisp. The sauce keeps in the fridge for 4–5 days and freezes well in portions.",
     "tags": [
       "Pizza",
       "Italian"
@@ -700,7 +700,7 @@
     "title": "Pasta with shrimp",
     "time": "20 min",
     "servings": "Serves 2",
-    "note": "",
+    "note": "A quick pasta ready in the time it takes to boil the noodles. The key trick is to add the shrimp right at the end and just warm them through – overcooking makes them rubbery. Always reserve a small cup of pasta water before draining; a splash of starchy cooking water binds the butter, oil and parmesan into a glossy sauce.",
     "tags": [
       "Shrimp",
       "Pasta",
@@ -738,7 +738,7 @@
     "title": "Brownies",
     "time": "35 min",
     "servings": "Makes 16 pieces",
-    "note": "",
+    "note": "Combining butter, a splash of neutral oil and both white and brown sugar gives a dense, fudgy brownie with a crackly glossy top. Watch the baking time – pull the pan out while the center still feels slightly soft, as it firms up as it cools. For clean squares, let it cool completely or chill in the fridge before slicing.",
     "tags": [
       "Chocolate cake",
       "Brownies",
@@ -780,7 +780,7 @@
     "title": "Carnitas",
     "time": "At least 6 hours",
     "servings": "Serves 2–3",
-    "note": "",
+    "note": "Slow-cooked pork hock does almost all the work itself in the oven. The final step – shredding the meat and crisping it briefly under high heat or the broiler with a splash of the braising liquid – gives the signature contrast of tender meat and crispy edges. Ideal for tacos with pico de gallo, pickled cabbage and corn salad, and leftovers are great in quesadillas.",
     "tags": [
       "Mexican",
       "Pork",
@@ -821,7 +821,7 @@
     "title": "Dough that works for everything from burger buns to pizza rolls",
     "time": "2 hours",
     "servings": "Makes 4 large burger buns or 12 pizza swirls",
-    "note": "",
+    "note": "A versatile, soft yeast dough that works just as well for fluffy burger and hot dog buns as for savory rolls and stuffed buns. Knead thoroughly in a stand mixer until the dough pulls cleanly from the bowl for the lightest crumb. The baked rolls freeze very well – warm them in the oven for a few minutes before serving.",
     "tags": [
       "Pizza",
       "Hamburger buns",
@@ -858,7 +858,7 @@
     "title": "Homemade baguette",
     "time": "1 hour 20 min",
     "servings": "Makes 3 baguettes",
-    "note": "",
+    "note": "For a truly crisp crust, place a heatproof dish with boiling water on the bottom of the oven for the first ten minutes so steam lets the loaves expand before the crust sets. Score the baguettes with a sharp knife or razor blade right before baking. Best eaten the same day, though a quick blast in a hot oven revives them the next day.",
     "tags": [
       "Bread",
       "French",
@@ -894,7 +894,7 @@
     "title": "Homemade pasta",
     "time": "40 min",
     "servings": "Serves 4",
-    "note": "",
+    "note": "Use Italian Tipo 00 flour if you have it for an extra silky dough, though regular all-purpose flour works too. Let the wrapped dough rest for at least 30 minutes before rolling so the gluten relaxes and the dough does not spring back. Fresh pasta cooks in just 2–3 minutes in well-salted boiling water.",
     "tags": [
       "Pasta",
       "Italian"
@@ -932,7 +932,7 @@
     "title": "Cinnamon rolls (works for any sweet dough)",
     "time": "2.5 hours",
     "servings": "Makes 8 rolls",
-    "note": "",
+    "note": "This base dough works equally well for cardamom buns, custard buns and plain sweet rolls. Knead in room-temperature butter toward the end for the softest, fluffiest crumb. Spread the cream cheese frosting while the rolls are still slightly warm so it melts into the swirls. The rolls freeze well unfrosted.",
     "tags": [
       "Rolls",
       "Cinnamon rolls",
@@ -992,7 +992,7 @@
     "title": "Pita bread",
     "time": "1 hour",
     "servings": "Makes 8 pitas",
-    "note": "",
+    "note": "The key to getting pita breads to puff up with a clean pocket inside is a scorching-hot oven and a preheated baking tray or steel. Roll them evenly without tearing the surface and slide them straight onto the hot tray. Wrap the baked pitas in a clean kitchen towel right away so they stay soft until serving.",
     "tags": [
       "Bread",
       "Greek",
