@@ -365,3 +365,15 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .prep-list label{display:flex;gap:12px;padding:13px 2px;cursor:pointer;line-height:1.55;text-align:left}
 .prep-list input{margin-top:5px;flex:none}
 .prep-list input:checked+span{opacity:.5;text-decoration:line-through}
+
+/* Annonselenker (affiliate) og utstyrsboks */
+.aff-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.aff-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.equip-card{margin-top:28px;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.equip-card h2{font-size:22px;margin:0 0 6px}
+.equip-card .aff-note{margin:0 0 12px}
+.equip-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.equip-list li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding-top:10px;border-top:1px solid var(--line)}
+.equip-list li:first-child{border-top:0;padding-top:0}
+.equip-list a{font-weight:600;color:var(--terra-d);text-decoration:underline;text-underline-offset:3px}
+.equip-list span{font-size:14px;color:var(--muted)}

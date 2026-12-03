@@ -2,7 +2,7 @@
 """Bygger hele nettstedet til dist/ fra data/recipes.json.
 Bruk:  python3 build.py            (produksjon, penke mappe-URL-er)
        python3 build.py --preview  (lenker til index.html, for forhåndsvisning uten webserver)"""
-import json, re, shutil, sys, html, os, copy, hashlib
+import json, re, shutil, sys, html, os, copy, hashlib, struct
 from pathlib import Path
 SITE = 'https://oppskrift.sandvold.as'
 NAME = 'Oppskrift'
@@ -35,20 +35,18 @@ CATS_EN = [
 ]
 CATS = CATS_NB
 CATMAP = {c[0]: c for c in CATS}
-CUISINE_SLUG = {  # slug -> (nb, en), satt av Kristoffer
+CUISINE_SLUG = {  # slug -> (nb, en), kun gyldige kjøkkenverdier for Schema.org recipeCuisine
     '2018/01/steinbit-med-varlk-og-chili': ('Asiatisk', 'Asian'), '2018/01/breiflabb-med-sitronvinaigrette': ('Asiatisk', 'Asian'),
-    '2026/11/julekjeks-appelsin-sjokolade': ('Jul', 'Christmas'),
+    '2026/11/julekjeks-appelsin-sjokolade': ('Norsk', 'Norwegian'),
     '2026/11/skinkefat-san-daniele-iberico-bellota': ('Spansk', 'Spanish'), '2026/11/pinnekjott-patatas-bravas': ('Spansk', 'Spanish'),
     '2021/04/pitabrd': ('Gresk', 'Greek'),
-    '2017/12/laks-med-rdbetesalsa': ('Moderne', 'Modern'), '2018/03/sei-med-paprika-og-spinat': ('Moderne', 'Modern'),
-    '2018/04/isgalt-med-gulerotpure-og-sopp': ('Moderne', 'Modern'), '2026/11/cote-de-boeuf-brokkolini-sjalottlok': ('Moderne', 'Modern'),
-    '2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott': ('Moderne', 'Modern'),
-    '2026/11/jordskokkpure': ('Tilbehør', 'Side dish'),
+    '2017/12/laks-med-rdbetesalsa': ('Nordisk', 'Nordic'), '2018/03/sei-med-paprika-og-spinat': ('Nordisk', 'Nordic'),
+    '2018/04/isgalt-med-gulerotpure-og-sopp': ('Nordisk', 'Nordic'), '2026/11/cote-de-boeuf-brokkolini-sjalottlok': ('Fransk', 'French'),
+    '2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott': ('Europeisk', 'European'),
     '2026/11/ostefat-comte-parmigiano-ossau-iraty': ('Europeisk', 'European'),
-    '2018/02/kveite-med-squashmix': ('Moderne', 'Modern'),
-    '2021/04/brownied': ('Dessert', 'Dessert'),
-    '2021/04/kanelboller-fungerer-egentlig-for-alle': ('Dessert', 'Dessert'),
-    '2026/11/blamuggost-honning-valnott': ('Dessert', 'Dessert'),
+    '2018/02/kveite-med-squashmix': ('Nordisk', 'Nordic'),
+    '2021/04/brownied': ('Amerikansk', 'American'),
+    '2021/04/kanelboller-fungerer-egentlig-for-alle': ('Skandinavisk', 'Scandinavian'),
     '2026/11/kveite-crudo-grapefrukt-pasjonsfrukt': ('Italiensk', 'Italian'),
 }
 def cuisine_of(tags, cats, slug=None):
@@ -101,10 +99,12 @@ def prep(lang):
     SEO = copy.deepcopy(SEO_NB)
     recipes = copy.deepcopy(RAW)
     for r in recipes:
+        r['tags_nb'] = list(r['tags'])
         r['cat'] = classify(r['tags']); r['cats'] = classify_all(r['tags'], r['slug'])
         if lang == 'en':
             e = EN[r['slug']]
             for k in ('title', 'time', 'servings', 'note', 'tags', 'groups', 'steps'): r[k] = e[k]
+            if 'equipment' in e: r['equipment'] = e['equipment']
             SEO[r['slug']] = dict(e['seo'])
         m = re.match(r'^(.*?)\s*\((.*)\)\s*$', r['title'])
         r['h1'], r['sub'] = (m.group(1), m.group(2)[0].upper() + m.group(2)[1:]) if m else (r['title'], '')
@@ -130,6 +130,27 @@ def img_url(u, size):
     if not u: return ''
     return re.sub(r'/(s\d+|w\d+-h\d+)/([^/]+)$', r'/s%d/\2' % size, u) if 'googleusercontent' in u else u
 LOCAL = json.loads((ROOT / 'data/images.json').read_text(encoding='utf-8'))
+_DIM_CACHE = {}
+def _jpg_size(path):
+    """Leser (bredde, høyde) fra JPEG-header uten eksterne biblioteker."""
+    k = str(path)
+    if k in _DIM_CACHE: return _DIM_CACHE[k]
+    w = h = 0
+    try:
+        data = Path(path).read_bytes()
+        i = 2
+        while i < len(data) - 9:
+            if data[i] != 0xFF: break
+            m = data[i + 1]
+            if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack('>HH', data[i + 5:i + 9]); break
+            if m == 0xD9 or m == 0xDA: break
+            seg = struct.unpack('>H', data[i + 2:i + 4])[0]
+            i += 2 + seg
+    except Exception:
+        pass
+    _DIM_CACHE[k] = (w, h)
+    return (w, h)
 def _av(n): return hashlib.md5((ROOT / 'src' / n).read_bytes()).hexdigest()[:6]
 def fest_img(n, size, depth):
     v = hashlib.md5((ROOT / f'src/img/{n}-{size}.jpg').read_bytes()).hexdigest()[:6]
@@ -139,6 +160,26 @@ def local_img(r, size, depth=None):
     if not n: return None
     v = hashlib.md5((ROOT / f'src/img/{n}-{size}.jpg').read_bytes()).hexdigest()[:6]  # bryter hurtigbuffer når bildet byttes
     return (SITE + '/' if depth is None else aprefix(depth)) + f'img/{n}-{size}.jpg?v={v}'
+def img_attrs(name, size, depth, sizes='', eager=False, high=False):
+    """Returnerer src, srcset/sizes, width/height og loading/fetchpriority for lokalt bilde i src/img/."""
+    u = fest_img(name, size, depth)
+    w, h = _jpg_size(ROOT / f'src/img/{name}-{size}.jpg')
+    parts = [f'src="{E(u)}"']
+    p640, p1200 = ROOT / f'src/img/{name}-640.jpg', ROOT / f'src/img/{name}-1200.jpg'
+    if sizes and p640.exists() and p1200.exists():
+        parts.append(f'srcset="{E(fest_img(name, 640, depth))} 640w, {E(fest_img(name, 1200, depth))} 1200w"')
+        parts.append(f'sizes="{E(sizes)}"')
+    if w and h: parts.append(f'width="{w}" height="{h}"')
+    if high: parts.append('fetchpriority="high"')
+    if not eager and not high: parts.append('loading="lazy"')
+    parts.append('decoding="async"')
+    return ' '.join(parts)
+def _clip(s, limit=155):
+    """Klipper meta description pent ved ordgrense til maks `limit` tegn."""
+    s = ' '.join(s.split())
+    if len(s) <= limit: return s
+    cut = s[:limit - 1].rsplit(' ', 1)[0].rstrip('.,;:–-')
+    return cut + '…'
 def iso_dur(mn): h, m = divmod(mn, 60); return 'PT' + (f'{h}H' if h else '') + (f'{m}M' if m else ('' if h else '0M'))
 def fav_svg(): return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
 ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>'
@@ -151,61 +192,46 @@ TODAY = __import__('datetime').date.today().isoformat()
 def tracking():
     ga, ad = CFG.get('ga_id', ''), CFG.get('adsense', '')
     if not (ga or ad): return ''
-    out = """<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(){var g='denied';try{if(localStorage.getItem('oppskrift_consent_v1')==='granted')g='granted';}catch(e){}
-gtag('consent','default',{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g,wait_for_update:500});})();
-gtag('set','ads_data_redaction',true);
-</script>
-"""
-    if ga: out += '<script async src="https://www.googletagmanager.com/gtag/js?id=' + ga + '"></script>\n<script>gtag("js",new Date());gtag("config","' + ga + '");</script>\n'
+    out = ''
+    if ga:
+        out += '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>\n'
+        out += '<script async src="https://www.googletagmanager.com/gtag/js?id=' + ga + '"></script>\n<script>gtag("js",new Date());gtag("config","' + ga + '");</script>\n'
     if ad: out += f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ad}" crossorigin="anonymous"></script>\n'
     return out
-
-def consent_banner():
-    if not (CFG.get('ga_id') or CFG.get('adsense')): return ''
-    return f"""<div id="consent" class="consent no-print" role="dialog" aria-label="{t('Informasjonskapsler','Cookies')}" hidden>
-  <p>{t('Vi bruker informasjonskapsler til statistikk og annonser. Du velger selv.','We use cookies for statistics and ads. The choice is yours.')}</p>
-  <div><button type="button" class="btn btn-primary" id="consentYes">{t('Godta','Accept')}</button> <button type="button" class="btn" id="consentNo">{t('Bare nødvendige','Necessary only')}</button></div>
-</div>"""
 
 def other_lang_url(depth):
     p = CUR_PATH
     if p.endswith('index.html'): p = p[:-10] + DIRIDX
     return ('../' * (depth + 1) + p) if LANG == 'en' else ('../' * depth + 'en/' + p)
 
-def head(title, desc, path, depth, extra='', og_img=None, og_type='website', canon=None):
+def head(title, desc, path, depth, extra='', og_img=None, og_type='website', canon=None, noindex=False, no_track=False, abs_assets=False):
     global CUR_PATH
     CUR_PATH = path
     def pub(L): return SITE + ('/en/' if L == 'en' else '/') + (path[:-10] if path.endswith('index.html') else path)
     own_canon = canon is None
     canon = canon or pub(LANG)
-    p = prefix(depth); ap = aprefix(depth)
+    p = prefix(depth); ap = '/' if abs_assets else aprefix(depth)
     img = og_img or ''
     alts = ''
     if own_canon and path != '404.html':
         alts = f'<link rel="alternate" hreflang="nb" href="{pub("nb")}">\n<link rel="alternate" hreflang="en" href="{pub("en")}">\n<link rel="alternate" hreflang="x-default" href="{pub("nb")}">\n'
-    redir = ''
-    if not PREVIEW and path != '404.html':
-        redir = ("<script>(function(){try{var d=document.documentElement,en=d.lang==='en',s=localStorage.getItem('oppskrift_lang'),U={en:%s,nb:%s};"
-                 "if(s==='en'||s==='nb'){if((s==='en')!==en)location.replace(U[s]+location.hash);return;}"
-                 "if(en||/bot|crawl|spider|slurp|lighthouse|mediapartners|adsbot|preview|headless|google|inspection|facebookexternalhit|bing|yandex|duckduck|baidu|pinterest/i.test(navigator.userAgent))return;"
-                 "var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
-                 "if(l&&!/^(nb|nn|no)(-|$)/.test(l))location.replace(U.en+location.hash);}catch(e){}})();</script>\n") % (json.dumps(pub('en')), json.dumps(pub('nb')))
+    robots = ''
+    if noindex:
+        robots = '<meta name="robots" content="noindex">\n' if path == '404.html' else '<meta name="robots" content="noindex, follow">\n'
     return f'''<!doctype html>
 <html lang="{LANG}" data-root="{p or './'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{E(canon)}">
-<link rel="alternate" type="application/rss+xml" title="Oppskrifter" href="/feed.xml">
+<meta name="description" content="{E(_clip(desc))}">
+{robots}<link rel="canonical" href="{E(canon)}">
+<link rel="alternate" type="application/rss+xml" title="{t('Oppskrifter','Recipes')}" href="/feed.xml">
 <meta name="p:domain_verify" content="1b58911ae4f6f53c37198d80fcaada08"/>
 {alts}<meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
+<meta property="og:description" content="{E(_clip(desc))}">
 <meta property="og:url" content="{E(canon)}">
 <meta property="og:locale" content="{t('nb_NO', 'en_US')}">
 {f'<meta property="og:image" content="{E(img)}">' if img else ''}
@@ -215,8 +241,8 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{ap}style.css?v={_av("style.css")}">
-{redir}{extra}
-{tracking()}</head>'''
+{extra}
+{'' if no_track else tracking()}</head>'''
 
 def header(depth, active='overview'):
     ao = ' aria-current="page"' if active == 'overview' else ''
@@ -245,20 +271,25 @@ def footer(depth):
     <nav class="foot-links" aria-label="{t('Kategorier','Categories')}"><a href="{url('', depth)}">{t('Alle oppskrifter','All recipes')}</a><a href="{url('kokebok/', depth)}">{t('Kokeboken','The cookbook')}</a>{cats}<a href="{url('personvern/', depth)}">{t('Personvern','Privacy')}</a></nav>
   </div>
 </footer>
-<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
-{consent_banner()}'''
+<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>'''
 
 def index_json(depth):
     data = [{'t': r['title'], 'u': r['slug'] + '.html'} for r in site_order]
     return '<script id="recipe-index" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
-def card(r, depth):
+def card(r, depth, eager=False, high=False):
     link = url(r['slug'] + '.html', depth)
     prev = ', '.join(r['flat'][:3]) + (' …' if len(r['flat']) > 3 else '')
     search = ' '.join([r['title'], ' '.join(r['tags']), ' '.join(CATMAP[x][1] for x in r['cats']), ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
-    im = local_img(r, 640, depth) or img_url(r['image'], 640)
+    loc = LOCAL.get(r['slug'])
+    if loc:
+        im_tag = f'<img {img_attrs(loc, 640, depth, sizes="(max-width:640px) 100vw, 400px", eager=eager, high=high)} alt="{E(r["title"])}" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">'
+    else:
+        im = img_url(r['image'], 640)
+        fl = ' fetchpriority="high"' if high else ('' if eager else ' loading="lazy"')
+        im_tag = f'<img src="{E(im)}" alt="{E(r["title"])}"{fl} decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''
     return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-ord="{new_first.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
-  <div class="card-img img-box"><img src="{E(im)}" alt="{E(r['title'])}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
+  <div class="card-img img-box">{im_tag}<span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="{t('Lagre','Save')} {E(r['title'])} {t('i favoritter','to favorites')}">{fav_svg()}</button>
   <div class="card-body">
     <div class="card-meta">⏱ {E(r['time'])} · {len(r['flat'])} {t('ingredienser','ingredients')}</div>
@@ -275,7 +306,7 @@ def page_index():
         f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if c[0] in r["cats"])}</span></button>' for c in CATS)
     chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{ROMAN[i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': LANG,
-          'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR}}
+          'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR, 'url': SITE + '/'}}
     h = head(t('Oppskrifter: fisk, taco, thai og pasta | Oppskrift', 'Recipes: fish, tacos, Thai and pasta | Recipes'), t('Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'Homemade recipes for fish and seafood, Thai, tacos, pasta, bread and dessert. All tested at home, with times, quantities and step-by-step instructions.'), 'index.html', depth,
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     return h + f'''
@@ -305,7 +336,7 @@ def page_index():
 <section class="wrap results" id="oppskrifter">
   <div class="results-bar"><p id="counter" aria-live="polite">{t(f'Viser {n} av {n} oppskrifter', f'Showing {n} of {n} recipes')}</p><button type="button" class="link-btn" id="reset" hidden>{t('Nullstill alle filtre','Reset all filters')}</button></div>
   <div class="grid" id="grid">
-{chr(10).join(card(r, depth) for r in new_first)}
+{chr(10).join(card(r, depth, eager=(i < 3), high=(i == 0)) for i, r in enumerate(new_first))}
   </div>
   <div class="empty" id="empty" hidden><h2 class="serif">{t('Ingen oppskrifter funnet','No recipes found')}</h2><p>{t('Prøv å fjerne et filter eller søke på en annen ingrediens.','Try removing a filter or searching for a different ingredient.')}</p><button type="button" class="btn btn-primary" id="empty-reset">{t(f'Vis alle {n} oppskrifter', f'Show all {n} recipes')}</button></div>
   <p class="intro-bottom">{t('Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.','Here you will find everyday recipes for fish and seafood, Thai and Asian food, tacos and Mexican, pasta and Italian, plus homemade bread and dessert. Every recipe has a cooking time, quantities you can scale and a method you can tick off as you go.')}</p>
@@ -333,7 +364,7 @@ def page_category(c):
   <nav class="crumbs" aria-label="{t('Brødsmulesti','Breadcrumbs')}"><a href="{url('', depth)}">{t('Oppskrifter','Recipes')}</a><span>/</span><span>{E(name)}</span></nav>
   <h1 class="serif">{E(name)}</h1>
   <p class="lead">{E(intro)}</p>
-  <div class="grid">{chr(10).join(card(r, depth) for r in items)}</div>
+  <div class="grid">{chr(10).join(card(r, depth, eager=(i < 3), high=(i == 0)) for i, r in enumerate(items))}</div>
 </main>
 {footer(depth)}
 {index_json(depth)}
@@ -354,10 +385,10 @@ def page_recipe(r):
     seo = SEO[r['slug']]; desc = seo['d']
     if seo.get('y') and not r['servings']: r['servings'] = seo['y']
     ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['title'], 'datePublished': r['published'], 'inLanguage': LANG,
-          'author': {'@type': 'Person', 'name': AUTHOR}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': [CATMAP[x][1] for x in r['cats']],
+          'author': {'@type': 'Person', 'name': AUTHOR, 'url': SITE + '/'}, 'description': desc, 'totalTime': iso_dur(r['minutes']), 'recipeCategory': CATMAP[r['cat']][1],
           'keywords': ', '.join(r['tags']), 'recipeIngredient': r['flat'],
           'recipeInstructions': [{'@type': 'HowToStep', 'name': t(f'Steg {i}', f'Step {i}'), 'text': s, 'url': f'{SITE}/{LANGDIR}{r["slug"]}.html#steg-{i}'} for i, s in enumerate(r['steps_text'], 1)]}
-    _cu = cuisine_of(r['tags'], r['cats'], r['slug'])
+    _cu = cuisine_of(r['tags_nb'], r['cats'], r['slug'])
     if _cu: ld['recipeCuisine'] = _cu
     if bigabs: ld['image'] = [bigabs]
     if r['servings']: ld['recipeYield'] = r['servings']
@@ -365,12 +396,7 @@ def page_recipe(r):
         {'@type': 'ListItem', 'position': 1, 'name': t('Oppskrifter', 'Recipes'), 'item': SITE + '/' + LANGDIR},
         {'@type': 'ListItem', 'position': 2, 'name': cat[1], 'item': f'{SITE}/{LANGDIR}kategori/{cat[0]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': r['h1']}]}
-    faq = [(t(f"Hva er {r['h1']}?", f"What is {r['h1']}?"), desc),
-           (t(f"Hvor lang tid tar {r['h1']}?", f"How long does {r['h1']} take?"), t(f"Regn med ca. {r['time']} totalt.", f"Allow about {r['time']} in total."))]
-    if r['servings']: faq.append((t('Hvor mange porsjoner gir oppskriften?', 'How many does the recipe serve?'), t(f"Oppskriften gir {r['servings']}. Bruk skaleringsknappene over ingredienslisten for å endre mengden.", f"Yield: {r['servings']}. Use the scale buttons above the ingredient list to change the amount.")))
-    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
-    faq_html = f'<section class="faq" aria-labelledby="faq-h"><h2 class="serif" id="faq-h">{t("Vanlige spørsmål","Frequently asked questions")}</h2>' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in faq) + '</section>'
-    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else None))
+    h = head(f"{seo['t']} | {NAME}", desc, path, depth, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>', og_img=bigabs, og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else None))
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
@@ -382,9 +408,27 @@ def page_recipe(r):
     chips = f'<span class="chip">⏱ {E(r["time"])}</span>' + (f'<span class="chip">{E(r["servings"])}</span>' if r['servings'] else '')
     tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
     nav = ''
-    if prv: nav += f'<a class="pn" href="{url(prv["slug"] + ".html", depth)}"><small>{t('← Forrige i kapittelet','← Previous in the chapter')}</small><span class="serif">{E(prv["h1"])}</span></a>'
+    if prv: nav += f'<a class="pn" href="{url(prv["slug"] + ".html", depth)}"><small>{t("← Forrige i kapittelet","← Previous in the chapter")}</small><span class="serif">{E(prv["h1"])}</span></a>'
     else: nav += '<span></span>'
-    if nxt: nav += f'<a class="pn right" href="{url(nxt["slug"] + ".html", depth)}"><small>{t('Neste i kapittelet →','Next in the chapter →')}</small><span class="serif">{E(nxt["h1"])}</span></a>'
+    if nxt: nav += f'<a class="pn right" href="{url(nxt["slug"] + ".html", depth)}"><small>{t("Neste i kapittelet →","Next in the chapter →")}</small><span class="serif">{E(nxt["h1"])}</span></a>'
+    loc = LOCAL.get(r['slug'])
+    if loc:
+        hero_img = f'<img {img_attrs(loc, 1200, depth, sizes="(max-width:900px) 100vw, 560px", eager=True, high=True)} alt="{E(r["title"])}" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">'
+    else:
+        hero_img = f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''
+    equip_items = r.get('equipment') or []
+    has_sponsored = any(item.get('sponsored', True) for item in equip_items)
+    aff_href = url('personvern/', depth) + t('#annonselenker', '#affiliate-links')
+    aff_top = f'<p class="aff-note">{t("Inneholder annonselenker.", "Contains affiliate links.")} <a href="{aff_href}">{t("Les mer", "Learn more")}</a></p>' if has_sponsored else ''
+    equip_html = ''
+    if equip_items:
+        lis = ''
+        for item in equip_items:
+            rel = 'sponsored noopener noreferrer' if item.get('sponsored', True) else 'noopener noreferrer'
+            note = f'<span>{E(item["note"])}</span>' if item.get('note') else ''
+            lis += f'<li><a href="{E(item["url"])}" rel="{rel}" target="_blank">{E(item["name"])}</a>{note}</li>'
+        equip_disc = f'<p class="aff-note">{t("Lenkene under er merket som annonselenker.", "Links below are marked as affiliate links.")}</p>' if has_sponsored else ''
+        equip_html = f'<section class="equip-card no-print" aria-labelledby="equip-h"><h2 class="serif" id="equip-h">{t("Utstyr jeg bruker", "Equipment I use")}</h2>{equip_disc}<ul class="equip-list">{lis}</ul></section>'
     return h + f'''
 <body class="page-recipe" data-slug="{E(r['slug'])}">
 {header(depth)}
@@ -392,12 +436,13 @@ def page_recipe(r):
   <nav class="crumbs no-print" aria-label="{t('Brødsmulesti','Breadcrumbs')}"><a href="{url('', depth)}">{t('Oppskrifter','Recipes')}</a><span>/</span><a href="{url('kategori/' + cat[0] + '/', depth)}">{E(cat[1])}</a><span>/</span><span>{E(r['h1'])}</span></nav>
   <article>
   <div class="r-top">
-    <figure class="r-img img-box">{f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''}{f'<figcaption>{E(r["credit"])}</figcaption>' if r['credit'] and r['slug'] not in LOCAL else ''}</figure>
+    <figure class="r-img img-box">{hero_img}{f'<figcaption>{E(r["credit"])}</figcaption>' if r['credit'] and r['slug'] not in LOCAL else ''}</figure>
     <div class="r-head">
       <a class="cat-pill" href="{url('kategori/' + cat[0] + '/', depth)}">{E(cat[1])}</a>
       <h1 class="serif">{E(r['h1'])}</h1>
       {f'<p class="r-sub">{E(r["sub"])}</p>' if r['sub'] else ''}
       <div class="chips">{chips}</div>
+      {aff_top}
       {f'<p class="r-note">{LK(r["note"], depth)}</p>' if r['note'] else ''}
       <div class="tags">{tags}</div>
       <div class="r-actions no-print">
@@ -421,8 +466,8 @@ def page_recipe(r):
       <ol class="steps">{steps}</ol>
     </section>
   </div>
+  {equip_html}
   </article>
-  {faq_html}
   <nav class="pn-row no-print" aria-label="{t('Flere oppskrifter','More recipes')}">{nav}</nav>
   <section class="more no-print"><h2 class="serif">{t('Beslektede oppskrifter','Related recipes')}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
 </main>
@@ -454,15 +499,25 @@ def page_kokebok():
         items = [r for r in site_order if kbcat(r) == c[0]]
         cards = ''
         for k, r in enumerate(items, 1):
-            im = local_img(r, 640, depth) or img_url(r['image'], 640)
+            loc = LOCAL.get(r['slug'])
+            if loc:
+                kb_im = f'<img {img_attrs(loc, 640, depth, sizes="(max-width:640px) 100vw, 320px")} alt="{E(r["title"])}" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">'
+            else:
+                im = img_url(r['image'], 640)
+                kb_im = f'<img src="{E(im)}" alt="{E(r["title"])}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''
             first = r['steps_text'][0] if r['steps_text'] else ''
-            cards += f'''<article class="kb-card"><div class="kb-thumb img-box">{f'<img src="{E(im)}" alt="{E(r["title"])}" loading="lazy" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''}</div>
+            cards += f'''<article class="kb-card"><div class="kb-thumb img-box">{kb_im}</div>
   <div class="kb-card-body"><div class="kb-nr">{t('Nr.','No.')} {ROMAN[i]}.{k} · ⏱ {E(r['time'])}</div><h3><a class="stretch" href="{url('kokebok/' + r['slug'] + '.html', depth)}">{E(r['h1'])}</a></h3><p>{E(first)}</p><span class="kb-more">{len(r['flat'])} {t('ingredienser','ingredients')} · {t('Åpne bokoppslag →','Open book spread →')}</span></div></article>'''
         chaps += f'''<section id="kapittel-{ROMAN[i]}" class="kb-chapter"><div class="kb-chap-head"><div><span class="kb-eyebrow">{t('Kapittel','Chapter')} {ROMAN[i]}</span><h2 class="serif">{E(c[1])}</h2><p>{E(c[2])}</p></div><span class="kb-count">{len(items)} {t('oppskrifter','recipes')}</span></div><div class="kb-grid">{cards}</div></section>'''
     n = len(recipes)
     years = sorted({r['published'][:4] for r in recipes})
     kb_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': t('Kokeboken', 'The cookbook'), 'numberOfItems': n, 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f"{SITE}/{LANGDIR}{r['slug']}.html"} for i, r in enumerate(site_order, 1)]}
-    h = head(t(f'Kokeboken – oppskrifter samlet i {NUMW[len(CATS)]} kapitler | ', f'The cookbook – recipes collected in {NUMW[len(CATS)]} chapters | ') + NAME, t(f'Kokeboken samler {n} hjemmetestede oppskrifter i {NUMW[len(CATS)]} kapitler: ', f'The cookbook collects {n} home-tested recipes in {NUMW[len(CATS)]} chapters: ') + ', '.join(c[1].lower() for c in CATS) + t('. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.', '. Read them as book spreads with ingredients and method side by side.'), 'kokebok/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(kb_ld, ensure_ascii=False) + '</script>')
+    floc = LOCAL.get(feat['slug'])
+    fimg_tag = f'<img {img_attrs(floc, 1200, depth, sizes="(max-width:900px) 100vw, 560px", eager=True, high=True)} alt="{E(feat["title"])}">' if floc else (f'<img src="{E(fimg)}" alt="{E(feat["title"])}" fetchpriority="high" decoding="async">' if fimg else '')
+    h = head(t(f'Kokeboken – {n} oppskrifter i {NUMW[len(CATS)]} kapitler | ', f'The cookbook – {n} recipes in {NUMW[len(CATS)]} chapters | ') + NAME,
+             t(f'Kokeboken samler {n} hjemmetestede oppskrifter i {NUMW[len(CATS)]} kapitler. Les dem som bokoppslag med ingredienser og fremgangsmåte side om side.',
+               f'The cookbook collects {n} home-tested recipes in {NUMW[len(CATS)]} chapters. Read them as book spreads with ingredients and method side by side.'),
+             'kokebok/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(kb_ld, ensure_ascii=False) + '</script>')
     return h + f'''
 <body class="kb kb-index">
 {header(depth, 'kokebok')}
@@ -474,7 +529,7 @@ def page_kokebok():
 </div></div>
 <div class="wrap kb-main">
   <section class="kb-hero">
-    <a class="kb-hero-img img-box" href="{url('kokebok/' + feat['slug'] + '.html', depth)}" aria-label="{E(feat['h1'])}">{f'<img src="{E(fimg)}" alt="{E(feat["title"])}" fetchpriority="high">' if fimg else ''}</a>
+    <a class="kb-hero-img img-box" href="{url('kokebok/' + feat['slug'] + '.html', depth)}" aria-label="{E(feat['h1'])}">{fimg_tag}</a>
     <div class="kb-hero-text"><span class="kb-badge">{t('Ukens utvalgte oppskrift','Featured recipe')}</span>
       <h2 class="serif"><a href="{url('kokebok/' + feat['slug'] + '.html', depth)}">{E(feat['h1'])}</a></h2>
       <p>{E(fd)}</p>
@@ -510,9 +565,11 @@ def page_book(r):
             steps += f'<p class="bk-first">{LK(s_, depth)}</p>' if n == 1 else f'<div class="bk-step"><span class="bk-n serif">{n}.</span><p>{LK(s_, depth)}</p></div>'
     tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in r['tags'])
     pn = ''
-    pn += f'<a class="pn" href="{url("kokebok/" + prv["slug"] + ".html", depth)}"><small>{t('← Forrige i kapittelet','← Previous in the chapter')}</small><span class="serif">{E(prv["h1"])}</span></a>' if prv else '<span></span>'
-    pn += f'<a class="pn right" href="{url("kokebok/" + nxt["slug"] + ".html", depth)}"><small>{t('Neste i kapittelet →','Next in the chapter →')}</small><span class="serif">{E(nxt["h1"])}</span></a>' if nxt else ''
-    h = head(f"{r['h1']} – {t('bokvisning','book view')} | {NAME}", seo['d'], path, depth, og_img=(local_img(r, 1200) or big), og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else f"{SITE}/{LANGDIR}{r['slug']}.html"))
+    pn += f'<a class="pn" href="{url("kokebok/" + prv["slug"] + ".html", depth)}"><small>{t("← Forrige i kapittelet","← Previous in the chapter")}</small><span class="serif">{E(prv["h1"])}</span></a>' if prv else '<span></span>'
+    pn += f'<a class="pn right" href="{url("kokebok/" + nxt["slug"] + ".html", depth)}"><small>{t("Neste i kapittelet →","Next in the chapter →")}</small><span class="serif">{E(nxt["h1"])}</span></a>' if nxt else ''
+    h = head(f"{r['h1']} | {NAME}", seo['d'], path, depth, og_img=(local_img(r, 1200) or big), og_type='article', canon=(f"{SITE}/{LANGDIR}{FCANON[r['slug']]}" if r['slug'] in FCANON else f"{SITE}/{LANGDIR}{r['slug']}.html"), noindex=True)
+    loc = LOCAL.get(r['slug'])
+    bk_img = f'<img {img_attrs(loc, 1200, depth, sizes="(max-width:900px) 100vw, 480px", eager=True, high=True)} alt="{E(r["title"])}" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if loc else (f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else '')
     return h + f'''
 <body class="kb kb-book" data-slug="{E(r['slug'])}">
 {header(depth, 'kokebok')}
@@ -525,7 +582,7 @@ def page_book(r):
   </div>
   <article class="kb-spread">
     <div class="kb-left">
-      <figure class="kb-fig img-box">{f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if big else ''}</figure>
+      <figure class="kb-fig img-box">{bk_img}</figure>
       <div class="kb-meta"><span class="kb-cat">{E(cat[1])}</span><span>⏱ {E(r['time'])}</span>{f"<span>· {E(r['servings'])}</span>" if r['servings'] else ''}</div>
       <div class="ing-head"><h2 class="serif">{t('Ingredienser','Ingredients')}</h2><span class="small">{len(r['flat'])} {t('stk','items')}</span></div>
       <div class="scale no-print" role="group" aria-label="{t('Skaler mengder','Scale quantities')}"><span>{t('Skaler:','Scale:')}</span>
@@ -599,20 +656,20 @@ def page_fest():
     for m in F['menus']:
         ims = []
         for c in m['courses']:
-            u = fest_img(c['image'], 640, depth) if c.get('image') else None
-            if not u:
+            nm = c.get('image')
+            if not nm:
                 for l in c['links']:
                     r = by_slug.get(l['slug'])
-                    if r and local_img(r, 640, depth): u = local_img(r, 640, depth); break
-            ims.append(u)
-        cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img src="{E(u)}" alt="" loading="lazy">' if u else '') + '</span>' for k, u in enumerate(ims[:7]))
+                    if r and LOCAL.get(r['slug']): nm = LOCAL[r['slug']]; break
+            ims.append(nm)
+        cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img {img_attrs(nm, 640, depth)} alt="">' if nm else '') + '</span>' for k, nm in enumerate(ims[:7]))
         cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
         cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:7])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
         cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('7-retters festmenyer', 'Seven-course feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
           'hasPart': [{'@type': 'ItemList', 'name': m['title'][LANG], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/'} for m in F['menus']]}
-    h = head(t('Festmeny: 7-retters menyer med oppskrifter og vin | ', 'Feast menus: seven-course menus with recipes and wine | ') + NAME,
-             t('Ulike 7-retters festmenyer til middagsselskap: oppskrifter på alle rettene, vintype til hver rett og tips til forberedelser.', 'Different seven-course feast menus for dinner parties: recipes for every course, a wine style for each dish and prep tips.'),
+    h = head(t('7-retters festmenyer med oppskrifter og vin | ', 'Seven-course feast menus with recipes & wine | ') + NAME,
+             t('Komplette 7-retters festmenyer til middagsselskap: oppskrifter på alle rettene, vintype til hver rett og preppeliste.', 'Complete seven-course feast menus for dinner parties: recipes for every course, a wine style for each dish and a prep list.'),
              'fest/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
     return h + f'''
 <body class="kb">
@@ -622,6 +679,7 @@ def page_fest():
   <div class="wrap fest-wrap fest-wide"><div class="fest-cards">{cards}</div></div>
 </main>
 {footer(depth)}
+{index_json(depth)}
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''
 
@@ -631,15 +689,15 @@ def page_fest_menu(m):
     items = ''
     for i, c in enumerate(m['courses'], 1):
         rs = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]
-        im = next((local_img(r, 1200, depth) for r in rs if local_img(r, 1200, depth)), None)
-        if c.get('image'): im = fest_img(c['image'], 1200, depth)
+        nm = c.get('image') or next((LOCAL[r['slug']] for r in rs if LOCAL.get(r['slug'])), None)
         own = f'fest/{m["id"]}/{c["id"]}/' if c.get('recipe') else None
         target = url(own, depth) if own else (url(rs[0]['slug'] + '.html', depth) if rs else None)
-        pic = f'<a class="fest-pic img-box" href="{target}" tabindex="-1" aria-hidden="true"><img src="{E(im)}" alt="" loading="lazy"></a>' if im and target else ''
+        pic = f'<a class="fest-pic img-box" href="{target}" tabindex="-1" aria-hidden="true"><img {img_attrs(nm, 1200, depth, sizes="(max-width:900px) 100vw, 520px", eager=(i == 1), high=(i == 1))} alt=""></a>' if nm and target else ''
         lk = ''.join(f'<a href="{url(l["slug"] + ".html", depth)}">{E(l["label"][LANG])}</a>' for l in c['links'] if l['slug'] in by_slug)
         if own: lk = f'<a href="{url(own, depth)}">{t("Oppskrift", "Recipe")}</a>'
         wine = f'<p class="fest-wine"><span>{t("Vin", "Wine")}</span>{E(c["wine"][LANG])}</p>' if c.get('wine') else ''
-        items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{ROMAN[i-1] if th == 'tapas' else f'{i:02d}'}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
+        nr = ROMAN[i-1] if th == 'tapas' else f'{i:02d}'
+        items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{nr}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
     tabs = prep = ''
     if m.get('prep'):
@@ -665,14 +723,15 @@ def page_fest_menu(m):
         {'@type': 'ListItem', 'position': 1, 'name': t('Fest', 'Feast'), 'item': f'{SITE}/{LANGDIR}fest/'},
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][LANG]}]}
     mimg = next((fest_abs(c['image'], 1200) for c in m['courses'] if c.get('image')), None)
-    h = head(t(f'{m["title"][LANG]}: 7-retters festmeny med oppskrifter og vin | ', f'{m["title"][LANG]}: seven-course feast menu with recipes and wine | ') + NAME,
-             t('7-retters festmeny: ', 'Seven-course feast menu: ') + fest_short(names, 110) + t('. Oppskrifter og vintype til hver rett.', '. Recipes and a wine style for each dish.'),
+    h = head(t(f'{m["title"][LANG]} – 7-retters festmeny | ', f'{m["title"][LANG]} – 7-course feast menu | ') + NAME,
+             t('7-retters festmeny: ', 'Seven-course feast menu: ') + fest_short(names, 95) + t('. Oppskrifter og vin til hver rett.', '. Recipes and wine for each dish.'),
              f'fest/{m["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=mimg)
     return h + f'''
 <body class="kb th-{th}">
 {header(depth, 'fest')}
 <main>{sec}</main>
 {footer(depth)}
+{index_json(depth)}
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''
 
@@ -680,7 +739,7 @@ def page_fest_course(m, c):
     depth = 3
     th = m.get('theme', 'tapas')
     rc = c['recipe']; L_ = LANG
-    im = fest_img(c['image'], 1200, depth) if c.get('image') else ''
+    im_tag = f'<img {img_attrs(c["image"], 1200, depth, sizes="(max-width:900px) 100vw, 560px", eager=True, high=True)} alt="{E(c["name"][L_])}">' if c.get('image') else ''
     groups = ''; flat = 0
     for g in rc['groups']:
         nm = g['name'][L_]
@@ -690,7 +749,7 @@ def page_fest_course(m, c):
     steps = ''.join(f'<li class="step" id="steg-{n}" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{n}</span><p>{E(x[L_])}</p></li>' for n, x in enumerate(rc['steps'], 1))
     wine = f'<p class="fest-wine fest-wine-c"><span>{t("Vin", "Wine")}</span>{E(c["wine"][L_])}</p>' if c.get('wine') else ''
     mins = fest_minutes(rc['time']['nb'])
-    ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': c['name'][L_], 'inLanguage': LANG, 'author': {'@type': 'Person', 'name': AUTHOR}, 'description': c['desc'][L_],
+    ld = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': c['name'][L_], 'datePublished': m.get('published', '2026-11-01'), 'inLanguage': LANG, 'author': {'@type': 'Person', 'name': AUTHOR, 'url': SITE + '/'}, 'description': c['desc'][L_],
           'recipeCategory': t('Festmeny', 'Feast menu') + ' – ' + c['eyebrow'][L_], 'keywords': ', '.join([t('festmeny', 'feast menu'), t('7-retters meny', 'seven-course menu'), m['title'][L_]]),
           'recipeYield': rc['serves'][L_], 'recipeIngredient': [x[L_] for g in rc['groups'] for x in g['items']],
           'recipeCuisine': t('Moderne europeisk', 'Modern European'),
@@ -702,8 +761,8 @@ def page_fest_course(m, c):
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][L_], 'item': f'{SITE}/{LANGDIR}fest/{m["id"]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': c['name'][L_]}]}
     wdesc = (' ' + t('Vin: ', 'Wine: ') + c['wine'][L_] + '.') if c.get('wine') else ''
-    h = head(t(f'{c["name"][L_]}: oppskrift og vin | {m["title"][L_]} | ', f'{c["name"][L_]}: recipe and wine | {m["title"][L_]} | ') + NAME,
-             c['desc'][L_] + ' ' + t('Rett fra en 7-retters festmeny.', 'A course from a seven-course feast menu.') + wdesc,
+    h = head(t(f'{c["name"][L_]} – oppskrift | ', f'{c["name"][L_]} – recipe | ') + NAME,
+             c['desc'][L_] + wdesc,
              f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=(fest_abs(c['image'], 1200) if c.get('image') else None), og_type='article')
     return h + f'''
 <body class="page-recipe th-{th}" data-slug="fest-{E(m['id'])}-{E(c['id'])}">
@@ -712,7 +771,7 @@ def page_fest_course(m, c):
   <nav class="crumbs no-print" aria-label="{t('Brødsmulesti','Breadcrumbs')}"><a href="{url('fest/', depth)}">{t('Fest', 'Feast')}</a><span>/</span><a href="{url('fest/' + m['id'] + '/', depth)}">{E(m['title'][L_])}</a></nav>
   <article>
   <div class="r-top">
-    <figure class="r-img img-box">{f'<img src="{E(im)}" alt="{E(c["name"][L_])}" fetchpriority="high" decoding="async">' if im else ''}</figure>
+    <figure class="r-img img-box">{im_tag}</figure>
     <div class="r-head">
       <span class="cat-pill">{E(c['eyebrow'][L_])}</span>
       <h1 class="serif">{E(c['name'][L_])}</h1>
@@ -741,21 +800,24 @@ def page_fest_course(m, c):
   </article>
 </main>
 {footer(depth)}
+{index_json(depth)}
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''
 
 def page_privacy():
     depth = 1
-    h = head(t('Personvern og informasjonskapsler | ', 'Privacy and cookies | ') + NAME, t('Slik bruker oppskrift.sandvold.as informasjonskapsler, Google Analytics og Google AdSense, og hvordan du endrer samtykket ditt.', 'How oppskrift.sandvold.as uses cookies, Google Analytics and Google AdSense, and how to change your consent.'), 'personvern/index.html', depth)
+    h = head(t('Personvern og informasjonskapsler | ', 'Privacy and cookies | ') + NAME, t('Slik bruker oppskrift.sandvold.as informasjonskapsler, Google Analytics, AdSense og annonselenker, og hvordan du endrer samtykke.', 'How oppskrift.sandvold.as uses cookies, Google Analytics, AdSense and affiliate links, and how to change your consent.'), 'personvern/index.html', depth)
     if LANG == 'en':
         body = f'''<h1 class="serif">Privacy and cookies</h1>
   <p class="lead">Last updated {TODAY}. The site is run by {AUTHOR} (Sandvold AS).</p>
   <h2 class="serif" style="margin-top:28px">What we store</h2>
-  <p>Favorites you save, your language choice and your consent choice are stored only in your browser (localStorage). None of this is sent to us.</p>
+  <p>Favorites you save and your language choice are stored only in your browser (localStorage). None of this is sent to us.</p>
   <h2 class="serif" style="margin-top:28px">Statistics (Google Analytics)</h2>
-  <p>If you accept, we use Google Analytics 4 to see which recipes are read and how many people visit the site. We use it to improve the content. Without consent, no analytics cookies are stored.</p>
+  <p>We use Google Analytics 4 to see which recipes are read and how many people visit the site, so we can improve the content. Consent is managed through Google's certified consent banner.</p>
   <h2 class="serif" style="margin-top:28px">Ads (Google AdSense)</h2>
-  <p>The site may show ads from Google AdSense. If you accept, Google and its partners may use cookies and device identifiers to show and measure ads. You can read more in <a href="https://policies.google.com/technologies/partner-sites">Google's overview of how data is used</a>.</p>
+  <p>The site may show ads from Google AdSense. Depending on your consent choices, Google and its partners may use cookies and device identifiers to show and measure ads. You can read more in <a href="https://policies.google.com/technologies/partner-sites">Google's overview of how data is used</a>.</p>
+  <h2 class="serif" id="affiliate-links" style="margin-top:28px">Affiliate links</h2>
+  <p>Some recipes may include links to kitchen equipment or ingredients we use and recommend. Affiliate links are clearly marked as such, and may earn us a small commission at no extra cost to you if you make a purchase.</p>
   <h2 class="serif" style="margin-top:28px">Change or withdraw consent</h2>
   <p>You can change your choice at any time: <button type="button" class="link-btn" id="consentReset">reopen the consent choice</button>. You can also delete cookies in your browser.</p>
   <h2 class="serif" style="margin-top:28px">Contact</h2>
@@ -764,11 +826,13 @@ def page_privacy():
         body = f'''<h1 class="serif">Personvern og informasjonskapsler</h1>
   <p class="lead">Sist oppdatert {TODAY}. Nettstedet drives av {AUTHOR} (Sandvold AS).</p>
   <h2 class="serif" style="margin-top:28px">Hva vi lagrer</h2>
-  <p>Favoritter du lagrer, språkvalget ditt og samtykkevalget ditt ligger bare i nettleseren din (localStorage). Ingenting av dette sendes til oss.</p>
+  <p>Favoritter du lagrer og språkvalget ditt ligger bare i nettleseren din (localStorage). Ingenting av dette sendes til oss.</p>
   <h2 class="serif" style="margin-top:28px">Statistikk (Google Analytics)</h2>
-  <p>Hvis du godtar, bruker vi Google Analytics 4 til å se hvilke oppskrifter som leses og hvor mange som besøker siden. Vi bruker det til å forbedre innholdet. Uten samtykke lagres ingen analyse-informasjonskapsler.</p>
+  <p>Vi bruker Google Analytics 4 til å se hvilke oppskrifter som leses og hvor mange som besøker siden, slik at vi kan forbedre innholdet. Samtykke styres via Googles sertifiserte samtykkebanner.</p>
   <h2 class="serif" style="margin-top:28px">Annonser (Google AdSense)</h2>
-  <p>Siden kan vise annonser fra Google AdSense. Hvis du godtar, kan Google og samarbeidspartnere bruke informasjonskapsler og enhets-ID til å vise og måle annonser. Du kan lese mer i <a href="https://policies.google.com/technologies/partner-sites">Googles oversikt over hvordan data brukes</a>.</p>
+  <p>Siden kan vise annonser fra Google AdSense. Avhengig av samtykket ditt kan Google og samarbeidspartnere bruke informasjonskapsler og enhets-ID til å vise og måle annonser. Du kan lese mer i <a href="https://policies.google.com/technologies/partner-sites">Googles oversikt over hvordan data brukes</a>.</p>
+  <h2 class="serif" id="annonselenker" style="margin-top:28px">Annonselenker (affiliate)</h2>
+  <p>Enkelte oppskrifter kan inneholde lenker til kjøkkenutstyr eller råvarer jeg bruker og anbefaler. Slike lenker merkes tydelig som annonselenker, og kan gi en liten provisjon hvis du kjøper noe via lenken – uten ekstra kostnad for deg.</p>
   <h2 class="serif" style="margin-top:28px">Endre eller trekke tilbake samtykke</h2>
   <p>Du kan når som helst endre valget: <button type="button" class="link-btn" id="consentReset">åpne samtykkevalg på nytt</button>. Du kan også slette informasjonskapsler i nettleseren din.</p>
   <h2 class="serif" style="margin-top:28px">Kontakt</h2>
@@ -780,12 +844,13 @@ def page_privacy():
   {body}
 </main>
 {footer(depth)}
+{index_json(depth)}
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''
 
 def page_404():
     depth = 0
-    return head('Siden finnes ikke – ' + NAME, 'Fant ikke siden du lette etter.', '404.html', 0).replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="/style.css">') + f'''
+    return head('Siden finnes ikke – ' + NAME, 'Fant ikke siden du lette etter.', '404.html', 0, noindex=True, no_track=True, abs_assets=True) + f'''
 <body><main class="wrap" style="padding:96px 0;text-align:center"><h1 class="serif">Fant ikke siden</h1><p class="lead">Kanskje oppskriften har fått ny adresse. Se alle oppskriftene her:</p><p><a class="btn btn-primary" href="/">Til oppskriftene</a></p></main></body></html>'''
 
 def write(path, content):
@@ -832,12 +897,14 @@ if not PREVIEW:
         n = LOCAL.get(r['slug'])
         if not n: continue
         pin = ROOT / f'src/pins/{n}.jpg'
+        pfile = pin if pin.exists() else (ROOT / f'src/img/{n}-1200.jpg')
         iu = f'{SITE}/pins/{n}.jpg' if pin.exists() else f'{SITE}/img/{n}-1200.jpg'
+        plen = pfile.stat().st_size if pfile.exists() else 0
         link = f'{SITE}/{r["slug"]}.html'
         sd = SEO_NB.get(r['slug'], {}).get('d') or r.get('note', '')
         _items += (f'<item><title>{E(r["title"])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
                    f'<pubDate>{_rfc(r["published"])}</pubDate><description>{E(sd)}</description>'
-                   f'<enclosure url="{iu}" type="image/jpeg" length="0"/><media:content url="{iu}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>\n')
+                   f'<enclosure url="{iu}" type="image/jpeg" length="{plen}"/><media:content url="{iu}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>\n')
     write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
           f'<title>{E(NAME)} – Kristoffer Sandvold</title><link>{SITE}/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>'
           '<description>Oppskrifter, festmenyer og kokebok.</description><language>nb</language>\n' + _items + '</channel></rss>\n')

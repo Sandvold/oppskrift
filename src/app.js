@@ -32,7 +32,9 @@
   // Tilfeldig middag
   var rb = $('#randomBtn');
   if (rb) rb.addEventListener('click', function () {
-    var list = JSON.parse($('#recipe-index').textContent);
+    var idx = $('#recipe-index'); if (!idx) return;
+    var list = JSON.parse(idx.textContent);
+    if (!list || !list.length) return;
     var grid = $('#grid');
     if (grid) { var vis = $$('.card:not([hidden])', grid).map(function (c) { return c.dataset.slug; }); if (vis.length) list = list.filter(function (r) { return vis.indexOf(r.u.replace(/\.html$/, '')) > -1; }); }
     var pick = list[Math.floor(Math.random() * list.length)];
@@ -126,20 +128,19 @@
       else if (wake) { try { await wake.release(); } catch (e) {} wake = null; }
     });
   }
-  // Samtykke (Consent Mode v2)
-  var rs = $('#consentReset'); if (rs) rs.addEventListener('click', function () { try { localStorage.removeItem('oppskrift_consent_v1'); } catch (e) {} var c = $('#consent'); if (c) c.hidden = false; });
-  var cb = $('#consent');
-  if (cb) {
-    var stored = null; try { stored = localStorage.getItem('oppskrift_consent_v1'); } catch (e) {}
-    if (!stored) cb.hidden = false;
-    function setConsent(v) {
-      try { localStorage.setItem('oppskrift_consent_v1', v); } catch (e) {}
-      if (window.gtag) gtag('consent', 'update', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
-      cb.hidden = true;
+  // Samtykke: tilbakekall via Googles sertifiserte CMP (AdSense «Personvern og meldinger»)
+  var rs = $('#consentReset');
+  if (rs) rs.addEventListener('click', function () {
+    if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+      window.googlefc.showRevocationMessage();
+    } else if (window.googlefc && window.googlefc.callbackQueue) {
+      window.googlefc.callbackQueue.push(function () {
+        if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') window.googlefc.showRevocationMessage();
+      });
+    } else {
+      toast(L('Samtykkevalg styres via Google-banneren eller nettleserinnstillingene dine.', 'Consent choices are managed via the Google banner or your browser settings.'));
     }
-    $('#consentYes').addEventListener('click', function () { setConsent('granted'); });
-    $('#consentNo').addEventListener('click', function () { setConsent('denied'); });
-  }
+  });
 
   // Fest: faner Meny / Preppeliste
   (function () {
