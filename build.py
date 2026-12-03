@@ -893,12 +893,15 @@ if not PREVIEW:
         import datetime, email.utils
         return email.utils.format_datetime(datetime.datetime.fromisoformat(d + 'T08:00:00+00:00'))
     FEED_SKIP = {'2026/11/char-siu-ribbe-kalrabistappe', '2026/11/pinnekjott-patatas-bravas'}  # pinnes manuelt 25. des.
+    EN_FEED_SINCE = '2026-12-03'  # kun nye oppskrifter i /en/feed.xml, så tidligere publiserte engelske pins ikke legges ut dobbelt
     def _build_feed(lang):
         prep(lang)
         pin_dir = 'pins-en' if lang == 'en' else 'pins'
         feed_url = f'{SITE}/{LANGDIR}feed.xml'
         items = ''
-        for r in [x for x in new_first if x['slug'] not in FCANON and x['slug'] not in FEED_SKIP][:30]:
+        pool = [x for x in new_first if x['slug'] not in FCANON and x['slug'] not in FEED_SKIP]
+        if lang == 'en': pool = [x for x in pool if x['published'] >= EN_FEED_SINCE]
+        for r in pool[:30]:
             n = LOCAL.get(r['slug'])
             if not n: continue
             pin = ROOT / f'src/{pin_dir}/{n}.jpg'
