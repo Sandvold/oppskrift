@@ -120,6 +120,87 @@
       s.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleStep(s); } });
     });
     var pr = $('#print'); if (pr) pr.addEventListener('click', function () { window.print(); });
+    var sh = $('#shareBtn');
+    if (sh) sh.addEventListener('click', function () {
+      var can = $('link[rel="canonical"]');
+      var u = (can && can.href) || location.href;
+      var h1 = $('h1');
+      var title = (h1 && h1.textContent.trim()) || document.title;
+      var done = function () { try { if (window.gtag) gtag('event', 'share_recipe', { recipe: slug || u }); } catch (x) {} };
+      if (navigator.share) {
+        navigator.share({ title: title, url: u }).then(done).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(u).then(function () { toast(L('Lenke kopiert', 'Link copied')); done(); }, function () { toast(L('Kunne ikke kopiere lenke', 'Could not copy link')); });
+      } else {
+        toast(L('Kunne ikke kopiere lenke', 'Could not copy link'));
+      }
+    });
+    // Stjernevurdering (1-5 stjerner, klar for ekstern API via data-api)
+    var rbox = $('.rating-box');
+    if (rbox) (function () {
+      var RKEY = 'oppskrift_ratings_v1';
+      var rslug = rbox.dataset.ratingSlug || slug;
+      var api = rbox.dataset.api || '';
+      var avg = parseFloat(rbox.dataset.avg) || 0;
+      var count = parseInt(rbox.dataset.count, 10) || 0;
+      var btns = $$('.star-btn', rbox);
+      var meta = $('#ratingMeta', rbox);
+      function loadR() { try { return JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch (e) { return {}; } }
+      function saveR(o) { try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {} }
+      var mine = loadR()[rslug] || 0;
+      function paint(val) {
+        btns.forEach(function (b) {
+          var s = +b.dataset.star;
+          b.classList.toggle('on', s <= val);
+          b.setAttribute('aria-pressed', s === mine ? 'true' : 'false');
+        });
+      }
+      function renderMeta() {
+        var displayAvg = count > 0 ? avg : mine;
+        paint(mine || Math.round(displayAvg));
+        if (count > 0) {
+          var a = (Math.round(avg * 10) / 10).toFixed(1).replace('.', L(',', '.'));
+          var word = count === 1 ? L('stemme', 'rating') : L('stemmer', 'ratings');
+          meta.textContent = a + ' / 5 (' + count + ' ' + word + ')' + (mine ? L(' · Din stemme: ' + mine, ' · Your rating: ' + mine) : '');
+        } else if (mine) {
+          meta.textContent = L('Din vurdering: ' + mine + ' av 5 stjerner', 'Your rating: ' + mine + ' out of 5 stars');
+        }
+      }
+      renderMeta();
+      if (api) {
+        fetch(api + (api.indexOf('?') > -1 ? '&' : '?') + 'slug=' + encodeURIComponent(rslug))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && typeof d.count === 'number') { avg = +d.avg || 0; count = d.count; renderMeta(); } })
+          .catch(function () {});
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('mouseenter', function () { paint(+b.dataset.star); });
+        b.addEventListener('focus', function () { paint(+b.dataset.star); });
+        b.addEventListener('click', function () {
+          var val = +b.dataset.star, prev = mine;
+          mine = val;
+          var all = loadR(); all[rslug] = val; saveR(all);
+          if (!api && count > 0) {
+            if (prev) avg = ((avg * count) - prev + val) / count;
+            else { avg = ((avg * count) + val) / (count + 1); count += 1; }
+          }
+          renderMeta();
+          toast(L('Takk for vurderingen (' + val + '/5)!', 'Thanks for rating (' + val + '/5)!'));
+          try { if (window.gtag) gtag('event', 'rate_recipe', { recipe: rslug, value: val }); } catch (x) {}
+          if (api) {
+            fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: rslug, rating: val, prev: prev || null }) })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) { if (d && typeof d.count === 'number') { avg = +d.avg || 0; count = d.count; renderMeta(); } })
+              .catch(function () {});
+          }
+        });
+      });
+      var grp = $('.stars', rbox);
+      if (grp) {
+        grp.addEventListener('mouseleave', function () { renderMeta(); });
+        grp.addEventListener('focusout', function (e) { if (!grp.contains(e.relatedTarget)) renderMeta(); });
+      }
+    })();
     var wake = null;
     var ck = $('#cook'); if (ck) ck.addEventListener('click', async function () {
       var on = document.body.classList.toggle('cook'); this.setAttribute('aria-pressed', on);

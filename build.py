@@ -184,10 +184,32 @@ def iso_dur(mn): h, m = divmod(mn, 60); return 'PT' + (f'{h}H' if h else '') + (
 def fav_svg(): return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
 ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>'
 ICON_DICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg>'
+ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
+ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53-4.74-4.62 6.56-.95L12 2.5z"/></svg>'
 
 SEO_NB = json.loads((ROOT / 'data/seo.json').read_text(encoding='utf-8')); SEO = SEO_NB
 CFG = json.loads((ROOT / 'data/site.json').read_text(encoding='utf-8'))
+RATINGS = json.loads((ROOT / 'data/ratings.json').read_text(encoding='utf-8')) if (ROOT / 'data/ratings.json').exists() else {}
 TODAY = __import__('datetime').date.today().isoformat()
+
+def share_btn():
+    return f'<button type="button" class="btn btn-outline share-btn" id="shareBtn">{ICON_SHARE}<span>{t("Del", "Share")}</span></button>'
+
+def rating_box(slug):
+    st = RATINGS.get(slug) or {}
+    avg, cnt = st.get('avg', 0), st.get('count', 0)
+    api = CFG.get('rating_api', '')
+    stars = ''.join(f'<button type="button" class="star-btn" data-star="{i}" aria-label="{t(f"Gi {i} av 5 stjerner", f"Rate {i} out of 5 stars")}">{ICON_STAR}</button>' for i in range(1, 6))
+    if cnt:
+        avg_s = str(round(float(avg), 1)).replace('.', t(',', '.'))
+        meta = t(f'{avg_s} / 5 ({cnt} {"stemme" if cnt == 1 else "stemmer"})', f'{avg_s} / 5 ({cnt} {"rating" if cnt == 1 else "ratings"})')
+    else:
+        meta = t('Bli den første til å vurdere oppskriften', 'Be the first to rate this recipe')
+    api_attr = f' data-api="{E(api)}"' if api else ''
+    return (f'<section class="rating-box no-print" data-rating-slug="{E(slug)}" data-avg="{avg}" data-count="{cnt}"{api_attr} aria-labelledby="rate-h">'
+            f'<div class="rating-head"><h2 class="serif" id="rate-h">{t("Likte du oppskriften?", "Did you like this recipe?")}</h2>'
+            f'<p class="rating-meta" id="ratingMeta">{meta}</p></div>'
+            f'<div class="stars" role="group" aria-label="{t("Gi 1 til 5 stjerner", "Rate 1 to 5 stars")}">{stars}</div></section>')
 
 def tracking():
     ga, ad = CFG.get('ga_id', ''), CFG.get('adsense', '')
@@ -392,6 +414,9 @@ def page_recipe(r):
     if _cu: ld['recipeCuisine'] = _cu
     if bigabs: ld['image'] = [bigabs]
     if r['servings']: ld['recipeYield'] = r['servings']
+    _rt = RATINGS.get(r['slug'])
+    if _rt and _rt.get('count', 0) >= 1:
+        ld['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': round(float(_rt['avg']), 1), 'ratingCount': int(_rt['count']), 'bestRating': 5, 'worstRating': 1}
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': t('Oppskrifter', 'Recipes'), 'item': SITE + '/' + LANGDIR},
         {'@type': 'ListItem', 'position': 2, 'name': cat[1], 'item': f'{SITE}/{LANGDIR}kategori/{cat[0]}/'},
@@ -448,6 +473,7 @@ def page_recipe(r):
       <div class="r-actions no-print">
         <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ {t('Kokkemodus','Cook mode')}</button>
         <button type="button" class="btn btn-outline fav-btn" data-fav="{E(r['slug'])}" aria-pressed="false">{fav_svg()}<span class="fav-label">{t('Lagre','Save')}</span></button>
+        {share_btn()}
         <a class="btn btn-outline" href="{url('kokebok/' + r['slug'] + '.html', depth)}">{t('Åpne i kokeboken','Open in the cookbook')}</a>
         <button type="button" class="btn btn-outline" id="print">{t('Skriv ut','Print')}</button>
       </div>
@@ -467,6 +493,7 @@ def page_recipe(r):
     </section>
   </div>
   {equip_html}
+  {rating_box(r['slug'])}
   </article>
   <nav class="pn-row no-print" aria-label="{t('Flere oppskrifter','More recipes')}">{nav}</nav>
   <section class="more no-print"><h2 class="serif">{t('Beslektede oppskrifter','Related recipes')}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
@@ -578,6 +605,7 @@ def page_book(r):
     <a class="btn btn-soft" href="{url('kokebok/', depth)}">{t('← Tilbake til innholdsfortegnelsen','← Back to the table of contents')}</a>
     <div class="kb-top-r"><span class="kb-eyebrow hide-sm">{t('Kapittel','Chapter')} {ROMAN[ci]}: {E(cat[1])}</span>
       <button type="button" class="btn btn-outline fav-btn" data-fav="{E(r['slug'])}" aria-pressed="false">{fav_svg()}<span class="fav-label">{t('Lagre','Save')}</span></button>
+      {share_btn()}
       <button type="button" class="btn btn-outline" id="print">{t('Skriv ut','Print')}</button></div>
   </div>
   <article class="kb-spread">
@@ -601,6 +629,7 @@ def page_book(r):
       <nav class="pn-row no-print" aria-label="{t('Flere oppskrifter','More recipes')}">{pn}</nav>
     </div>
   </article>
+  {rating_box(r['slug'])}
 </main>
 {footer(depth)}
 {index_json(depth)}
@@ -756,6 +785,10 @@ def page_fest_course(m, c):
           'recipeInstructions': [{'@type': 'HowToStep', 'name': t(f'Steg {i}', f'Step {i}'), 'text': x[L_], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/{c["id"]}/#steg-{i}'} for i, x in enumerate(rc['steps'], 1)]}
     if mins: ld['totalTime'] = iso_dur(mins)
     if c.get('image'): ld['image'] = [fest_abs(c['image'], 1200)]
+    fslug = f'fest/{m["id"]}/{c["id"]}'
+    _frt = RATINGS.get(fslug)
+    if _frt and _frt.get('count', 0) >= 1:
+        ld['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': round(float(_frt['avg']), 1), 'ratingCount': int(_frt['count']), 'bestRating': 5, 'worstRating': 1}
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': t('Fest', 'Feast'), 'item': f'{SITE}/{LANGDIR}fest/'},
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][L_], 'item': f'{SITE}/{LANGDIR}fest/{m["id"]}/'},
@@ -780,6 +813,7 @@ def page_fest_course(m, c):
       {wine}
       <div class="r-actions no-print">
         <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ {t('Kokkemodus','Cook mode')}</button>
+        {share_btn()}
         <button type="button" class="btn btn-outline" id="print">{t('Skriv ut','Print')}</button>
       </div>
     </div>
@@ -797,6 +831,7 @@ def page_fest_course(m, c):
       <ol class="steps">{steps}</ol>
     </section>
   </div>
+  {rating_box(fslug)}
   </article>
 </main>
 {footer(depth)}

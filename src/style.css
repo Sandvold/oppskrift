@@ -377,3 +377,15 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .equip-list li:first-child{border-top:0;padding-top:0}
 .equip-list a{font-weight:600;color:var(--terra-d);text-decoration:underline;text-underline-offset:3px}
 .equip-list span{font-size:14px;color:var(--muted)}
+
+/* Del-knapp og stjernevurdering */
+.share-btn svg{width:15px;height:15px}
+.rating-box{margin-top:28px;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.rating-head h2{font-size:21px;margin:0 0 4px}
+.rating-meta{margin:0;font-size:14px;color:var(--muted)}
+.stars{display:inline-flex;gap:4px;align-items:center}
+.star-btn{appearance:none;border:0;background:transparent;padding:4px;cursor:pointer;line-height:0;color:var(--line);transition:transform .12s,color .12s}
+.star-btn svg{width:28px;height:28px;fill:currentColor;stroke:var(--muted);stroke-width:1.1}
+.star-btn.on,.star-btn:hover{color:#D6962A;transform:scale(1.08)}
+.star-btn.on svg{stroke:#B87A14}
+.star-btn:focus-visible{outline:2px solid var(--terra-d);outline-offset:2px;border-radius:6px}
