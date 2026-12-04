@@ -206,14 +206,14 @@ def ad_slot(key):
 def rating_box(slug):
     st = RATINGS.get(slug) or {}
     avg, cnt = st.get('avg', 0), st.get('count', 0)
-    api = CFG.get('rating_api', '')
+    api, key = CFG.get('rating_api', ''), CFG.get('rating_key', '')
     stars = ''.join(f'<button type="button" class="star-btn" data-star="{i}" aria-label="{t(f"Gi {i} av 5 stjerner", f"Rate {i} out of 5 stars")}">{ICON_STAR}</button>' for i in range(1, 6))
     if cnt:
         avg_s = str(round(float(avg), 1)).replace('.', t(',', '.'))
         meta = t(f'{avg_s} / 5 ({cnt} {"stemme" if cnt == 1 else "stemmer"})', f'{avg_s} / 5 ({cnt} {"rating" if cnt == 1 else "ratings"})')
     else:
         meta = t('Bli den første til å vurdere oppskriften', 'Be the first to rate this recipe')
-    api_attr = f' data-api="{E(api)}"' if api else ''
+    api_attr = (f' data-api="{E(api)}"' if api else '') + (f' data-key="{E(key)}"' if key else '')
     return (f'<section class="rating-box no-print" data-rating-slug="{E(slug)}" data-avg="{avg}" data-count="{cnt}"{api_attr} aria-labelledby="rate-h">'
             f'<div class="rating-head"><h2 class="serif" id="rate-h">{t("Likte du oppskriften?", "Did you like this recipe?")}</h2>'
             f'<p class="rating-meta" id="ratingMeta">{meta}</p></div>'

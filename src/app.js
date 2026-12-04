@@ -141,6 +141,7 @@
       var RKEY = 'oppskrift_ratings_v1';
       var rslug = rbox.dataset.ratingSlug || slug;
       var api = rbox.dataset.api || '';
+      var key = rbox.dataset.key || '';
       var avg = parseFloat(rbox.dataset.avg) || 0;
       var count = parseInt(rbox.dataset.count, 10) || 0;
       var btns = $$('.star-btn', rbox);
@@ -166,10 +167,15 @@
           meta.textContent = L('Din vurdering: ' + mine + ' av 5 stjerner', 'Your rating: ' + mine + ' out of 5 stars');
         }
       }
+      function rpc(fn, body) {
+        var hdr = { 'Content-Type': 'application/json' };
+        if (key) hdr.apikey = key;
+        return fetch(api + '/' + fn, { method: 'POST', headers: hdr, body: JSON.stringify(body) })
+          .then(function (r) { return r.ok ? r.json() : null; });
+      }
       renderMeta();
       if (api) {
-        fetch(api + (api.indexOf('?') > -1 ? '&' : '?') + 'slug=' + encodeURIComponent(rslug))
-          .then(function (r) { return r.ok ? r.json() : null; })
+        rpc('oppskrift_get_ratings', { p_slug: rslug })
           .then(function (d) { if (d && typeof d.count === 'number') { avg = +d.avg || 0; count = d.count; renderMeta(); } })
           .catch(function () {});
       }
@@ -188,8 +194,7 @@
           toast(L('Takk for vurderingen (' + val + '/5)!', 'Thanks for rating (' + val + '/5)!'));
           try { if (window.gtag) gtag('event', 'rate_recipe', { recipe: rslug, value: val }); } catch (x) {}
           if (api) {
-            fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: rslug, rating: val, prev: prev || null }) })
-              .then(function (r) { return r.ok ? r.json() : null; })
+            rpc('oppskrift_rate_recipe', { p_slug: rslug, p_rating: val, p_prev: prev || null })
               .then(function (d) { if (d && typeof d.count === 'number') { avg = +d.avg || 0; count = d.count; renderMeta(); } })
               .catch(function () {});
           }

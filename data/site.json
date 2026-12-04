@@ -4,5 +4,6 @@
   "ad_slot_top": "",
   "ad_slot_bottom": "",
   "ad_slot_home": "",
-  "rating_api": ""
+  "rating_api": "https://bevvkyyrrjyqfshkbtfy.supabase.co/rest/v1/rpc",
+  "rating_key": "sb_publishable_10Qs6zJOKRNzBm_b_mzLoA_PU6VCDN9"
 }
