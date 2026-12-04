@@ -195,6 +195,14 @@ TODAY = __import__('datetime').date.today().isoformat()
 def share_btn():
     return f'<button type="button" class="btn btn-outline share-btn" id="shareBtn">{ICON_SHARE}<span>{t("Del", "Share")}</span></button>'
 
+def ad_slot(key):
+    ad, slot = CFG.get('adsense', ''), CFG.get(key, '')
+    if PREVIEW or not (ad and slot): return ''
+    lbl = t('Annonse', 'Advertisement')
+    return (f'<aside class="ad-slot no-print" aria-label="{lbl}"><span class="ad-label">{lbl}</span>'
+            f'<ins class="adsbygoogle" data-ad-client="{E(ad)}" data-ad-slot="{E(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></aside>')
+
 def rating_box(slug):
     st = RATINGS.get(slug) or {}
     avg, cnt = st.get('avg', 0), st.get('count', 0)
@@ -362,6 +370,7 @@ def page_index():
   </div>
   <div class="empty" id="empty" hidden><h2 class="serif">{t('Ingen oppskrifter funnet','No recipes found')}</h2><p>{t('Prøv å fjerne et filter eller søke på en annen ingrediens.','Try removing a filter or searching for a different ingredient.')}</p><button type="button" class="btn btn-primary" id="empty-reset">{t(f'Vis alle {n} oppskrifter', f'Show all {n} recipes')}</button></div>
   <p class="intro-bottom">{t('Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.','Here you will find everyday recipes for fish and seafood, Thai and Asian food, tacos and Mexican, pasta and Italian, plus homemade bread and dessert. Every recipe has a cooking time, quantities you can scale and a method you can tick off as you go.')}</p>
+  {ad_slot('ad_slot_home')}
 </section>
 <section class="chapters-sec">
   <div class="wrap"><h2 class="serif">{t('Bla i kapitler','Browse by chapter')}</h2><div class="chapters">{chapters}</div></div>
@@ -387,6 +396,7 @@ def page_category(c):
   <h1 class="serif">{E(name)}</h1>
   <p class="lead">{E(intro)}</p>
   <div class="grid">{chr(10).join(card(r, depth, eager=(i < 3), high=(i == 0)) for i, r in enumerate(items))}</div>
+  {ad_slot('ad_slot_home')}
 </main>
 {footer(depth)}
 {index_json(depth)}
@@ -479,6 +489,7 @@ def page_recipe(r):
       </div>
     </div>
   </div>
+  {ad_slot('ad_slot_top')}
   <div class="r-cols">
     <section class="ing-card" aria-labelledby="ing-h">
       <div class="ing-head"><h2 class="serif" id="ing-h">{t('Ingredienser','Ingredients')}</h2><span class="small">{len(r['flat'])} {t('stk','items')}</span></div>
@@ -494,6 +505,7 @@ def page_recipe(r):
   </div>
   {equip_html}
   {rating_box(r['slug'])}
+  {ad_slot('ad_slot_bottom')}
   </article>
   <nav class="pn-row no-print" aria-label="{t('Flere oppskrifter','More recipes')}">{nav}</nav>
   <section class="more no-print"><h2 class="serif">{t('Beslektede oppskrifter','Related recipes')}</h2><div class="grid">{chr(10).join(card(x, depth) for x in related)}</div></section>
@@ -818,6 +830,7 @@ def page_fest_course(m, c):
       </div>
     </div>
   </div>
+  {ad_slot('ad_slot_top')}
   <div class="r-cols">
     <section class="ing-card" aria-labelledby="ing-h">
       <div class="ing-head"><h2 class="serif" id="ing-h">{t('Ingredienser','Ingredients')}</h2><span class="small">{flat} {t('stk','items')}</span></div>
@@ -832,6 +845,7 @@ def page_fest_course(m, c):
     </section>
   </div>
   {rating_box(fslug)}
+  {ad_slot('ad_slot_bottom')}
   </article>
 </main>
 {footer(depth)}

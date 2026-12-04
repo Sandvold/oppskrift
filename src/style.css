@@ -389,3 +389,10 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .star-btn.on,.star-btn:hover{color:#D6962A;transform:scale(1.08)}
 .star-btn.on svg{stroke:#B87A14}
 .star-btn:focus-visible{outline:2px solid var(--terra-d);outline-offset:2px;border-radius:6px}
+
+/* Faste annonseplasser (CLS-sikret, skjules i kokkemodus og utskrift) */
+.ad-slot{margin:24px auto;text-align:center;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.ad-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ad-slot ins.adsbygoogle{display:block;width:100%}
+@media (min-width:760px){.ad-slot{min-height:100px}}
+body.cook .ad-slot{display:none!important}
