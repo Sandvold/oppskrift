@@ -118,6 +118,7 @@ def prep(lang):
 def prefix(depth): return '../' * depth
 def aprefix(depth): return '../' * (depth + EXTRA)
 FCANON = {}
+FMEM = {}
 LINKRE = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 def LK(s, depth):
     """Escape + [tekst](slug) -> lenke til annen oppskrift."""
@@ -338,6 +339,7 @@ def page_index():
     pills = ('<button type="button" class="pill active" data-cat="all">' + t('Alle', 'All') + ' <span>%d</span></button>') % n + ''.join(
         f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if c[0] in r["cats"])}</span></button>' for c in CATS)
     chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{ROMAN[i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
+    fmenus = ''.join(f'<a class="fh-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fh-kick">{E(m["kicker"][LANG])}</span><h3 class="serif">{E(m["title"][LANG])}</h3><p>{E(_clip(m["intro"][LANG], 110))}</p><span class="more">{t("7 retter, vin & preppeliste →", "7 courses, wine & prep list →")}</span></a>' for m in _fest_data()['menus'])
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': LANG,
           'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR, 'url': SITE + '/'}}
     h = head(t('Oppskrifter: fisk, taco, thai og pasta | Oppskrift', 'Recipes: fish, tacos, Thai and pasta | Recipes'), t('Hjemmelagde oppskrifter på fisk og sjømat, thai, taco, pasta, brød og dessert. Alle testet hjemme, med tid, mengder og steg-for-steg.', 'Homemade recipes for fish and seafood, Thai, tacos, pasta, bread and dessert. All tested at home, with times, quantities and step-by-step instructions.'), 'index.html', depth,
@@ -374,6 +376,12 @@ def page_index():
   <div class="empty" id="empty" hidden><h2 class="serif">{t('Ingen oppskrifter funnet','No recipes found')}</h2><p>{t('Prøv å fjerne et filter eller søke på en annen ingrediens.','Try removing a filter or searching for a different ingredient.')}</p><button type="button" class="btn btn-primary" id="empty-reset">{t(f'Vis alle {n} oppskrifter', f'Show all {n} recipes')}</button></div>
   <p class="intro-bottom">{t('Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.','Here you will find everyday recipes for fish and seafood, Thai and Asian food, tacos and Mexican, pasta and Italian, plus homemade bread and dessert. Every recipe has a cooking time, quantities you can scale and a method you can tick off as you go.')}</p>
   {ad_slot('ad_slot_home')}
+</section>
+<section class="fest-home-sec">
+  <div class="wrap">
+    <div class="fh-head"><div><span class="eyebrow">{t('Fest & middagsselskap','Feast & dinner parties')}</span><h2 class="serif">{t('Ferdige 7-retters festmenyer med vin og preppeliste','Complete 7-course dinner party menus with wine & prep lists')}</h2><p class="lead">{t('Planlegger du nyttårsaften, bursdag, 17. mai eller middagsselskap? Her er ferdige 7-retters menyer der det meste lages dagen før.','Planning New Year\'s Eve or a dinner party? Complete seven-course menus where most of the work is done the day before.')}</p></div><a class="btn btn-outline" href="{url('fest/', depth)}">{t('Se alle festmenyer →','See all feast menus →')}</a></div>
+    <div class="fh-grid">{fmenus}</div>
+  </div>
 </section>
 <section class="chapters-sec">
   <div class="wrap"><h2 class="serif">{t('Bla i kapitler','Browse by chapter')}</h2><div class="chapters">{chapters}</div></div>
@@ -467,6 +475,11 @@ def page_recipe(r):
             lis += f'<li><a href="{E(item["url"])}" rel="{rel}" target="_blank">{E(item["name"])}</a>{note}</li>'
         equip_disc = f'<p class="aff-note">{t("Lenkene under er merket som annonselenker.", "Links below are marked as affiliate links.")}</p>' if has_sponsored else ''
         equip_html = f'<section class="equip-card no-print" aria-labelledby="equip-h"><h2 class="serif" id="equip-h">{t("Utstyr jeg bruker", "Equipment I use")}</h2>{equip_disc}<ul class="equip-list">{lis}</ul></section>'
+    _fm = FMEM.get(r['slug'], [])
+    fest_banner = ''
+    if _fm:
+        mid, mtitle, _ = _fm[0]
+        fest_banner = f'<p class="fest-banner no-print">{t("Del av 7-retters festmeny:", "Part of a 7-course feast menu:")} <a href="{url("fest/" + mid + "/", depth)}"><strong>{E(mtitle)}</strong> – {t("se alle rettene, vinmeny og preppeliste →", "see all courses, wine pairings & prep list →")}</a></p>'
     return h + f'''
 <body class="page-recipe" data-slug="{E(r['slug'])}">
 {header(depth)}
@@ -481,6 +494,7 @@ def page_recipe(r):
       {f'<p class="r-sub">{E(r["sub"])}</p>' if r['sub'] else ''}
       <div class="chips">{chips}</div>
       {aff_top}
+      {fest_banner}
       {f'<p class="r-note">{LK(r["note"], depth)}</p>' if r['note'] else ''}
       <div class="tags">{tags}</div>
       <div class="r-actions no-print">
@@ -667,6 +681,39 @@ def _recipe_html(rc):
     return f'''<p class="fest-rec-note">{E(rc['note'][L])}</p><div class="fest-rec-cols"><div><h3 class="serif">{t('Ingredienser', 'Ingredients')}</h3>{gs}</div><div><h3 class="serif">{t('Fremgangsmåte', 'Method')}</h3><ol>{st}</ol></div></div>'''
 
 
+FEST_SEO = {
+    'elegant-tapas': {
+        'nb': ('Tapasmeny til selskap – 7 retter med vin (Elegant tapas)', 'Komplett 7-retters tapasmeny til middagsselskap og nyttårsaften: sashimi, crudo, dorade, secreto, côte de bœuf, vinmeny og preppeliste.'),
+        'en': ('Tapas dinner party menu – 7 courses with wine', 'Complete seven-course tapas dinner party menu with recipes, wine pairings for every course and a make-ahead prep list.'),
+    },
+    'hav-og-storfe': {
+        'nb': ('Nyttårsmeny og festmeny – 7 retter med vin (Hav og storfe)', '7-retters festmeny til nyttårsaften og middagsselskap: sjømat og storfe med oppskrifter, vinmeny og preppeliste du kan lage dagen før.'),
+        'en': ('New Year\'s & feast menu – 7 courses with wine (Sea & beef)', 'Seven-course celebration and New Year\'s Eve menu with seafood and beef: recipes, wine pairings and a make-ahead prep list.'),
+    },
+    'moderne-kjokken': {
+        'nb': ('Gourmet festmeny – 7 retter du forbereder på forhånd', 'Moderne 7-retters festmeny til middagsselskap: oppskrifter, vinmeny og detaljert preppeliste så du kan sitte ved bordet med gjestene.'),
+        'en': ('Modern 7-course tasting menu with wine & prep list', 'Modern seven-course tasting menu for dinner parties with recipes, wine pairings and a make-ahead prep list.'),
+    },
+    'var': {
+        'nb': ('Vårmeny og 17. mai-meny – 7 retter med vin og preppeliste', 'Frisk 7-retters vårmeny til 17. mai og vårens middagsselskaper: oppskrifter, vinmeny til hver rett og preppeliste for dagen før.'),
+        'en': ('Spring dinner party menu – 7 courses with wine & prep list', 'Fresh seven-course spring dinner party menu with recipes, wine pairings for each dish and a make-ahead prep list.'),
+    },
+}
+
+def fest_membership():
+    """slug (bloggoppskrift) -> liste av (menu_id, menu_title, course_id) for intern lenking."""
+    out = {}
+    for _m in _fest_data()['menus']:
+        for _c in _m['courses']:
+            slugs = list(_c.get('blog', [])) + [l['slug'] for l in _c.get('links', [])]
+            for _s in slugs:
+                out.setdefault(_s, []).append((_m['id'], _m['title'][LANG], _c['id']))
+    # Jordskokkpuré inngår som tilbehør i secreto-iberico i Elegant tapas
+    for _m in _fest_data()['menus']:
+        if _m['id'] == 'elegant-tapas':
+            out.setdefault('2026/11/jordskokkpure', []).append((_m['id'], _m['title'][LANG], 'secreto'))
+    return out
+
 def fest_canon():
     """slug (bloggoppskrift) -> sti til tilsvarende Fest-side, så bloggsiden peker til Fest som kanonisk."""
     out = {}
@@ -712,8 +759,8 @@ def page_fest():
         cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('7-retters festmenyer', 'Seven-course feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
           'hasPart': [{'@type': 'ItemList', 'name': m['title'][LANG], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/'} for m in F['menus']]}
-    h = head(t('7-retters festmenyer med oppskrifter og vin | ', 'Seven-course feast menus with recipes & wine | ') + NAME,
-             t('Komplette 7-retters festmenyer til middagsselskap: oppskrifter på alle rettene, vintype til hver rett og preppeliste.', 'Complete seven-course feast menus for dinner parties: recipes for every course, a wine style for each dish and a prep list.'),
+    h = head(t('Festmeny til middagsselskap – 7-retters med vin | ', 'Dinner party menus – 7-course menus with wine | ') + NAME,
+             t('Ferdige 7-retters festmenyer til nyttårsaften, 17. mai og middagsselskap: oppskrifter, vinmeny og preppeliste for dagen før.', 'Complete seven-course dinner party menus for New Year\'s Eve, celebrations and spring: recipes, wine pairings and make-ahead prep lists.'),
              'fest/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
     return h + f'''
 <body class="kb">
@@ -743,17 +790,28 @@ def page_fest_menu(m):
         nr = ROMAN[i-1] if th == 'tapas' else f'{i:02d}'
         items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{nr}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
-    tabs = prep = ''
+    jump_links = [f'<a href="#meny">{t("Meny (7 retter)", "Menu (7 courses)")}</a>']
+    wines = [(ROMAN[i-1] if th == 'tapas' else f'{i:02d}', c['name'][LANG], c['wine'][LANG], f'fest/{m["id"]}/{c["id"]}/' if c.get('recipe') else None) for i, c in enumerate(m['courses'], 1) if c.get('wine')]
+    wine_sec = ''
+    if wines:
+        jump_links.append(f'<a href="#vinmeny">{t("Vinmeny", "Wine pairings")}</a>')
+        wrows = ''
+        for nr, nm, w, u_ in wines:
+            lbl = f'<a href="{url(u_, depth)}">{E(nm)}</a>' if u_ else E(nm)
+            wrows += f'<li><span class="fw-nr serif">{nr}</span><div><strong>{lbl}</strong><p>{E(w)}</p></div></li>'
+        wine_sec = f'<section id="vinmeny" class="fest-subsec"><h2 class="serif">{t("Vinmeny til kvelden", "Wine pairings for the evening")}</h2><p class="prep-sub">{t("Samlet oversikt over vintypene til alle syv rettene.", "Complete overview of wine styles for all seven courses.")}</p><ol class="fest-wine-list">{wrows}</ol></section>'
+    prep = ''
     if m.get('prep'):
-        tabs = f'<div class="fest-tabs" role="tablist"><button type="button" role="tab" class="on" data-ftabbtn="meny" aria-selected="true">{t("Meny", "Menu")}</button><button type="button" role="tab" data-ftabbtn="prep" aria-selected="false">{t("Preppeliste", "Prep list")}</button></div>'
+        jump_links.append(f'<a href="#preppeliste">{t("Preppeliste (lag på forhånd)", "Prep list (make ahead)")}</a>')
         secs = [('days', t('Dagen før / flere dager før', 'The day before / several days ahead'), t('Kan lages i god tid.', 'Can be made well in advance.')),
                 ('before', t('Før middag', 'Before dinner'), t('Alt som kan gjøres før gjestene kommer: kutting, marinader, saktestekt og lignende.', 'Everything that can be done before the guests arrive: cutting, marinades, slow-cooking and the like.')),
                 ('during', t('Under middagen', 'During dinner'), t('Det som gjøres siste liten, rett som servert.', 'What is done at the last minute, course by course.'))]
-        body = ''.join(f'<h2 class="serif prep-h">{h}</h2><p class="prep-sub">{sub}</p><ul class="prep-list">' + ''.join(f'<li><label><input type="checkbox" class="ing-cb"><span><strong>{E(x["c"][LANG])}.</strong> {E(x[LANG])}</span></label></li>' for x in m['prep'][k]) + '</ul>' for k, h, sub in secs)
-        prep = f'<div data-ftab="prep" hidden>{body}</div>'
+        body = ''.join(f'<h3 class="serif prep-h">{h}</h3><p class="prep-sub">{sub}</p><ul class="prep-list">' + ''.join(f'<li><label><input type="checkbox" class="ing-cb"><span><strong>{E(x["c"][LANG])}.</strong> {E(x[LANG])}</span></label></li>' for x in m['prep'][k]) + '</ul>' for k, h, sub in secs)
+        prep = f'<section id="preppeliste" class="fest-subsec"><h2 class="serif">{t("Preppeliste – forbered på forhånd", "Prep list – make ahead")}</h2><p class="prep-sub">{t("Kryss av underveis. Det meste gjøres dagen før og før gjestene kommer.", "Tick off as you go. Most of the work is done the day before and before guests arrive.")}</p>{body}</section>'
+    jump = f'<nav class="fest-jump no-print" aria-label="{t("Hopp i menyen", "Jump in menu")}">' + ''.join(jump_links) + '</nav>'
     sec = f'''<section class="fest-menu">
   <div class="fest-hero"><div class="wrap"><span class="fest-kicker">{E(m["kicker"][LANG])}{(" · " + E(dt)) if dt else ""}</span><h1 class="serif">{E(m["title"][LANG])}</h1><span class="fest-orn" aria-hidden="true"></span><p>{E(m["intro"][LANG])}</p><p class="fest-note">{t("Menyer du kan gjennomføre mens du selv sitter til bords. Det meste gjøres i forkant.", "Menus you can pull off while you are seated at the table yourself. Most of it is done ahead.")}</p></div></div>
-  <div class="wrap fest-wrap">{tabs}<div data-ftab="meny"><ol class="fest-list">{items}</ol></div>{prep}<p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
+  <div class="wrap fest-wrap">{jump}<div id="meny"><ol class="fest-list">{items}</ol></div>{wine_sec}{prep}<p class="fest-end serif">{t("Velbekomme", "Bon appétit")}</p><p class="fest-back"><a href="{url('fest/', depth)}">← {t('Alle menyer', 'All menus')}</a></p></div>
 </section>'''
     names = [c['name'][LANG] for c in m['courses']]
     il = []
@@ -767,8 +825,10 @@ def page_fest_menu(m):
         {'@type': 'ListItem', 'position': 1, 'name': t('Fest', 'Feast'), 'item': f'{SITE}/{LANGDIR}fest/'},
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][LANG]}]}
     mimg = next((fest_abs(c['image'], 1200) for c in m['courses'] if c.get('image')), None)
-    h = head(t(f'{m["title"][LANG]} – 7-retters festmeny | ', f'{m["title"][LANG]} – 7-course feast menu | ') + NAME,
-             t('7-retters festmeny: ', 'Seven-course feast menu: ') + fest_short(names, 95) + t('. Oppskrifter og vin til hver rett.', '. Recipes and wine for each dish.'),
+    fseo = FEST_SEO.get(m['id'], {}).get(LANG)
+    mt = (fseo[0] + ' | ' + NAME) if fseo else (t(f'{m["title"][LANG]} – 7-retters festmeny | ', f'{m["title"][LANG]} – 7-course feast menu | ') + NAME)
+    md = fseo[1] if fseo else (t('7-retters festmeny: ', 'Seven-course feast menu: ') + fest_short(names, 95) + t('. Oppskrifter og vin til hver rett.', '. Recipes and wine for each dish.'))
+    h = head(mt, md,
              f'fest/{m["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=mimg)
     return h + f'''
 <body class="kb th-{th}">
@@ -809,7 +869,7 @@ def page_fest_course(m, c):
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][L_], 'item': f'{SITE}/{LANGDIR}fest/{m["id"]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': c['name'][L_]}]}
     wdesc = (' ' + t('Vin: ', 'Wine: ') + c['wine'][L_] + '.') if c.get('wine') else ''
-    h = head(t(f'{c["name"][L_]} – oppskrift | ', f'{c["name"][L_]} – recipe | ') + NAME,
+    h = head(t(f'{c["name"][L_]} – oppskrift og vin | ', f'{c["name"][L_]} – dinner party recipe & wine | ') + NAME,
              c['desc'][L_] + wdesc,
              f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=(fest_abs(c['image'], 1200) if c.get('image') else None), og_type='article')
     return h + f'''
@@ -848,6 +908,7 @@ def page_fest_course(m, c):
     </section>
   </div>
   {rating_box(fslug)}
+  <p class="fest-back-course no-print"><a href="{url('fest/' + m['id'] + '/', depth)}">← {t(f'Tilbake til hele menyen «{m["title"][L_]}» (7 retter, vinmeny og preppeliste)', f'Back to the full «{m["title"][L_]}» menu (7 courses, wine pairings & prep list)')}</a></p>
   {ad_slot('ad_slot_bottom')}
   </article>
 </main>
@@ -1188,6 +1249,7 @@ if (ROOT / 'src/pins-en').exists(): shutil.copytree(ROOT / 'src/pins-en', DIST /
 for _lang in ('nb', 'en'):
     prep(_lang)
     FCANON.clear(); FCANON.update(fest_canon())
+    FMEM.clear(); FMEM.update(fest_membership())
     write('index.html', page_index())
     for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
     for r in recipes: write(r['slug'] + '.html', page_recipe(r))

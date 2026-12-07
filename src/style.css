@@ -437,3 +437,33 @@ body.cook .ad-slot{display:none!important}
 .stat-tbl th.sortable:hover{color:var(--terra-d)}
 .stat-tbl th.sortable[data-dir="desc"]::after{content:" ↓";font-size:11px;color:var(--terra-d)}
 .stat-tbl th.sortable[data-dir="asc"]::after{content:" ↑";font-size:11px;color:var(--terra-d)}
+
+/* Festmenyer: hopp-lenker, samlet vinmeny, synlig preppeliste og intern lenking */
+.fest-jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 32px}
+.fest-jump a{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.fest-jump a:hover{border-color:var(--terra-d);color:var(--terra-d)}
+.fest-subsec{margin-top:52px;padding-top:36px;border-top:1px solid var(--line);text-align:left}
+.fest-subsec h2{font-size:clamp(26px,4vw,34px);margin:0 0 6px}
+.fest-wine-list{list-style:none;margin:18px 0 0;padding:0}
+.fest-wine-list li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.fest-wine-list li:first-child{border-top:0}
+.fest-wine-list .fw-nr{min-width:28px;font-size:16px;color:var(--terra-d);font-weight:600}
+.fest-wine-list strong a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fest-wine-list p{margin:3px 0 0;font-size:14.5px;color:var(--muted)}
+.fest-banner{margin:12px 0 0;padding:10px 14px;background:var(--cream);border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted)}
+.fest-banner a{color:var(--terra-d);text-decoration:none}
+.fest-banner a:hover{text-decoration:underline}
+.fest-back-course{margin:24px 0 0;font-size:15px}
+.fest-back-course a{color:var(--terra-d);font-weight:600;text-decoration:none}
+.fest-back-course a:hover{text-decoration:underline}
+.fest-home-sec{padding:48px 0;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fh-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.fh-head h2{margin:4px 0 6px;font-size:clamp(26px,3.6vw,34px)}
+.fh-head .lead{margin:0;max-width:640px}
+.fh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.fh-card{display:flex;flex-direction:column;gap:6px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.fh-card:hover{transform:translateY(-2px);border-color:var(--terra-d)}
+.fh-kick{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d);font-weight:700}
+.fh-card h3{margin:0;font-size:22px}
+.fh-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.5;flex:1}
+.fh-card .more{font-size:13.5px;font-weight:600;color:var(--terra-d);margin-top:6px}
