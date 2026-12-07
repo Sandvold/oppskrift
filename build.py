@@ -758,8 +758,9 @@ def page_fest():
                     if r and LOCAL.get(r['slug']): nm = LOCAL[r['slug']]; break
             ims.append(nm)
         cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img {img_attrs(nm, 640, depth)} alt="">' if nm else '') + '</span>' for k, nm in enumerate(ims[:7]))
-        cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
-        cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:len(ims)])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
+        small = len(ims) <= 5  # 5 retter: stor + 2x2 små, ingen tomme ruter
+        if not small: cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
+        cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:len(ims)])}</span></span>' if not any(ims) else f'<span class="fest-collage{" fc-n5" if small else ""}">{cells}</span>'
         cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Festmenyer', 'Feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
           'hasPart': [{'@type': 'ItemList', 'name': m['title'][LANG], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/'} for m in F['menus']]}

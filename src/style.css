@@ -316,6 +316,7 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .fest-course.has-pic p.fest-wine{margin-left:0}
 .fest-wine-c{margin:0 0 22px;font-size:15.5px}
 .fest-collage{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:3px;aspect-ratio:5/2;background:var(--cream)}
+.fest-collage.fc-n5{grid-template-columns:repeat(4,1fr)}
 .fc-cell{display:block;overflow:hidden;background:var(--forest)}
 .th-modern-card .fc-cell:empty,.th-modern-card .fc-cell:not(:has(img)){background:#0F1317}
 .fc-big{grid-column:span 2;grid-row:span 2}
