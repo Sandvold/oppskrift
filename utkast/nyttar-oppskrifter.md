@@ -68,34 +68,47 @@
 ---
 
 ## 3. Sopp-consommé med sherry
-*Til 6 (ca. 2 dl hver) · 20 min arbeid + 1 t koking, lages dagen før*
+*Til 6 (ca. 2 dl hver) · 30 min arbeid + 1 t koking, lages dagen før*
 
-- 30 g tørket steinsopp
-- 1,5 l kokende vann
-- 1 løk, 1 gulrot, 300 g sjampinjong (grovhakket)
+**Buljong**
+- 600 g kastanjesjampinjong (brune), kvartet
+- 1 ss nøytral olje + 20 g smør
+- 1 løk, 1 gulrot (grovhakket), 2 fedd hvitløk
 - 3 kvister timian
-- 2 eggehviter + 150 g finhakket sjampinjong (til klaring)
-- 4 cl amontillado-sherry
-- 1 ts soyasaus
+- 1,5 l kaldt vann
+- 1 ts soyasaus (eller 1 ts lys miso for mer dybde)
+
+**Klaring**
+- 2 eggehviter
+- 150 g sjampinjong, finhakket
+
+**Smak og servering**
+- 4 cl sherry (amontillado), se alternativer under
 - Salt
-- Til servering: 2 sjampinjong skåret papirtynt, gressløk
+- 2 sjampinjong skåret papirtynt, gressløk
 
 **Fremgangsmåte**
-1. Bløtlegg steinsoppen i det kokende vannet i 30 minutter. Tilsett løk, gulrot, sjampinjong og timian. Kok forsiktig i 40 minutter og sil.
-2. Klaring: avkjøl buljongen helt. Pisk eggehviter og finhakket sopp sammen og rør ut i den kalde buljongen. Varm opp sakte under omrøring til eggehviten samler seg til et lokk. Ikke rør mer. Let det putre i 20 minutter, og sil forsiktig gjennom klede.
-3. Smak til med sherry, soyasaus og salt. Avkjøl. Varmes opp rett før servering, uten å koke.
-4. Server i varme dype tallerkener med tynne soppskiver og gressløk.
+1. Varm olje og smør i en stor, bred kjele. Stek sjampinjongen hardt i to omganger til den er dyp gyllenbrun og har mistet vannet sitt. Det er her smaken kommer fra. Tilsett løk, gulrot, hvitløk og timian og surr 3–4 minutter.
+2. Hell på kaldt vann, kok opp, skum av og la putre forsiktig i 40 minutter. Sil og avkjøl helt.
+3. Klaring: pisk eggehviter og finhakket sjampinjong sammen og rør ut i den kalde buljongen. Varm opp sakte under omrøring til eggehviten samler seg til et lokk. Ikke rør mer. La putre i 20 minutter og sil forsiktig gjennom klede.
+4. Smak til med sherry, soyasaus og salt. Avkjøl. Varmes opp rett før servering, uten å koke.
+5. Server i varme, dype tallerkener med tynne soppskiver og gressløk.
 
-**Grepet:** Sherry settes til sist, så aromaen ikke koker bort.
+**Alternativ til sherry (til samme mengde):** tørr madeira (sercial) eller tørr vermouth (Noilly Prat). Begge gir den nøtteaktige, litt oksiderte tonen. Uten alkohol: 2 ss hvit druejuice + 1 ts hvitvinseddik.
+
+**Merk:** Uten tørket steinsopp blir consomméen lettere og renere, med mindre skogsmak. Hard steking og soya/miso gir umamien. Vil du ha mer skog, kan du bruke en neve frossen trakt- eller steinsopp i stedet for noe av sjampinjongen.
+
+**Grepet:** Sjampinjongen må brunes skikkelig, ikke bare surres. Sherry settes til sist, så aromaen ikke koker bort.
 
 ---
 
 ## 4. Helstekt ytrefilet av okse
-*Til 6 · ca. 1 time totalt, pluss gratin og sjy dagen før*
+*Til 6 · 2–2½ time i ovnen (lite arbeid), gratin og sjy dagen før*
 
 **Ytrefilet**
-- 1 kg ytrefilet (midtstykke), parert
-- 1 ss flaksalt, 1 ss smør, 1 ss olje, pepper
+- 1 kg ytrefilet (midtstykke, jevn tykkelse), parert
+- 1 ss flaksalt, pepper
+- 1 ss smør + 1 ss olje til sluttsteking
 
 **Rødvinssjy**
 - 4 sjalottløk, finhakket
@@ -118,10 +131,11 @@
 1. Gratin (dagen før): kok potetskivene i fløte, melk, hvitløk, timian, salt og muskat i 5 minutter. Legg i en smurt form. Bak ved 160 °C i ca. 50 minutter til gyllen og mør. Press lett, avkjøl og skjær i 6 firkanter. Varmes opp ved 180 °C i 15 minutter.
 2. Sjy (dagen før): surr sjalottløk i smør, tilsett vin og kok inn til en tredjedel. Tilsett fond og timian og kok inn til ca. 2,5 dl. Sil. Varm opp og monter med kaldt smør rett før servering.
 3. Sjalottløk: kok alle ingrediensene i en panne ca. 15–20 minutter til glasert og mør.
-4. Oksen: ta ut 1 time før, salt og pepre. Brun hele filetene hardt på alle sider i smør og olje, ca. 6–8 minutter. Stek i ovn på 120 °C til 50–52 °C i kjernen (ca. 25–35 minutter, bruk stekutermometer).
-5. Hvil under folie i 15 minutter, til kjernen stiger mot 54–55 °C. Skjær i 6 skiver à 150–170 g.
+4. Oksen, dagen før: salt hele filetstykket (1 ss flaksalt) og la det stå utildekket i kjøleskapet til dagen etter. Det gir saftigere kjøtt og tørr overflate.
+5. Oksen, low and slow: ta ut 1 time før. Sett inn på rist i ovn på 80 °C med stekutermometer. Stek til 49–50 °C i kjernen, ca. 1½–2 timer avhengig av tykkelse. Ta ut og hvil under folie i 15 minutter (kan hvile opptil 30 minutter).
+6. Sluttsteking: rett før servering, brun filetstykket hardt i rykende panne med olje og smør, ca. 1 minutt på hver side. Kjernen stiger til ca. 54–55 °C. Skjær i 6 skiver à 150–170 g.
 
-**Grepet:** Lav ovnstemperatur gir jevnt rosa kjøtt hele veien. Hvilen er like viktig som stekingen.
+**Grepet:** Lav temperatur gir jevnt rosa kjøtt kant til kant, og skorpen kommer til slutt. Stekes den ikke ferdig i ovnen, har du margin: filetene kan hvile lenge uten å bli overstekt.
 
 ---
 
@@ -151,7 +165,8 @@
 **Dagen før / flere dager før**
 - Pannacotta (hele oppskriften)
 - Syltet rødløk
-- Consommé: koke, klare og avkjøle
+- Consommé: brune sjampinjong, koke, klare og avkjøle
+- Ytrefilet: salte og la stå utildekket i kjøleskapet
 - Rødvinssjy
 - Potetgratin: bake, presse og skjære
 
@@ -160,13 +175,14 @@
 - Urtesaus til kamskjellene
 - Glaserte sjalottløk
 - Skjær appelsinbåter, riste pistasj
-- Ta ut oksen 1 time før, kamskjell 15 minutter før
+- Ta ut oksen 1 time før den skal i ovnen, kamskjell 15 minutter før steking
+- Oksen i ovnen på 80 °C ca. 2½ time før servering
 
 **Under middagen**
 - Chips: legge på rett før servering
 - Kamskjell: steke 1 + ½ minutt
 - Consommé: varme opp uten å koke
-- Ytrefilet: steke og ovn (ca. 1 time totalt), hvile 15 minutter. Start mens consommé serveres.
+- Ytrefilet: ut av ovnen og hvile 15 minutter (mens forrettene serveres), sluttsteke 1 + 1 minutt rett før hovedretten
 - Sjy: varme og montere. Gratin: varme ved 180 °C.
 - Pannacotta: snu ut på tallerkener
 
@@ -177,6 +193,6 @@
 **Fisk og skalldyr:** 300 g ørret, 18 kamskjell, 50 g rogn
 **Kjøtt:** 1 kg ytrefilet
 **Meieri:** 6 dl fløte (+ 4 dl til gratin), 3 dl melk, 100 g crème fraîche, ca. 60 g smør
-**Frukt og grønt:** 1 sitron (+ 1), 3 blodappelsiner, rødløk, 16+ sjalottløk, løk, gulrot, 800 g sjampinjong, 1 kg fast potet, hvitløk, flatbladpersille, gressløk, dill, timian
-**Tørrvarer:** Sørlandschips, 30 g tørket steinsopp, 30 g pistasj, kapers, hvitvinseddik, rødvinseddik, 3 gelatinblader, vaniljestang, chilisaus, soyasaus
-**Drikke og fond:** amontillado-sherry (4 cl), 3 dl kraftig rødvin, 3 dl oksefond
+**Frukt og grønt:** 1 sitron (+ 1), 3 blodappelsiner, rødløk, 16+ sjalottløk, løk, gulrot, ca. 900 g kastanjesjampinjong, 1 kg fast potet, hvitløk, flatbladpersille, gressløk, dill, timian
+**Tørrvarer:** Sørlandschips, 30 g pistasj, kapers, hvitvinseddik, rødvinseddik, 3 gelatinblader, vaniljestang, chilisaus, soyasaus
+**Drikke og fond:** amontillado-sherry (4 cl; alternativ madeira eller Noilly Prat), 3 dl kraftig rødvin, 3 dl oksefond
