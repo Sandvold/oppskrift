@@ -89,10 +89,10 @@ CREDIT = {'laks-med': 'Foto: BBC', 'ishavsrye': 'Foto: Food Network'}
 
 RAW = json.load(open(ROOT / 'data/recipes.json'))
 EN = json.load(open(ROOT / 'data/en.json', encoding='utf-8'))
-recipes = []; by_slug = {}; site_order = []; new_first = []
+recipes = []; by_slug = {}; site_order = []; new_first = []; fest_recs = []; listing = []
 def prep(lang):
     """Setter globale data (oppskrifter, SEO, kategorier) for valgt språk."""
-    global LANG, EXTRA, LANGDIR, NAME, recipes, by_slug, site_order, new_first, SEO, CATS, CATMAP
+    global LANG, EXTRA, LANGDIR, NAME, recipes, by_slug, site_order, new_first, fest_recs, listing, SEO, CATS, CATMAP
     LANG = lang; EXTRA = 1 if lang == 'en' else 0; LANGDIR = 'en/' if lang == 'en' else ''
     NAME = 'Recipes' if lang == 'en' else 'Oppskrift'
     CATS = CATS_EN if lang == 'en' else CATS_NB; CATMAP = {c[0]: c for c in CATS}
@@ -114,6 +114,19 @@ def prep(lang):
     by_slug = {r['slug']: r for r in recipes}
     site_order = sorted(recipes, key=lambda r: (r['published'], r['title']))
     new_first = sorted(reversed(recipes), key=lambda r: r['published'], reverse=True)  # nyeste først (ved lik dato: sist lagt til først)
+    # Festretter med egen oppskrift (uten bloggduplikat) vises som kort på forsiden og i kategoriene, med lenke rett til Fest-siden
+    fest_recs = []
+    for _m in _fest_data()['menus']:
+        for _c in _m['courses']:
+            rc = _c.get('recipe')
+            if not rc or _c.get('blog'): continue
+            tg = _c.get('tags', ['festmat']); txt = rc['time']['nb']; mn = fest_minutes(txt)
+            if '+' in txt or not mn: mn = max(mn, 120)
+            fest_recs.append({'slug': f'fest-{_m["id"]}-{_c["id"]}', 'href': f'fest/{_m["id"]}/{_c["id"]}/', 'img_name': _c.get('image'), 'title': _c['name'][lang], 'h1': _c['name'][lang], 'sub': '',
+                              'tags': tg + [t('festmeny', 'feast menu'), _m['title'][lang]], 'cat': classify(tg), 'cats': classify_all(tg, ''),
+                              'flat': [x[lang] for g in rc['groups'] for x in g['items']], 'steps_text': [x[lang] for x in rc['steps']],
+                              'minutes': mn, 'time': rc['time'][lang], 'published': _m.get('published', '2026-11-01'), 'is_fest': True})
+    listing = sorted(new_first + fest_recs, key=lambda r: r['published'], reverse=True)
 
 def prefix(depth): return '../' * depth
 def aprefix(depth): return '../' * (depth + EXTRA)
@@ -308,21 +321,21 @@ def footer(depth):
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>'''
 
 def index_json(depth):
-    data = [{'t': r['title'], 'u': r['slug'] + '.html'} for r in site_order]
+    data = [{'t': r['title'], 'u': r['slug'] + '.html'} for r in site_order] + [{'t': r['title'], 'u': r['href'], 's': r['slug'], 'f': 1} for r in fest_recs]
     return '<script id="recipe-index" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
 def card(r, depth, eager=False, high=False):
-    link = url(r['slug'] + '.html', depth)
+    link = url(r['href'] if r.get('is_fest') else r['slug'] + '.html', depth)
     prev = ', '.join(r['flat'][:3]) + (' …' if len(r['flat']) > 3 else '')
     search = ' '.join([r['title'], ' '.join(r['tags']), ' '.join(CATMAP[x][1] for x in r['cats']), ' '.join(r['flat']), ' '.join(r['steps_text'])]).lower()
-    loc = LOCAL.get(r['slug'])
+    loc = r.get('img_name') if r.get('is_fest') else LOCAL.get(r['slug'])
     if loc:
         im_tag = f'<img {img_attrs(loc, 640, depth, sizes="(max-width:640px) 100vw, 400px", eager=eager, high=high)} alt="{E(r["title"])}" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">'
     else:
         im = img_url(r['image'], 640)
         fl = ' fetchpriority="high"' if high else ('' if eager else ' loading="lazy"')
         im_tag = f'<img src="{E(im)}" alt="{E(r["title"])}"{fl} decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''
-    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-ord="{new_first.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
+    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-ord="{listing.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
   <div class="card-img img-box">{im_tag}<span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="{t('Lagre','Save')} {E(r['title'])} {t('i favoritter','to favorites')}">{fav_svg()}</button>
   <div class="card-body">
@@ -335,10 +348,10 @@ def card(r, depth, eager=False, high=False):
 
 def page_index():
     depth = 0
-    n = len(recipes)
+    n = len(listing)
     pills = ('<button type="button" class="pill active" data-cat="all">' + t('Alle', 'All') + ' <span>%d</span></button>') % n + ''.join(
-        f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in recipes if c[0] in r["cats"])}</span></button>' for c in CATS)
-    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{ROMAN[i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in recipes if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
+        f'<button type="button" class="pill" data-cat="{c[0]}">{E(c[1])} <span>{sum(1 for r in listing if c[0] in r["cats"])}</span></button>' for c in CATS)
+    chapters = ''.join(f'''<a class="chapter" href="{url("kategori/" + c[0] + "/", depth)}"><span class="roman">{ROMAN[i]}</span><h3>{E(c[1])}</h3><p>{E(c[2])}</p><span class="more">{sum(1 for r in listing if c[0] in r["cats"])} {t('oppskrifter','recipes')} →</span></a>''' for i, c in enumerate(CATS))
     fmenus = ''.join(f'<a class="fh-card" href="{url("fest/" + m["id"] + "/", depth)}"><span class="fh-kick">{E(m["kicker"][LANG])}</span><h3 class="serif">{E(m["title"][LANG])}</h3><p>{E(_clip(m["intro"][LANG], 110))}</p><span class="more">{t("7 retter, vin & preppeliste →", "7 courses, wine & prep list →")}</span></a>' for m in _fest_data()['menus'])
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'inLanguage': LANG,
           'description': t('Oppskrifter inspirert av alt mulig, testet og prøvd ut sånn at jeg liker dem.', 'Recipes inspired by all sorts, tested and tweaked until I like them.'), 'author': {'@type': 'Person', 'name': AUTHOR, 'url': SITE + '/'}}
@@ -371,7 +384,7 @@ def page_index():
 <section class="wrap results" id="oppskrifter">
   <div class="results-bar"><p id="counter" aria-live="polite">{t(f'Viser {n} av {n} oppskrifter', f'Showing {n} of {n} recipes')}</p><button type="button" class="link-btn" id="reset" hidden>{t('Nullstill alle filtre','Reset all filters')}</button></div>
   <div class="grid" id="grid">
-{chr(10).join(card(r, depth, eager=(i < 3), high=(i == 0)) for i, r in enumerate(new_first))}
+{chr(10).join(card(r, depth, eager=(i < 3), high=(i == 0)) for i, r in enumerate(listing))}
   </div>
   <div class="empty" id="empty" hidden><h2 class="serif">{t('Ingen oppskrifter funnet','No recipes found')}</h2><p>{t('Prøv å fjerne et filter eller søke på en annen ingrediens.','Try removing a filter or searching for a different ingredient.')}</p><button type="button" class="btn btn-primary" id="empty-reset">{t(f'Vis alle {n} oppskrifter', f'Show all {n} recipes')}</button></div>
   <p class="intro-bottom">{t('Her finner du norske hverdagsoppskrifter på fisk og sjømat, thai og asiatisk mat, taco og meksikansk, pasta og italiensk, samt hjemmebakt brød og dessert. Hver oppskrift har tilberedningstid, mengder du kan skalere og en fremgangsmåte du kan krysse av underveis.','Here you will find everyday recipes for fish and seafood, Thai and Asian food, tacos and Mexican, pasta and Italian, plus homemade bread and dessert. Every recipe has a cooking time, quantities you can scale and a method you can tick off as you go.')}</p>
@@ -394,9 +407,9 @@ def page_index():
 
 def page_category(c):
     depth = 2; slug, name, intro = c
-    items = [r for r in new_first if slug in r['cats']]
+    items = [r for r in listing if slug in r['cats']]
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name + ' – ' + NAME, 'url': f'{SITE}/{LANGDIR}kategori/{slug}/',
-          'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f"{SITE}/{LANGDIR}{r['slug']}.html"} for r in items]}
+          'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f"{SITE}/{LANGDIR}{r['href'] if r.get('is_fest') else r['slug'] + '.html'}"} for r in items]}
     h = head(f"{name} – {t('oppskrifter','recipes')} | {NAME}", f"{intro} {len(items)} {t('oppskrifter','recipes')}.", f'kategori/{slug}/index.html', depth,
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     return h + f'''

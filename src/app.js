@@ -38,9 +38,9 @@
     var list = JSON.parse(idx.textContent);
     if (!list || !list.length) return;
     var grid = $('#grid');
-    if (grid) { var vis = $$('.card:not([hidden])', grid).map(function (c) { return c.dataset.slug; }); if (vis.length) list = list.filter(function (r) { return vis.indexOf(r.u.replace(/\.html$/, '')) > -1; }); }
+    if (grid) { var vis = $$('.card:not([hidden])', grid).map(function (c) { return c.dataset.slug; }); if (vis.length) list = list.filter(function (r) { return vis.indexOf(r.s || r.u.replace(/\.html$/, '')) > -1; }); }
     var pick = list[Math.floor(Math.random() * list.length)];
-    var kb = document.body.classList.contains('kb'); var u = root + (kb ? 'kokebok/' : '') + pick.u; location.href = u;
+    var kb = document.body.classList.contains('kb'); var u = root + (kb && !pick.f ? 'kokebok/' : '') + pick.u; location.href = u;
   });
   // Favoritter-knapp i toppen
   var fn = $('#favNav');

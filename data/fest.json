@@ -1261,7 +1261,11 @@
             "nb": "Champagne blanc de blancs, gjerne brut nature eller extra brut, eller tørr Alsace-muscat",
             "en": "Blanc de blancs Champagne, preferably brut nature or extra brut, or dry Alsace Muscat"
           },
-          "bottle": "Diebolt-Vallois Blanc de Blancs Brut (ca. 450 kr)"
+          "bottle": "Diebolt-Vallois Blanc de Blancs Brut (ca. 450 kr)",
+          "tags": [
+            "festmat",
+            "asiatisk"
+          ]
         },
         {
           "eyebrow": {
@@ -1341,7 +1345,10 @@
             "nb": "Chardonnay, for eksempel Chablis",
             "en": "Chardonnay, for example Chablis"
           },
-          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)",
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "eyebrow": {
@@ -1481,7 +1488,11 @@
             "nb": "Halvtørr riesling (Kabinett feinherb)",
             "en": "Off-dry Riesling (Kabinett feinherb)"
           },
-          "bottle": "Karthäuserhof Bruno Riesling Kabinett Feinherb (ca. 205 kr)"
+          "bottle": "Karthäuserhof Bruno Riesling Kabinett Feinherb (ca. 205 kr)",
+          "tags": [
+            "kjøtt",
+            "festmat"
+          ]
         },
         {
           "eyebrow": {
@@ -1577,7 +1588,10 @@
             "nb": "Sauvignon blanc, for eksempel Sancerre",
             "en": "Sauvignon blanc, for example Sancerre"
           },
-          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)"
+          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)",
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "eyebrow": {
@@ -1685,7 +1699,10 @@
             "nb": "Hvit Jura: chardonnay eller savagnin",
             "en": "White Jura: Chardonnay or Savagnin"
           },
-          "bottle": "Rijckaert Arbois Savagnin (ca. 340 kr)"
+          "bottle": "Rijckaert Arbois Savagnin (ca. 340 kr)",
+          "tags": [
+            "festmat"
+          ]
         },
         {
           "eyebrow": {
@@ -1821,7 +1838,10 @@
             "nb": "Cabernet franc (Saumur-Champigny) eller pinot noir",
             "en": "Cabernet Franc (Saumur-Champigny) or Pinot Noir"
           },
-          "bottle": "Château du Hureau Saumur-Champigny Tuffe (ca. 260 kr)"
+          "bottle": "Château du Hureau Saumur-Champigny Tuffe (ca. 260 kr)",
+          "tags": [
+            "kjøtt"
+          ]
         },
         {
           "eyebrow": {
@@ -1929,7 +1949,10 @@
             "nb": "Merlot og cabernet, rød Bordeaux (Saint-Émilion eller Pomerol)",
             "en": "Merlot and Cabernet, red Bordeaux (Saint-Émilion or Pomerol)"
           },
-          "bottle": "Château Peymouton Saint-Émilion Grand Cru (ca. 380 kr)"
+          "bottle": "Château Peymouton Saint-Émilion Grand Cru (ca. 380 kr)",
+          "tags": [
+            "kjøtt"
+          ]
         }
       ],
       "cover": "m7-lam",
@@ -2202,7 +2225,10 @@
             ]
           },
           "image": "m2-nduja-burrata",
-          "bottle": "Karthäuserhof Bruno Riesling Kabinett Feinherb (ca. 205 kr)"
+          "bottle": "Karthäuserhof Bruno Riesling Kabinett Feinherb (ca. 205 kr)",
+          "tags": [
+            "festmat"
+          ]
         },
         {
           "id": "aspargessuppe",
@@ -2310,7 +2336,10 @@
             ]
           },
           "image": "m2-aspargessuppe",
-          "bottle": "Schloss Gobelsburg Grüner Veltliner (ca. 280 kr)"
+          "bottle": "Schloss Gobelsburg Grüner Veltliner (ca. 280 kr)",
+          "tags": [
+            "grønnsaker"
+          ]
         },
         {
           "id": "artisjokk-geitost",
@@ -2398,7 +2427,10 @@
             ]
           },
           "image": "m2-artisjokk-geitost",
-          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)"
+          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)",
+          "tags": [
+            "grønnsaker"
+          ]
         },
         {
           "id": "yellowtail-gront",
@@ -2518,7 +2550,10 @@
             ]
           },
           "image": "m2-yellowtail-gront",
-          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)",
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "id": "piggvar-soubise",
@@ -2658,7 +2693,10 @@
             ]
           },
           "image": "m2-piggvar-soubise",
-          "bottle": "Louis Latour Pouilly-Fuissé (ca. 495 kr)"
+          "bottle": "Louis Latour Pouilly-Fuissé (ca. 495 kr)",
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "id": "secreto-fiken",
@@ -2762,7 +2800,10 @@
             ]
           },
           "image": "m2-secreto-fiken",
-          "bottle": "Juillot Mercurey 1er Cru Les Champs Martins (ca. 470 kr)"
+          "bottle": "Juillot Mercurey 1er Cru Les Champs Martins (ca. 470 kr)",
+          "tags": [
+            "kjøtt"
+          ]
         },
         {
           "id": "lammecarre",
@@ -2882,7 +2923,10 @@
             ]
           },
           "image": "m2-lammecarre",
-          "bottle": "El Coto Coto de Imaz Rioja Reserva (ca. 200 kr)"
+          "bottle": "El Coto Coto de Imaz Rioja Reserva (ca. 200 kr)",
+          "tags": [
+            "kjøtt"
+          ]
         }
       ],
       "prep": {
@@ -3129,7 +3173,10 @@
             ]
           },
           "image": "m3-kveite-crudo",
-          "bottle": "Diebolt-Vallois Blanc de Blancs Brut (ca. 450 kr)"
+          "bottle": "Diebolt-Vallois Blanc de Blancs Brut (ca. 450 kr)",
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "id": "kveite-sandefjordsmor",
@@ -3249,7 +3296,10 @@
             ]
           },
           "image": "m3-kveite-sandefjordsmor",
-          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)",
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "id": "tomatconsomme",
@@ -3381,7 +3431,10 @@
             ]
           },
           "image": "m3-tomatconsomme",
-          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)"
+          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)",
+          "tags": [
+            "festmat"
+          ]
         },
         {
           "id": "bao-hoyrygg",
@@ -3565,7 +3618,11 @@
             ]
           },
           "image": "m3-bao-hoyrygg",
-          "bottle": "C.H. Berres Erdener Treppchen Riesling Spätlese (ca. 345 kr)"
+          "bottle": "C.H. Berres Erdener Treppchen Riesling Spätlese (ca. 345 kr)",
+          "tags": [
+            "kjøtt",
+            "asiatisk"
+          ]
         },
         {
           "id": "mont-dor",
@@ -3665,7 +3722,11 @@
             ]
           },
           "image": "m3-mont-dor",
-          "bottle": "Rijckaert Arbois Savagnin (ca. 340 kr)"
+          "bottle": "Rijckaert Arbois Savagnin (ca. 340 kr)",
+          "tags": [
+            "festmat",
+            "ost"
+          ]
         },
         {
           "id": "entrecote-kamskjell",
@@ -3789,7 +3850,10 @@
             ]
           },
           "image": "m3-entrecote-kamskjell",
-          "bottle": "Produttori del Barbaresco Barbaresco (ca. 430 kr)"
+          "bottle": "Produttori del Barbaresco Barbaresco (ca. 430 kr)",
+          "tags": [
+            "kjøtt"
+          ]
         },
         {
           "id": "ost",
@@ -3877,7 +3941,11 @@
             ]
           },
           "image": "m3-ost",
-          "bottle": "Kopke 10 YO Tawny Port (ca. 375 kr)"
+          "bottle": "Kopke 10 YO Tawny Port (ca. 375 kr)",
+          "tags": [
+            "festmat",
+            "ost"
+          ]
         }
       ],
       "prep": {
@@ -4136,7 +4204,10 @@
                 "en": "Just before serving: place chips on the plate, add a dollop of crème fraîche, a slice of fish, a dot of chili sauce and roe. Finish with chives."
               }
             ]
-          }
+          },
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "id": "kamskjell-urtesaus",
@@ -4280,7 +4351,10 @@
                 "en": "Serve on the herb sauce with the pickled onion on top."
               }
             ]
-          }
+          },
+          "tags": [
+            "fisk"
+          ]
         },
         {
           "id": "sopp-consomme",
@@ -4424,7 +4498,10 @@
                 "en": "Serve in warm, deep bowls with thin mushroom slices and chives."
               }
             ]
-          }
+          },
+          "tags": [
+            "festmat"
+          ]
         },
         {
           "id": "ytrefilet",
@@ -4604,7 +4681,10 @@
                 "en": "Just before serving: sear the tenderloin hard in a smoking pan with oil and butter, about 1 minute per side. The centre rises to about 54–55 °C. Cut into 6 slices of 150–170 g."
               }
             ]
-          }
+          },
+          "tags": [
+            "kjøtt"
+          ]
         },
         {
           "id": "pannacotta-blodappelsin",
@@ -4708,7 +4788,10 @@
                 "en": "Dip the moulds briefly in hot water and turn out onto plates. Top with orange, a little juice and pistachio."
               }
             ]
-          }
+          },
+          "tags": [
+            "dessert"
+          ]
         }
       ],
       "prep": {
