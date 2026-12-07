@@ -379,7 +379,7 @@ def page_index():
 </section>
 <section class="fest-home-sec">
   <div class="wrap">
-    <div class="fh-head"><div><span class="eyebrow">{t('Fest & middagsselskap','Feast & dinner parties')}</span><h2 class="serif">{t('Ferdige 7-retters festmenyer med vin og preppeliste','Complete 7-course dinner party menus with wine & prep lists')}</h2><p class="lead">{t("Planlegger du nyttårsaften, bursdag, 17. mai eller middagsselskap? Her er ferdige 7-retters menyer der det meste lages dagen før.","Planning New Year's Eve or a dinner party? Complete seven-course menus where most of the work is done the day before.")}</p></div><a class="btn btn-outline" href="{url('fest/', depth)}">{t('Se alle festmenyer →','See all feast menus →')}</a></div>
+    <div class="fh-head"><div><span class="eyebrow">{t('Fest & middagsselskap','Feast & dinner parties')}</span><h2 class="serif">{t('Ferdige festmenyer med vin og preppeliste','Complete dinner party menus with wine & prep lists')}</h2><p class="lead">{t("Planlegger du nyttårsaften, bursdag, 17. mai eller middagsselskap? Her er ferdige 7-retters menyer der det meste lages dagen før.","Planning New Year's Eve or a dinner party? Complete seven-course menus where most of the work is done the day before.")}</p></div><a class="btn btn-outline" href="{url('fest/', depth)}">{t('Se alle festmenyer →','See all feast menus →')}</a></div>
     <div class="fh-grid">{fmenus}</div>
   </div>
 </section>
@@ -694,6 +694,10 @@ FEST_SEO = {
         'nb': ('Gourmet festmeny – 7 retter du forbereder på forhånd', 'Moderne 7-retters festmeny til middagsselskap: oppskrifter, vinmeny og detaljert preppeliste så du kan sitte ved bordet med gjestene.'),
         'en': ('Modern 7-course tasting menu with wine & prep list', 'Modern seven-course tasting menu for dinner parties with recipes, wine pairings and a make-ahead prep list.'),
     },
+    'nyttar': {
+        'nb': ('Nyttårsmeny – 5 retter med vin og preppeliste', 'Nyttårsmeny med fem retter: gravd ørret på chips, stekte kamskjell, soppconsommé, helstekt ytrefilet og pannacotta, med vintype til hver rett og preppeliste.'),
+        'en': ('New Year\'s Eve menu – 5 courses with wine & prep list', 'Five-course New Year\'s Eve menu: cured trout on chips, seared scallops, mushroom consommé, whole roast beef tenderloin and panna cotta, with wine styles and a make-ahead prep list.'),
+    },
     'var': {
         'nb': ('Vårmeny og 17. mai-meny – 7 retter med vin og preppeliste', 'Frisk 7-retters vårmeny til 17. mai og vårens middagsselskaper: oppskrifter, vinmeny til hver rett og preppeliste for dagen før.'),
         'en': ('Spring dinner party menu – 7 courses with wine & prep list', 'Fresh seven-course spring dinner party menu with recipes, wine pairings for each dish and a make-ahead prep list.'),
@@ -755,18 +759,18 @@ def page_fest():
             ims.append(nm)
         cells = ''.join(f'<span class="fc-cell{" fc-big" if k == 0 else ""}">' + (f'<img {img_attrs(nm, 640, depth)} alt="">' if nm else '') + '</span>' for k, nm in enumerate(ims[:7]))
         cells += '<span class="fc-cell"></span>' * max(0, 7 - len(ims[:7]))
-        cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:7])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
+        cover = f'<span class="fest-cover"><span class="serif">{" · ".join(ROMAN[:len(ims)])}</span></span>' if not any(ims) else f'<span class="fest-collage">{cells}</span>'
         cards += f'<a class="fest-card th-{m.get("theme","tapas")}-card" href="{url("fest/" + m["id"] + "/", depth)}">{cover}<span class="fest-card-body"><span class="fest-kicker-d">{E(m["kicker"][LANG])}</span><span class="fest-card-t serif">{E(m["title"][LANG])}</span></span></a>'
-    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('7-retters festmenyer', 'Seven-course feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Festmenyer', 'Feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
           'hasPart': [{'@type': 'ItemList', 'name': m['title'][LANG], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/'} for m in F['menus']]}
-    h = head(t('Festmeny til middagsselskap – 7-retters med vin | ', 'Dinner party menus – 7-course menus with wine | ') + NAME,
+    h = head(t('Festmeny til middagsselskap – 5- og 7-retters med vin | ', 'Dinner party menus – 5- and 7-course menus with wine | ') + NAME,
              t('Ferdige 7-retters festmenyer til nyttårsaften, 17. mai og middagsselskap: oppskrifter, vinmeny og preppeliste for dagen før.', 'Complete seven-course dinner party menus for New Year\'s Eve, celebrations and spring: recipes, wine pairings and make-ahead prep lists.'),
              'fest/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
 <main>
-  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike 7-retters menyer', 'Different seven-course menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten. Menyene kan gjennomføres mens du selv sitter til bords, for det meste gjøres i forkant, og hver meny har en preppeliste.', 'Complete seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook. The menus can be run while you are seated at the table yourself: most of the work is done ahead, and every menu has a prep list.')}</p></div></div>
+  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike festmenyer', 'Different feast menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten. Menyene kan gjennomføres mens du selv sitter til bords, for det meste gjøres i forkant, og hver meny har en preppeliste.', 'Complete seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook. The menus can be run while you are seated at the table yourself: most of the work is done ahead, and every menu has a prep list.')}</p></div></div>
   <div class="wrap fest-wrap fest-wide"><div class="fest-cards">{cards}</div></div>
 </main>
 {footer(depth)}
@@ -790,7 +794,7 @@ def page_fest_menu(m):
         nr = ROMAN[i-1] if th == 'tapas' else f'{i:02d}'
         items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{nr}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
-    jump_links = [f'<a href="#meny">{t("Meny (7 retter)", "Menu (7 courses)")}</a>']
+    jump_links = [f'<a href="#meny">{t(f"Meny ({len(m['courses'])} retter)", f"Menu ({len(m['courses'])} courses)")}</a>']
     wines = [(ROMAN[i-1] if th == 'tapas' else f'{i:02d}', c['name'][LANG], c['wine'][LANG], f'fest/{m["id"]}/{c["id"]}/' if c.get('recipe') else None) for i, c in enumerate(m['courses'], 1) if c.get('wine')]
     wine_sec = ''
     if wines:
@@ -799,7 +803,7 @@ def page_fest_menu(m):
         for nr, nm, w, u_ in wines:
             lbl = f'<a href="{url(u_, depth)}">{E(nm)}</a>' if u_ else E(nm)
             wrows += f'<li><span class="fw-nr serif">{nr}</span><div><strong>{lbl}</strong><p>{E(w)}</p></div></li>'
-        wine_sec = f'<section id="vinmeny" class="fest-subsec"><h2 class="serif">{t("Vinmeny til kvelden", "Wine pairings for the evening")}</h2><p class="prep-sub">{t("Samlet oversikt over vintypene til alle syv rettene.", "Complete overview of wine styles for all seven courses.")}</p><ol class="fest-wine-list">{wrows}</ol></section>'
+        wine_sec = f'<section id="vinmeny" class="fest-subsec"><h2 class="serif">{t("Vinmeny til kvelden", "Wine pairings for the evening")}</h2><p class="prep-sub">{t("Samlet oversikt over vintypene til alle rettene.", "Complete overview of wine styles for all the courses.")}</p><ol class="fest-wine-list">{wrows}</ol></section>'
     prep = ''
     if m.get('prep'):
         jump_links.append(f'<a href="#preppeliste">{t("Preppeliste (lag på forhånd)", "Prep list (make ahead)")}</a>')
@@ -820,14 +824,14 @@ def page_fest_menu(m):
         else:
             rs_ = [by_slug[l['slug']] for l in c['links'] if l['slug'] in by_slug]; u_ = f'{SITE}/{LANGDIR}{rs_[0]["slug"]}.html' if rs_ else None
         il.append({'@type': 'ListItem', 'position': i, 'name': c['name'][LANG], **({'url': u_} if u_ else {})})
-    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': t(f'{m["title"][LANG]}: 7-retters festmeny', f'{m["title"][LANG]}: seven-course feast menu'), 'description': m['intro'][LANG], 'numberOfItems': len(il), 'itemListElement': il}
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': t(f'{m["title"][LANG]}: {len(m["courses"])}-retters festmeny', f'{m["title"][LANG]}: {len(m["courses"])}-course feast menu'), 'description': m['intro'][LANG], 'numberOfItems': len(il), 'itemListElement': il}
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': t('Fest', 'Feast'), 'item': f'{SITE}/{LANGDIR}fest/'},
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][LANG]}]}
     mimg = next((fest_abs(c['image'], 1200) for c in m['courses'] if c.get('image')), None)
     fseo = FEST_SEO.get(m['id'], {}).get(LANG)
-    mt = (fseo[0] + ' | ' + NAME) if fseo else (t(f'{m["title"][LANG]} – 7-retters festmeny | ', f'{m["title"][LANG]} – 7-course feast menu | ') + NAME)
-    md = fseo[1] if fseo else (t('7-retters festmeny: ', 'Seven-course feast menu: ') + fest_short(names, 95) + t('. Oppskrifter og vin til hver rett.', '. Recipes and wine for each dish.'))
+    mt = (fseo[0] + ' | ' + NAME) if fseo else (t(f'{m["title"][LANG]} – {len(m["courses"])}-retters festmeny | ', f'{m["title"][LANG]} – {len(m["courses"])}-course feast menu | ') + NAME)
+    md = fseo[1] if fseo else (t(f'{len(m["courses"])}-retters festmeny: ', f'{len(m["courses"])}-course feast menu: ') + fest_short(names, 95) + t('. Oppskrifter og vin til hver rett.', '. Recipes and wine for each dish.'))
     h = head(mt, md,
              f'fest/{m["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=mimg)
     return h + f'''
@@ -908,7 +912,7 @@ def page_fest_course(m, c):
     </section>
   </div>
   {rating_box(fslug)}
-  <p class="fest-back-course no-print"><a href="{url('fest/' + m['id'] + '/', depth)}">← {t(f'Tilbake til hele menyen «{m["title"][L_]}» (7 retter, vinmeny og preppeliste)', f'Back to the full «{m["title"][L_]}» menu (7 courses, wine pairings & prep list)')}</a></p>
+  <p class="fest-back-course no-print"><a href="{url('fest/' + m['id'] + '/', depth)}">← {t(f'Tilbake til hele menyen «{m["title"][L_]}» (vinmeny og preppeliste)', f'Back to the full «{m["title"][L_]}» menu (wine pairings & prep list)')}</a></p>
   {ad_slot('ad_slot_bottom')}
   </article>
 </main>

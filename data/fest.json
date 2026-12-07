@@ -3970,6 +3970,200 @@
           }
         ]
       }
+    },
+    {
+      "id": "nyttar",
+      "theme": "hav",
+      "title": {
+        "nb": "Nyttår",
+        "en": "New Year"
+      },
+      "kicker": {
+        "nb": "Fem retter",
+        "en": "Five courses"
+      },
+      "date": {
+        "nb": "Nyttårsaften",
+        "en": "New Year’s Eve"
+      },
+      "intro": {
+        "nb": "Gravd ørret på chips og stekte kamskjell, en klar soppconsommé og helstekt ytrefilet av okse, avsluttet med vaniljepannacotta og blodappelsin.",
+        "en": "Cured trout on chips and seared scallops, a clear mushroom consommé and whole roast beef tenderloin, finished with vanilla panna cotta and blood orange."
+      },
+      "courses": [
+        {
+          "id": "gravd-orret-chips",
+          "eyebrow": {
+            "nb": "Til å starte",
+            "en": "To start"
+          },
+          "name": {
+            "nb": "Gravd ørret på Sørlandschips",
+            "en": "Cured trout on kettle chips"
+          },
+          "desc": {
+            "nb": "Raskt gravd ørret (eller laks) på sprø Sørlandschips med crème fraîche, litt chilisaus og rogn. Fisk og crème fraîche legges på rett før servering, og rognen helt til slutt så chipsen holder seg sprø.",
+            "en": "Lightly cured trout (or salmon) on crisp kettle-cooked chips with crème fraîche, a little chili sauce and roe. The fish and crème fraîche go on just before serving and the roe last of all, so the chips stay crisp."
+          },
+          "wine": {
+            "nb": "Champagne, gjerne blanc de blancs",
+            "en": "Champagne, preferably blanc de blancs"
+          },
+          "links": []
+        },
+        {
+          "id": "kamskjell-urtesaus",
+          "eyebrow": {
+            "nb": "Skalldyr",
+            "en": "Shellfish"
+          },
+          "name": {
+            "nb": "Stekte kamskjell med urtesaus",
+            "en": "Seared scallops with herb sauce"
+          },
+          "desc": {
+            "nb": "Godt tørkede kamskjell, saltet rett før steking og stekt hardt i ett minutt per side i brunet smør. Urtesaus av persille, gressløk, kapers, sitron og olivenolje, og papirtynn syltet rødløk i små tråder.",
+            "en": "Well-dried scallops, salted just before searing and cooked hard for one minute per side in brown butter. Herb sauce of parsley, chives, capers, lemon and olive oil, and paper-thin pickled red onion."
+          },
+          "wine": {
+            "nb": "Chardonnay, for eksempel Chablis eller Saint-Aubin",
+            "en": "Chardonnay, for example Chablis or Saint-Aubin"
+          },
+          "links": []
+        },
+        {
+          "id": "sopp-consomme",
+          "eyebrow": {
+            "nb": "Mellomrett",
+            "en": "Soup course"
+          },
+          "name": {
+            "nb": "Sopp-consommé med sherry",
+            "en": "Mushroom consommé with sherry"
+          },
+          "desc": {
+            "nb": "Klar og umamirik consommé av tørket steinsopp og sherry. En ren pause som bryter smør- og fløtepreget før hovedretten.",
+            "en": "A clear, umami-rich consommé of dried porcini and sherry. A clean pause that breaks the butter and cream before the main course."
+          },
+          "wine": {
+            "nb": "Amontillado-sherry, eller en moden Chardonnay",
+            "en": "Amontillado sherry, or a mature Chardonnay"
+          },
+          "links": []
+        },
+        {
+          "id": "ytrefilet",
+          "eyebrow": {
+            "nb": "Hovedrett",
+            "en": "Main course"
+          },
+          "name": {
+            "nb": "Helstekt ytrefilet av okse",
+            "en": "Whole roast beef tenderloin"
+          },
+          "desc": {
+            "nb": "Helstekt ytrefilet, tatt ut ved 50–52 °C og hvilt opp mot 54–55 °C. Smørmontert rødvinssjy, potetgratin med hvitløk og timian og glaserte sjalottløk.",
+            "en": "Whole roast beef tenderloin, taken out at 50–52 °C and rested up to 54–55 °C. Butter-mounted red wine jus, potato gratin with garlic and thyme, and glazed shallots."
+          },
+          "wine": {
+            "nb": "Moden rødvin: Bordeaux eller Pinot Noir fra Burgund",
+            "en": "Mature red: Bordeaux or Pinot Noir from Burgundy"
+          },
+          "links": []
+        },
+        {
+          "id": "pannacotta-blodappelsin",
+          "eyebrow": {
+            "nb": "Dessert",
+            "en": "Dessert"
+          },
+          "name": {
+            "nb": "Vaniljepannacotta med blodappelsin",
+            "en": "Vanilla panna cotta with blood orange"
+          },
+          "desc": {
+            "nb": "Lett og skjelvende pannacotta med friske blodappelsinfileter og ristet pistasj.",
+            "en": "Light, softly set panna cotta with fresh blood orange segments and toasted pistachio."
+          },
+          "wine": {
+            "nb": "Moscato d’Asti, eller en lett søt hvitvin",
+            "en": "Moscato d’Asti, or a lightly sweet white wine"
+          },
+          "links": []
+        }
+      ],
+      "prep": {
+        "days": [
+          {
+            "c": {
+              "nb": "Pannacotta",
+              "en": "Panna cotta"
+            },
+            "nb": "Lag pannacottaen (ca. 2 gelatinblader per 5 dl væske) og sett den kaldt.",
+            "en": "Make the panna cotta (about 2 gelatine leaves per 500 ml liquid) and chill it."
+          },
+          {
+            "c": {
+              "nb": "Stekte kamskjell",
+              "en": "Seared scallops"
+            },
+            "nb": "Lag den syltede rødløken.",
+            "en": "Make the pickled red onion."
+          },
+          {
+            "c": {
+              "nb": "Sopp-consommé",
+              "en": "Mushroom consommé"
+            },
+            "nb": "Lag consommeen på tørket steinsopp og sherry.",
+            "en": "Make the consommé of dried porcini and sherry."
+          },
+          {
+            "c": {
+              "nb": "Helstekt ytrefilet",
+              "en": "Whole roast beef tenderloin"
+            },
+            "nb": "Lag rødvinssjyen og potetgratinen.",
+            "en": "Make the red wine jus and the potato gratin."
+          }
+        ],
+        "before": [
+          {
+            "c": {
+              "nb": "Stekte kamskjell",
+              "en": "Seared scallops"
+            },
+            "nb": "Lag urtesausen (persille, gressløk, kapers, sitron og olivenolje) så den holder fargen.",
+            "en": "Make the herb sauce (parsley, chives, capers, lemon and olive oil) so it keeps its colour."
+          }
+        ],
+        "during": [
+          {
+            "c": {
+              "nb": "Gravd ørret på Sørlandschips",
+              "en": "Cured trout on kettle chips"
+            },
+            "nb": "Legg fisk og crème fraîche på chipsen per gjest rett før servering, og topp med rogn helt til slutt.",
+            "en": "Put the fish and crème fraîche on the chips for each guest just before serving, and finish with the roe."
+          },
+          {
+            "c": {
+              "nb": "Stekte kamskjell",
+              "en": "Seared scallops"
+            },
+            "nb": "Tørk kamskjellene godt, salt rett før steking og stek hardt i ett minutt per side i brunet smør.",
+            "en": "Dry the scallops well, salt just before searing and cook hard for one minute per side in brown butter."
+          },
+          {
+            "c": {
+              "nb": "Helstekt ytrefilet",
+              "en": "Whole roast beef tenderloin"
+            },
+            "nb": "Ta filetene ut ved 50–52 °C og hvil dem opp mot 54–55 °C, omtrent like lenge som steketiden. Smørmonter sjyen rett før servering.",
+            "en": "Take the tenderloin out at 50–52 °C and rest it up to 54–55 °C, about as long as the cooking time. Mount the jus with butter just before serving."
+          }
+        ]
+      }
     }
   ]
 }
