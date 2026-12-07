@@ -172,17 +172,31 @@ def fetch_gsc(token):
     ]
     queries.sort(key=lambda x: (-x['clicks'], -x['impressions']))
 
+    pq_raw = gsc_query(token, site_url, s_str, e_str, ['page', 'query'], row_limit=200)
+    pq_map = {}
+    for r in pq_raw:
+        pg = r['keys'][0].replace('https://oppskrift.sandvold.as', '') or '/'
+        pq_map.setdefault(pg, []).append({
+            'q': r['keys'][1],
+            'clicks': int(r['clicks']),
+            'impressions': int(r['impressions']),
+            'pos': round(r['position'], 1),
+        })
+    for lst in pq_map.values():
+        lst.sort(key=lambda x: (-x['clicks'], -x['impressions']))
+
     pages_raw = gsc_query(token, site_url, s_str, e_str, ['page'], row_limit=25)
-    pages = [
-        {
-            'page': r['keys'][0].replace('https://oppskrift.sandvold.as', '') or '/',
+    pages = []
+    for r in pages_raw:
+        pg = r['keys'][0].replace('https://oppskrift.sandvold.as', '') or '/'
+        pages.append({
+            'page': pg,
             'clicks': int(r['clicks']),
             'impressions': int(r['impressions']),
             'ctr': round(r['ctr'] * 100, 1),
             'pos': round(r['position'], 1),
-        }
-        for r in pages_raw
-    ]
+            'queries': pq_map.get(pg, [])[:5],
+        })
     pages.sort(key=lambda x: (-x['clicks'], -x['impressions']))
 
     return {

@@ -1107,7 +1107,9 @@ def page_stats():
           return '<tr><td>'+esc(r.query)+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+String(r.ctr).replace('.',',')+'%</td><td>'+posBadge(r.pos)+'</td></tr>';
         }}).join(''):'<tr><td colspan="5">Ingen søkeord ennå</td></tr>';
         document.getElementById('gscPages').innerHTML=(sc.pages||[]).length?sc.pages.map(function(r){{
-          return '<tr><td><a href="'+esc(r.page)+'">'+esc(r.page)+'</a></td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+posBadge(r.pos)+'</td></tr>';
+          var qs=(r.queries||[]).map(function(q){{return esc(q.q)+' ('+q.impressions+')';}}).join(', ');
+          var sub='<div class="muted" style="font-size:12px;margin-top:2px">'+(qs||'Skjult av Google (få søk)')+'</div>';
+          return '<tr><td><a href="'+esc(r.page)+'">'+esc(r.page)+'</a>'+sub+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+posBadge(r.pos)+'</td></tr>';
         }}).join(''):'<tr><td colspan="4">Ingen sider ennå</td></tr>';
       }}
     }}).catch(function(){{}});
