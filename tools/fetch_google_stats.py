@@ -115,6 +115,28 @@ def fetch_ga4_period(token, prop_id, days):
     keep = {'save_recipe', 'share_recipe', 'rate_recipe'}
     events = [{'event': d[0], 'count': int(float(m[0]))} for d, m in events_raw if d[0] in keep]
 
+    # Handlinger (favoritt/deling/stjerner) per side
+    ev_page_raw = ga4_report(token, prop_id, days, ['eventCount'], ['eventName', 'pagePath'], limit=200, order_metric='eventCount')
+    events_by_page = [{'event': d[0], 'path': d[1], 'count': int(float(m[0]))} for d, m in ev_page_raw if d[0] in keep][:40]
+
+    # Pinterest: besøk per landingsside (én pin per oppskrift og språk)
+    pin = []
+    try:
+        url = f'https://analyticsdata.googleapis.com/v1beta/properties/{prop_id}:runReport'
+        body = {
+            'dateRanges': [{'startDate': f'{days}daysAgo', 'endDate': 'today'}],
+            'dimensions': [{'name': 'landingPage'}],
+            'metrics': [{'name': 'sessions'}, {'name': 'totalUsers'}, {'name': 'averageSessionDuration'}],
+            'dimensionFilter': {'filter': {'fieldName': 'sessionSource', 'stringFilter': {'matchType': 'CONTAINS', 'value': 'pin'}}},
+            'orderBys': [{'metric': {'metricName': 'sessions'}, 'desc': True}],
+            'limit': 25,
+        }
+        for row in api_post(url, token, body).get('rows', []):
+            pin.append({'path': row['dimensionValues'][0]['value'], 'sessions': int(float(row['metricValues'][0]['value'])),
+                        'users': int(float(row['metricValues'][1]['value'])), 'avg_sec': round(float(row['metricValues'][2]['value']), 1)})
+    except Exception as exc:
+        print('Pinterest-landingssider feilet:', exc)
+
     return {
         'summary': summary,
         'by_day': by_day,
@@ -123,6 +145,8 @@ def fetch_ga4_period(token, prop_id, days):
         'devices': devices,
         'pages': pages,
         'events': events,
+        'events_by_page': events_by_page,
+        'pinterest': pin,
     }
 
 
