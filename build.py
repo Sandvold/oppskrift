@@ -379,7 +379,7 @@ def page_index():
 </section>
 <section class="fest-home-sec">
   <div class="wrap">
-    <div class="fh-head"><div><span class="eyebrow">{t('Fest & middagsselskap','Feast & dinner parties')}</span><h2 class="serif">{t('Ferdige 7-retters festmenyer med vin og preppeliste','Complete 7-course dinner party menus with wine & prep lists')}</h2><p class="lead">{t('Planlegger du nyttårsaften, bursdag, 17. mai eller middagsselskap? Her er ferdige 7-retters menyer der det meste lages dagen før.','Planning New Year\'s Eve or a dinner party? Complete seven-course menus where most of the work is done the day before.')}</p></div><a class="btn btn-outline" href="{url('fest/', depth)}">{t('Se alle festmenyer →','See all feast menus →')}</a></div>
+    <div class="fh-head"><div><span class="eyebrow">{t('Fest & middagsselskap','Feast & dinner parties')}</span><h2 class="serif">{t('Ferdige 7-retters festmenyer med vin og preppeliste','Complete 7-course dinner party menus with wine & prep lists')}</h2><p class="lead">{t("Planlegger du nyttårsaften, bursdag, 17. mai eller middagsselskap? Her er ferdige 7-retters menyer der det meste lages dagen før.","Planning New Year's Eve or a dinner party? Complete seven-course menus where most of the work is done the day before.")}</p></div><a class="btn btn-outline" href="{url('fest/', depth)}">{t('Se alle festmenyer →','See all feast menus →')}</a></div>
     <div class="fh-grid">{fmenus}</div>
   </div>
 </section>
