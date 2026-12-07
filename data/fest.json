@@ -4011,7 +4011,101 @@
           },
           "links": [],
           "bottle": "Diebolt-Vallois Blanc de Blancs Brut",
-          "image": "nyttar-gravd-orret-chips"
+          "image": "nyttar-gravd-orret-chips",
+          "recipe": {
+            "serves": {
+              "nb": "6 personer (3 biter hver)",
+              "en": "Serves 6 (3 pieces each)"
+            },
+            "time": {
+              "nb": "20 min + 2 t graving",
+              "en": "20 min + 2 h curing"
+            },
+            "note": {
+              "nb": "Bruk ørret eller laks av sashimikvalitet. Chipsen legges på rett før servering så den holder seg sprø, og både fisk og crème fraîche skal være iskald.",
+              "en": "Use sashimi-grade trout or salmon. The chips go on just before serving so they stay crisp, and both the fish and the crème fraîche should be ice cold."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Gravd ørret",
+                  "en": "Cured trout"
+                },
+                "items": [
+                  {
+                    "nb": "300 g ørretfilet, skinnfri",
+                    "en": "300 g trout fillet, skinless"
+                  },
+                  {
+                    "nb": "15 g salt",
+                    "en": "15 g salt"
+                  },
+                  {
+                    "nb": "10 g sukker",
+                    "en": "10 g sugar"
+                  },
+                  {
+                    "nb": "1 sitron, revet skall",
+                    "en": "1 lemon, zest"
+                  },
+                  {
+                    "nb": "1 ts knuste pepperkorn",
+                    "en": "1 tsp crushed peppercorns"
+                  },
+                  {
+                    "nb": "1 ss hakket dill",
+                    "en": "1 tbsp chopped dill"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "1 pose Sørlandschips (store, hele)",
+                    "en": "1 bag kettle chips (large, whole)"
+                  },
+                  {
+                    "nb": "100 g crème fraîche",
+                    "en": "100 g crème fraîche"
+                  },
+                  {
+                    "nb": "1 ss sweet and sour chilisaus",
+                    "en": "1 tbsp sweet and sour chili sauce"
+                  },
+                  {
+                    "nb": "50 g rogn (sik, løyrom eller forellrogn)",
+                    "en": "50 g roe (whitefish, bleak or trout)"
+                  },
+                  {
+                    "nb": "Gressløk",
+                    "en": "Chives"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Bland salt, sukker, sitronskall, pepper og dill. Gni inn i fisken, pakk i plast og la ligge kaldt i 2 timer.",
+                "en": "Mix salt, sugar, lemon zest, pepper and dill. Rub into the fish, wrap in plastic and keep cold for 2 hours."
+              },
+              {
+                "nb": "Skyll kort, tørk godt og skjær i 18 tynne skiver på skrå.",
+                "en": "Rinse briefly, dry well and cut into 18 thin slices on the diagonal."
+              },
+              {
+                "nb": "Rør crème fraîche glatt med litt salt. Ha chilisausen i en liten skål.",
+                "en": "Stir the crème fraîche smooth with a little salt. Put the chili sauce in a small bowl."
+              },
+              {
+                "nb": "Rett før servering: legg chips på tallerkenen, en klatt crème fraîche, en skive fisk, en dott chilisaus og rogn. Topp med gressløk.",
+                "en": "Just before serving: place chips on the plate, add a dollop of crème fraîche, a slice of fish, a dot of chili sauce and roe. Finish with chives."
+              }
+            ]
+          }
         },
         {
           "id": "kamskjell-urtesaus",
@@ -4033,7 +4127,129 @@
           },
           "links": [],
           "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey",
-          "image": "nyttar-kamskjell-urtesaus"
+          "image": "nyttar-kamskjell-urtesaus",
+          "recipe": {
+            "serves": {
+              "nb": "6 personer (3 kamskjell hver)",
+              "en": "Serves 6 (3 scallops each)"
+            },
+            "time": {
+              "nb": "30 min",
+              "en": "30 min"
+            },
+            "note": {
+              "nb": "Tørre kamskjell og en rykende varm panne gir skorpe. Fuktighet gir koking i stedet for steking. Rødløken og urtesausen kan lages i forveien.",
+              "en": "Dry scallops and a smoking hot pan give a crust. Moisture gives steaming instead of searing. The onion and herb sauce can be made ahead."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Syltet rødløk",
+                  "en": "Pickled red onion"
+                },
+                "items": [
+                  {
+                    "nb": "1 rødløk, skåret papirtynt",
+                    "en": "1 red onion, sliced paper thin"
+                  },
+                  {
+                    "nb": "1 dl hvitvinseddik",
+                    "en": "100 ml white wine vinegar"
+                  },
+                  {
+                    "nb": "1 dl vann",
+                    "en": "100 ml water"
+                  },
+                  {
+                    "nb": "2 ss sukker",
+                    "en": "2 tbsp sugar"
+                  },
+                  {
+                    "nb": "½ ts salt",
+                    "en": "½ tsp salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Urtesaus",
+                  "en": "Herb sauce"
+                },
+                "items": [
+                  {
+                    "nb": "1 stor neve flatbladpersille",
+                    "en": "1 large handful flat-leaf parsley"
+                  },
+                  {
+                    "nb": "1 stor neve gressløk",
+                    "en": "1 large handful chives"
+                  },
+                  {
+                    "nb": "2 ss kapers",
+                    "en": "2 tbsp capers"
+                  },
+                  {
+                    "nb": "1 sitron, skall og 2 ss saft",
+                    "en": "1 lemon, zest and 2 tbsp juice"
+                  },
+                  {
+                    "nb": "1 dl olivenolje",
+                    "en": "100 ml olive oil"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Kamskjell",
+                  "en": "Scallops"
+                },
+                "items": [
+                  {
+                    "nb": "18 kamskjell uten rogn",
+                    "en": "18 scallops without roe"
+                  },
+                  {
+                    "nb": "1 ss nøytral olje",
+                    "en": "1 tbsp neutral oil"
+                  },
+                  {
+                    "nb": "30 g smør",
+                    "en": "30 g butter"
+                  },
+                  {
+                    "nb": "Flaksalt",
+                    "en": "Flaky salt"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Rødløk: kok opp eddik, vann, sukker og salt. Hell over løken og la stå minst 1 time. Holder en uke i kjøleskap.",
+                "en": "Onion: bring vinegar, water, sugar and salt to the boil. Pour over the onion and leave for at least 1 hour. Keeps a week in the fridge."
+              },
+              {
+                "nb": "Urtesaus: hakk urtene og kapers fint og bland med sitronskall, sitronsaft og olje. Smak til med salt.",
+                "en": "Herb sauce: chop the herbs and capers finely and mix with lemon zest, lemon juice and oil. Season with salt."
+              },
+              {
+                "nb": "Kamskjell: tørk dem veldig godt og ta dem ut av kjøleskapet 15 minutter før. Salt rett før steking.",
+                "en": "Scallops: dry them very well and take them out of the fridge 15 minutes before. Salt just before searing."
+              },
+              {
+                "nb": "Varm en panne til den nesten røyker, med oljen. Stek kamskjellene ca. 1 minutt uten å røre til de har dyp gyllen skorpe. Vend, tilsett smør og stek 30 sekunder til mens du øser smør over.",
+                "en": "Heat a pan with the oil until nearly smoking. Sear the scallops about 1 minute without moving until deep golden. Turn, add the butter and cook 30 seconds more, spooning butter over."
+              },
+              {
+                "nb": "Server på urtesausen med rødløk på toppen.",
+                "en": "Serve on the herb sauce with the pickled onion on top."
+              }
+            ]
+          }
         },
         {
           "id": "sopp-consomme",
@@ -4046,8 +4262,8 @@
             "en": "Mushroom consommé with sherry"
           },
           "desc": {
-            "nb": "Klar og umamirik consommé av tørket steinsopp og sherry. En ren pause som bryter smør- og fløtepreget før hovedretten.",
-            "en": "A clear, umami-rich consommé of dried porcini and sherry. A clean pause that breaks the butter and cream before the main course."
+            "nb": "Klar og umamirik consommé av brunet sopp og sherry. En ren pause som bryter smør- og fløtepreget før hovedretten.",
+            "en": "A clear, umami-rich consommé of deeply browned mushrooms and sherry. A clean pause that breaks the butter and cream before the main course."
           },
           "wine": {
             "nb": "Amontillado-sherry, eller en moden Chardonnay",
@@ -4055,7 +4271,129 @@
           },
           "links": [],
           "bottle": "Louis Latour Pouilly-Fuissé",
-          "image": "nyttar-sopp-consomme"
+          "image": "nyttar-sopp-consomme",
+          "recipe": {
+            "serves": {
+              "nb": "6 personer (ca. 2 dl hver)",
+              "en": "Serves 6 (about 200 ml each)"
+            },
+            "time": {
+              "nb": "30 min + 1 t koking",
+              "en": "30 min + 1 h simmering"
+            },
+            "note": {
+              "nb": "Lages dagen før. Sjampinjongen må brunes skikkelig, ikke bare surres, for det er der smaken kommer fra. Uten tørket steinsopp blir den lettere og renere. Sherry settes til sist så aromaen ikke koker bort.",
+              "en": "Make it the day before. The mushrooms must be properly browned, not just sweated, because that is where the flavour comes from. Without dried porcini it is lighter and cleaner. Add the sherry last so the aroma does not cook away."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Buljong",
+                  "en": "Broth"
+                },
+                "items": [
+                  {
+                    "nb": "600 g kastanjesjampinjong, kvartet",
+                    "en": "600 g chestnut mushrooms, quartered"
+                  },
+                  {
+                    "nb": "1 ss nøytral olje",
+                    "en": "1 tbsp neutral oil"
+                  },
+                  {
+                    "nb": "20 g smør",
+                    "en": "20 g butter"
+                  },
+                  {
+                    "nb": "1 løk, grovhakket",
+                    "en": "1 onion, roughly chopped"
+                  },
+                  {
+                    "nb": "1 gulrot, grovhakket",
+                    "en": "1 carrot, roughly chopped"
+                  },
+                  {
+                    "nb": "2 fedd hvitløk",
+                    "en": "2 garlic cloves"
+                  },
+                  {
+                    "nb": "3 kvister timian",
+                    "en": "3 sprigs thyme"
+                  },
+                  {
+                    "nb": "1,5 l kaldt vann",
+                    "en": "1.5 l cold water"
+                  },
+                  {
+                    "nb": "1 ts soyasaus",
+                    "en": "1 tsp soy sauce"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Klaring",
+                  "en": "Clarifying"
+                },
+                "items": [
+                  {
+                    "nb": "2 eggehviter",
+                    "en": "2 egg whites"
+                  },
+                  {
+                    "nb": "150 g sjampinjong, finhakket",
+                    "en": "150 g mushrooms, finely chopped"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Smak og servering",
+                  "en": "Flavour and serving"
+                },
+                "items": [
+                  {
+                    "nb": "4 cl amontillado-sherry (eller tørr madeira eller Noilly Prat)",
+                    "en": "40 ml amontillado sherry (or dry madeira or Noilly Prat)"
+                  },
+                  {
+                    "nb": "Salt",
+                    "en": "Salt"
+                  },
+                  {
+                    "nb": "2 sjampinjong, skåret papirtynt",
+                    "en": "2 mushrooms, sliced paper thin"
+                  },
+                  {
+                    "nb": "Gressløk",
+                    "en": "Chives"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Varm olje og smør i en stor, bred kjele. Stek sjampinjongen hardt i to omganger til den er dyp gyllenbrun og har mistet vannet. Tilsett løk, gulrot, hvitløk og timian og surr 3–4 minutter.",
+                "en": "Heat oil and butter in a large, wide pot. Fry the mushrooms hard in two batches until deep golden and dry. Add onion, carrot, garlic and thyme and sweat 3–4 minutes."
+              },
+              {
+                "nb": "Hell på kaldt vann, kok opp, skum av og la putre forsiktig i 40 minutter. Sil og avkjøl helt.",
+                "en": "Add the cold water, bring to the boil, skim and simmer gently for 40 minutes. Strain and cool completely."
+              },
+              {
+                "nb": "Klaring: pisk eggehviter og finhakket sjampinjong sammen og rør ut i den kalde buljongen. Varm opp sakte under omrøring til eggehviten samler seg til et lokk. Ikke rør mer. La putre i 20 minutter og sil forsiktig gjennom klede.",
+                "en": "Clarifying: whisk the egg whites and chopped mushrooms together and stir into the cold broth. Heat slowly, stirring, until the whites gather into a raft. Stop stirring. Simmer 20 minutes and strain gently through a cloth."
+              },
+              {
+                "nb": "Smak til med sherry, soyasaus og salt. Avkjøl. Varm opp rett før servering uten å koke. Uten alkohol: 2 ss hvit druejuice og 1 ts hvitvinseddik.",
+                "en": "Season with sherry, soy sauce and salt. Chill. Reheat just before serving without boiling. Without alcohol: 2 tbsp white grape juice and 1 tsp white wine vinegar."
+              },
+              {
+                "nb": "Server i varme, dype tallerkener med tynne soppskiver og gressløk.",
+                "en": "Serve in warm, deep bowls with thin mushroom slices and chives."
+              }
+            ]
+          }
         },
         {
           "id": "ytrefilet",
@@ -4068,8 +4406,8 @@
             "en": "Whole roast beef tenderloin"
           },
           "desc": {
-            "nb": "Helstekt ytrefilet, tatt ut ved 50–52 °C og hvilt opp mot 54–55 °C. Smørmontert rødvinssjy, potetgratin med hvitløk og timian og glaserte sjalottløk.",
-            "en": "Whole roast beef tenderloin, taken out at 50–52 °C and rested up to 54–55 °C. Butter-mounted red wine jus, potato gratin with garlic and thyme, and glazed shallots."
+            "nb": "Helstekt ytrefilet, langtidsstekt ved lav temperatur og brunet hardt til slutt, med 54–55 °C i kjernen. Smørmontert rødvinssjy, potetgratin med hvitløk og timian og glaserte sjalottløk.",
+            "en": "Whole beef tenderloin, slow-roasted at low temperature and seared hard at the end, 54–55 °C in the centre. Butter-mounted red wine jus, potato gratin with garlic and thyme, and glazed shallots."
           },
           "wine": {
             "nb": "Moden rødvin: Bordeaux eller Pinot Noir fra Burgund",
@@ -4077,7 +4415,165 @@
           },
           "links": [],
           "bottle": "Produttori del Barbaresco Barbaresco",
-          "image": "nyttar-ytrefilet"
+          "image": "nyttar-ytrefilet",
+          "recipe": {
+            "serves": {
+              "nb": "6 personer",
+              "en": "Serves 6"
+            },
+            "time": {
+              "nb": "2–2½ t i ovnen + sjy og gratin dagen før",
+              "en": "2–2½ h in the oven + jus and gratin the day before"
+            },
+            "note": {
+              "nb": "Lav temperatur gir jevnt rosa kjøtt kant til kant, og skorpen kommer til slutt. Salt dagen før. Filetstykket kan hvile lenge uten å bli overstekt.",
+              "en": "Low temperature gives even pink meat edge to edge, and the crust comes at the end. Salt the day before. The tenderloin can rest a long time without overcooking."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Ytrefilet",
+                  "en": "Beef tenderloin"
+                },
+                "items": [
+                  {
+                    "nb": "1 kg ytrefilet (midtstykke), parert",
+                    "en": "1 kg beef tenderloin (centre cut), trimmed"
+                  },
+                  {
+                    "nb": "1 ss flaksalt",
+                    "en": "1 tbsp flaky salt"
+                  },
+                  {
+                    "nb": "1 ss smør",
+                    "en": "1 tbsp butter"
+                  },
+                  {
+                    "nb": "1 ss olje",
+                    "en": "1 tbsp oil"
+                  },
+                  {
+                    "nb": "Pepper",
+                    "en": "Pepper"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Rødvinssjy",
+                  "en": "Red wine jus"
+                },
+                "items": [
+                  {
+                    "nb": "4 sjalottløk, finhakket",
+                    "en": "4 shallots, finely chopped"
+                  },
+                  {
+                    "nb": "3 dl kraftig rødvin",
+                    "en": "300 ml full-bodied red wine"
+                  },
+                  {
+                    "nb": "3 dl oksefond",
+                    "en": "300 ml beef stock"
+                  },
+                  {
+                    "nb": "1 kvist timian",
+                    "en": "1 sprig thyme"
+                  },
+                  {
+                    "nb": "30 g kaldt smør",
+                    "en": "30 g cold butter"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Potetgratin",
+                  "en": "Potato gratin"
+                },
+                "items": [
+                  {
+                    "nb": "1 kg fast potet, i 2 mm skiver",
+                    "en": "1 kg waxy potatoes, sliced 2 mm"
+                  },
+                  {
+                    "nb": "4 dl fløte",
+                    "en": "400 ml cream"
+                  },
+                  {
+                    "nb": "1 dl melk",
+                    "en": "100 ml milk"
+                  },
+                  {
+                    "nb": "2 fedd hvitløk, finhakket",
+                    "en": "2 garlic cloves, finely chopped"
+                  },
+                  {
+                    "nb": "3 kvister timian",
+                    "en": "3 sprigs thyme"
+                  },
+                  {
+                    "nb": "Salt og muskat",
+                    "en": "Salt and nutmeg"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Glaserte sjalottløk",
+                  "en": "Glazed shallots"
+                },
+                "items": [
+                  {
+                    "nb": "12 små sjalottløk, skrellet",
+                    "en": "12 small shallots, peeled"
+                  },
+                  {
+                    "nb": "20 g smør",
+                    "en": "20 g butter"
+                  },
+                  {
+                    "nb": "1 ss sukker",
+                    "en": "1 tbsp sugar"
+                  },
+                  {
+                    "nb": "1 ss rødvinseddik",
+                    "en": "1 tbsp red wine vinegar"
+                  },
+                  {
+                    "nb": "1 dl vann",
+                    "en": "100 ml water"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Dagen før, gratin: kok potetskivene i fløte, melk, hvitløk, timian, salt og muskat i 5 minutter. Legg i smurt form og bak ved 160 °C i ca. 50 minutter til gyllen og mør. Press lett, avkjøl og skjær i 6 firkanter. Varmes ved 180 °C i 15 minutter.",
+                "en": "The day before, gratin: simmer the potato slices in cream, milk, garlic, thyme, salt and nutmeg for 5 minutes. Put in a buttered dish and bake at 160 °C for about 50 minutes until golden and tender. Press lightly, cool and cut into 6 squares. Reheat at 180 °C for 15 minutes."
+              },
+              {
+                "nb": "Dagen før, sjy: surr sjalottløk i smør, tilsett vin og kok inn til en tredjedel. Tilsett fond og timian og kok inn til ca. 2,5 dl. Sil. Varm opp og monter med kaldt smør rett før servering.",
+                "en": "The day before, jus: sweat the shallots in butter, add the wine and reduce to a third. Add stock and thyme and reduce to about 250 ml. Strain. Reheat and mount with cold butter just before serving."
+              },
+              {
+                "nb": "Dagen før, oksen: salt hele filetstykket og la det stå utildekket i kjøleskapet til dagen etter.",
+                "en": "The day before, beef: salt the whole tenderloin and leave it uncovered in the fridge until the next day."
+              },
+              {
+                "nb": "Sjalottløk: kok alle ingrediensene i en panne i ca. 15–20 minutter til glasert og mør.",
+                "en": "Shallots: cook all ingredients in a pan for about 15–20 minutes until glazed and tender."
+              },
+              {
+                "nb": "Ta oksen ut 1 time før. Sett den på rist i ovn på 80 °C med stekutermometer og stek til 49–50 °C i kjernen, ca. 1½–2 timer. Hvil under folie i 15 minutter (opptil 30 går fint).",
+                "en": "Take the beef out 1 hour before. Put it on a rack in an 80 °C oven with a probe thermometer and cook to 49–50 °C in the centre, about 1½–2 hours. Rest under foil for 15 minutes (up to 30 is fine)."
+              },
+              {
+                "nb": "Rett før servering: brun filetstykket hardt i rykende panne med olje og smør, ca. 1 minutt på hver side. Kjernen stiger til ca. 54–55 °C. Skjær i 6 skiver à 150–170 g.",
+                "en": "Just before serving: sear the tenderloin hard in a smoking pan with oil and butter, about 1 minute per side. The centre rises to about 54–55 °C. Cut into 6 slices of 150–170 g."
+              }
+            ]
+          }
         },
         {
           "id": "pannacotta-blodappelsin",
@@ -4099,18 +4595,100 @@
           },
           "links": [],
           "bottle": "G.D. Vajra Moscato d'Asti",
-          "image": "nyttar-pannacotta-blodappelsin"
+          "image": "nyttar-pannacotta-blodappelsin",
+          "recipe": {
+            "serves": {
+              "nb": "6 personer (former à 100 ml)",
+              "en": "Serves 6 (100 ml moulds)"
+            },
+            "time": {
+              "nb": "20 min + minst 6 t kjøling",
+              "en": "20 min + at least 6 h chilling"
+            },
+            "note": {
+              "nb": "Gelatinen skal bare løses opp, ikke koke, så pannacottaen blir myk og ikke gummiaktig. Lages dagen før. Bruk 2 gelatinblader per 5 dl væske.",
+              "en": "The gelatine should only dissolve, not boil, so the panna cotta stays soft and not rubbery. Make it the day before. Use 2 gelatine leaves per 500 ml liquid."
+            },
+            "groups": [
+              {
+                "name": {
+                  "nb": "Pannacotta",
+                  "en": "Panna cotta"
+                },
+                "items": [
+                  {
+                    "nb": "4 dl fløte",
+                    "en": "400 ml cream"
+                  },
+                  {
+                    "nb": "2 dl helmelk",
+                    "en": "200 ml whole milk"
+                  },
+                  {
+                    "nb": "60 g sukker",
+                    "en": "60 g sugar"
+                  },
+                  {
+                    "nb": "1 vaniljestang, frøene",
+                    "en": "1 vanilla pod, seeds"
+                  },
+                  {
+                    "nb": "2½ gelatinblader, bløtlagt i kaldt vann",
+                    "en": "2½ gelatine leaves, soaked in cold water"
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "nb": "Til servering",
+                  "en": "To serve"
+                },
+                "items": [
+                  {
+                    "nb": "3 blodappelsiner",
+                    "en": "3 blood oranges"
+                  },
+                  {
+                    "nb": "30 g pistasjnøtter, ristet og hakket",
+                    "en": "30 g pistachios, toasted and chopped"
+                  },
+                  {
+                    "nb": "1 ts honning (valgfritt)",
+                    "en": "1 tsp honey (optional)"
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "nb": "Varm fløte, melk, sukker og vaniljefrø til rett under kokepunktet. Ta av varmen. Klem vannet ut av gelatinen og rør den inn til den er oppløst.",
+                "en": "Heat cream, milk, sugar and vanilla seeds to just below boiling. Take off the heat. Squeeze the water from the gelatine and stir it in until dissolved."
+              },
+              {
+                "nb": "Fordel i lett oljede former, avkjøl og sett kaldt i minst 6 timer, helst natten over.",
+                "en": "Divide among lightly oiled moulds, cool and chill for at least 6 hours, ideally overnight."
+              },
+              {
+                "nb": "Skjær ut appelsinbåter uten hinner. Legg dem i skål med saften de gir fra seg (og honning om du vil).",
+                "en": "Cut out orange segments without membranes. Put them in a bowl with the juice they release (and honey if you like)."
+              },
+              {
+                "nb": "Dypp formene kort i varmt vann og snu ut på tallerkener. Topp med appelsin, litt saft og pistasj.",
+                "en": "Dip the moulds briefly in hot water and turn out onto plates. Top with orange, a little juice and pistachio."
+              }
+            ]
+          }
         }
       ],
       "prep": {
         "days": [
           {
             "c": {
-              "nb": "Pannacotta",
-              "en": "Panna cotta"
+              "nb": "Vaniljepannacotta",
+              "en": "Vanilla panna cotta"
             },
-            "nb": "Lag pannacottaen (ca. 2 gelatinblader per 5 dl væske) og sett den kaldt.",
-            "en": "Make the panna cotta (about 2 gelatine leaves per 500 ml liquid) and chill it."
+            "nb": "Lag pannacottaen (2 gelatinblader per 5 dl væske) og sett den kaldt.",
+            "en": "Make the panna cotta (2 gelatine leaves per 500 ml liquid) and chill it."
           },
           {
             "c": {
@@ -4125,26 +4703,50 @@
               "nb": "Sopp-consommé",
               "en": "Mushroom consommé"
             },
-            "nb": "Lag consommeen på tørket steinsopp og sherry.",
-            "en": "Make the consommé of dried porcini and sherry."
+            "nb": "Brun sjampinjongen, kok buljongen, klar den og avkjøl.",
+            "en": "Brown the mushrooms, simmer the broth, clarify it and chill."
           },
           {
             "c": {
               "nb": "Helstekt ytrefilet",
               "en": "Whole roast beef tenderloin"
             },
-            "nb": "Lag rødvinssjyen og potetgratinen.",
-            "en": "Make the red wine jus and the potato gratin."
+            "nb": "Lag rødvinssjyen og potetgratinen (bak, press og skjær i firkanter). Salt filetstykket og la det stå utildekket i kjøleskapet.",
+            "en": "Make the red wine jus and the potato gratin (bake, press and cut into squares). Salt the tenderloin and leave it uncovered in the fridge."
           }
         ],
         "before": [
           {
             "c": {
+              "nb": "Gravd ørret på Sørlandschips",
+              "en": "Cured trout on kettle chips"
+            },
+            "nb": "Gni fisken inn med salt, sukker og krydder 2 timer før. Skyll, tørk og skjær i tynne skiver.",
+            "en": "Rub the fish with salt, sugar and seasoning 2 hours ahead. Rinse, dry and cut into thin slices."
+          },
+          {
+            "c": {
               "nb": "Stekte kamskjell",
               "en": "Seared scallops"
             },
-            "nb": "Lag urtesausen (persille, gressløk, kapers, sitron og olivenolje) så den holder fargen.",
-            "en": "Make the herb sauce (parsley, chives, capers, lemon and olive oil) so it keeps its colour."
+            "nb": "Lag urtesausen (persille, gressløk, kapers, sitron og olivenolje). Ta kamskjellene ut av kjøleskapet 15 minutter før steking.",
+            "en": "Make the herb sauce (parsley, chives, capers, lemon and olive oil). Take the scallops out of the fridge 15 minutes before searing."
+          },
+          {
+            "c": {
+              "nb": "Helstekt ytrefilet",
+              "en": "Whole roast beef tenderloin"
+            },
+            "nb": "Ta oksen ut 1 time før den skal i ovnen. Sett den i ovnen på 80 °C ca. 2½ time før servering. Kok de glaserte sjalottløkene.",
+            "en": "Take the beef out 1 hour before it goes in the oven. Put it in an 80 °C oven about 2½ hours before serving. Cook the glazed shallots."
+          },
+          {
+            "c": {
+              "nb": "Vaniljepannacotta",
+              "en": "Vanilla panna cotta"
+            },
+            "nb": "Skjær ut appelsinbåter og rist pistasjen.",
+            "en": "Cut out the orange segments and toast the pistachios."
           }
         ],
         "during": [
@@ -4153,24 +4755,40 @@
               "nb": "Gravd ørret på Sørlandschips",
               "en": "Cured trout on kettle chips"
             },
-            "nb": "Legg fisk og crème fraîche på chipsen per gjest rett før servering, og topp med rogn helt til slutt.",
-            "en": "Put the fish and crème fraîche on the chips for each guest just before serving, and finish with the roe."
+            "nb": "Legg fisk og crème fraîche på chipsen per gjest rett før servering, og topp med rogn og chilisaus helt til slutt.",
+            "en": "Put the fish and crème fraîche on the chips for each guest just before serving, and finish with roe and chili sauce."
           },
           {
             "c": {
               "nb": "Stekte kamskjell",
               "en": "Seared scallops"
             },
-            "nb": "Tørk kamskjellene godt, salt rett før steking og stek hardt i ett minutt per side i brunet smør.",
-            "en": "Dry the scallops well, salt just before searing and cook hard for one minute per side in brown butter."
+            "nb": "Tørk kamskjellene godt, salt rett før steking og stek hardt i ca. 1 minutt per side i brunet smør.",
+            "en": "Dry the scallops well, salt just before searing and cook hard for about 1 minute per side in brown butter."
+          },
+          {
+            "c": {
+              "nb": "Sopp-consommé",
+              "en": "Mushroom consommé"
+            },
+            "nb": "Varm consomméen uten å koke og server med tynne soppskiver.",
+            "en": "Reheat the consommé without boiling and serve with thin mushroom slices."
           },
           {
             "c": {
               "nb": "Helstekt ytrefilet",
               "en": "Whole roast beef tenderloin"
             },
-            "nb": "Ta filetene ut ved 50–52 °C og hvil dem opp mot 54–55 °C, omtrent like lenge som steketiden. Smørmonter sjyen rett før servering.",
-            "en": "Take the tenderloin out at 50–52 °C and rest it up to 54–55 °C, about as long as the cooking time. Mount the jus with butter just before serving."
+            "nb": "Ta oksen ut og hvil den under folie mens forrettene serveres. Brun den ca. 1 minutt per side rett før hovedretten. Varm sjy og gratin.",
+            "en": "Take the beef out and rest it under foil while the starters are served. Sear it about 1 minute per side just before the main course. Reheat the jus and gratin."
+          },
+          {
+            "c": {
+              "nb": "Vaniljepannacotta",
+              "en": "Vanilla panna cotta"
+            },
+            "nb": "Snu pannacottaen ut på tallerkener og topp med appelsin og pistasj.",
+            "en": "Turn the panna cotta out onto plates and top with orange and pistachio."
           }
         ]
       },
