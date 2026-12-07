@@ -799,6 +799,12 @@ def page_fest_menu(m):
     # Flaskeforslag vises bare i 6 måneder etter bottles_checked (pris/årgang/lager går ut på dato)
     try: show_bottles = (datetime.date.today() - datetime.date.fromisoformat(m.get('bottles_checked', '1970-01-01'))).days <= 183
     except ValueError: show_bottles = False
+    bottle_note = ''
+    if show_bottles:
+        _d = datetime.date.fromisoformat(m['bottles_checked'])
+        _mn = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'][_d.month-1]
+        _me = ['January','February','March','April','May','June','July','August','September','October','November','December'][_d.month-1]
+        bottle_note = f' {t(f"Flaskeforslag fra Vinmonopolet, sjekket {_mn} {_d.year}. Pris og lager kan ha endret seg.", f"Bottle suggestions from Vinmonopolet, checked {_me} {_d.year}. Price and availability may have changed.")}'
     wines = [(ROMAN[i-1] if th == 'tapas' else f'{i:02d}', c['name'][LANG], c['wine'][LANG] + (f' · {t("Flaskeforslag", "Bottle suggestion")}: {c["bottle"]}' if show_bottles and c.get('bottle') else ''), f'fest/{m["id"]}/{c["id"]}/' if c.get('recipe') else None) for i, c in enumerate(m['courses'], 1) if c.get('wine')]
     wine_sec = ''
     if wines:
@@ -807,7 +813,7 @@ def page_fest_menu(m):
         for nr, nm, w, u_ in wines:
             lbl = f'<a href="{url(u_, depth)}">{E(nm)}</a>' if u_ else E(nm)
             wrows += f'<li><span class="fw-nr serif">{nr}</span><div><strong>{lbl}</strong><p>{E(w)}</p></div></li>'
-        wine_sec = f'<section id="vinmeny" class="fest-subsec"><h2 class="serif">{t("Vinmeny til kvelden", "Wine pairings for the evening")}</h2><p class="prep-sub">{t("Samlet oversikt over vintypene til alle rettene.", "Complete overview of wine styles for all the courses.")}</p><ol class="fest-wine-list">{wrows}</ol></section>'
+        wine_sec = f'<section id="vinmeny" class="fest-subsec"><h2 class="serif">{t("Vinmeny til kvelden", "Wine pairings for the evening")}</h2><p class="prep-sub">{t("Samlet oversikt over vintypene til alle rettene.", "Complete overview of wine styles for all the courses.")}{bottle_note}</p><ol class="fest-wine-list">{wrows}</ol></section>'
     prep = ''
     if m.get('prep'):
         jump_links.append(f'<a href="#preppeliste">{t("Preppeliste (lag på forhånd)", "Prep list (make ahead)")}</a>')
