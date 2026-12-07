@@ -4010,7 +4010,8 @@
             "en": "Champagne, preferably blanc de blancs"
           },
           "links": [],
-          "bottle": "Diebolt-Vallois Blanc de Blancs Brut"
+          "bottle": "Diebolt-Vallois Blanc de Blancs Brut",
+          "image": "nyttar-gravd-orret-chips"
         },
         {
           "id": "kamskjell-urtesaus",
@@ -4031,7 +4032,8 @@
             "en": "Chardonnay, for example Chablis or Saint-Aubin"
           },
           "links": [],
-          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey"
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey",
+          "image": "nyttar-kamskjell-urtesaus"
         },
         {
           "id": "sopp-consomme",
@@ -4052,7 +4054,8 @@
             "en": "Amontillado sherry, or a mature Chardonnay"
           },
           "links": [],
-          "bottle": "Louis Latour Pouilly-Fuissé"
+          "bottle": "Louis Latour Pouilly-Fuissé",
+          "image": "nyttar-sopp-consomme"
         },
         {
           "id": "ytrefilet",
@@ -4073,7 +4076,8 @@
             "en": "Mature red: Bordeaux or Pinot Noir from Burgundy"
           },
           "links": [],
-          "bottle": "Produttori del Barbaresco Barbaresco"
+          "bottle": "Produttori del Barbaresco Barbaresco",
+          "image": "nyttar-ytrefilet"
         },
         {
           "id": "pannacotta-blodappelsin",
@@ -4094,7 +4098,8 @@
             "en": "Moscato d’Asti, or a lightly sweet white wine"
           },
           "links": [],
-          "bottle": "G.D. Vajra Moscato d'Asti"
+          "bottle": "G.D. Vajra Moscato d'Asti",
+          "image": "nyttar-pannacotta-blodappelsin"
         }
       ],
       "prep": {
@@ -4169,7 +4174,8 @@
           }
         ]
       },
-      "bottles_checked": "2026-12-07"
+      "bottles_checked": "2026-12-07",
+      "published": "2026-12-07"
     }
   ]
 }

@@ -479,7 +479,7 @@ def page_recipe(r):
     fest_banner = ''
     if _fm:
         mid, mtitle, _ = _fm[0]
-        fest_banner = f'<p class="fest-banner no-print">{t("Del av 7-retters festmeny:", "Part of a 7-course feast menu:")} <a href="{url("fest/" + mid + "/", depth)}"><strong>{E(mtitle)}</strong> – {t("se alle rettene, vinmeny og preppeliste →", "see all courses, wine pairings & prep list →")}</a></p>'
+        fest_banner = f'<p class="fest-banner no-print">{t("Del av festmeny:", "Part of a feast menu:")} <a href="{url("fest/" + mid + "/", depth)}"><strong>{E(mtitle)}</strong> – {t("se alle rettene, vinmeny og preppeliste →", "see all courses, wine pairings & prep list →")}</a></p>'
     return h + f'''
 <body class="page-recipe" data-slug="{E(r['slug'])}">
 {header(depth)}
@@ -764,13 +764,13 @@ def page_fest():
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Festmenyer', 'Feast menus'), 'url': f'{SITE}/{LANGDIR}fest/',
           'hasPart': [{'@type': 'ItemList', 'name': m['title'][LANG], 'url': f'{SITE}/{LANGDIR}fest/{m["id"]}/'} for m in F['menus']]}
     h = head(t('Festmeny til middagsselskap – 5- og 7-retters med vin | ', 'Dinner party menus – 5- and 7-course menus with wine | ') + NAME,
-             t('Ferdige 7-retters festmenyer til nyttårsaften, 17. mai og middagsselskap: oppskrifter, vinmeny og preppeliste for dagen før.', 'Complete seven-course dinner party menus for New Year\'s Eve, celebrations and spring: recipes, wine pairings and make-ahead prep lists.'),
+             t('Ferdige festmenyer til nyttårsaften, 17. mai og middagsselskap: oppskrifter, vinmeny og preppeliste for dagen før.', 'Complete dinner party menus for New Year\'s Eve, celebrations and spring: recipes, wine pairings and make-ahead prep lists.'),
              'fest/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n' + FEST_FONT + FEST_FONT_VAR + FEST_FONT_HAV)
     return h + f'''
 <body class="kb">
 {header(depth, 'fest')}
 <main>
-  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike festmenyer', 'Different feast menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten. Menyene kan gjennomføres mens du selv sitter til bords, for det meste gjøres i forkant, og hver meny har en preppeliste.', 'Complete seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook. The menus can be run while you are seated at the table yourself: most of the work is done ahead, and every menu has a prep list.')}</p></div></div>
+  <div class="fest-hero fest-hero-s"><div class="wrap"><span class="fest-kicker">{t('Fest', 'Feast')}</span><h1 class="serif">{t('Ulike festmenyer', 'Different feast menus')}</h1><span class="fest-orn" aria-hidden="true"></span><p>{t('Komplette festmenyer med fem til syv retter til middagsselskap. Hver rett har oppskrift og forslag til vintype, og du kan skalere mengdene og bruke kokkemodus mens du lager maten. Menyene kan gjennomføres mens du selv sitter til bords, for det meste gjøres i forkant, og hver meny har en preppeliste.', 'Complete five- to seven-course feast menus for dinner parties. Every dish has a recipe and a suggested wine style, and you can scale the quantities and use cook mode while you cook. The menus can be run while you are seated at the table yourself: most of the work is done ahead, and every menu has a prep list.')}</p></div></div>
   <div class="wrap fest-wrap fest-wide"><div class="fest-cards">{cards}</div></div>
 </main>
 {footer(depth)}
