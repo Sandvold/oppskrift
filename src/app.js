@@ -2,6 +2,8 @@
   'use strict';
   var KEY = 'oppskrift_favs_v1';
   var root = document.documentElement.dataset.root || './';
+  // Gamle Blogger-parametere (?m=1 / ?m=0) fjernes fra adressen
+  try { if (/[?&]m=[01](&|$)/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])m=[01]&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
   var EN = document.documentElement.lang === 'en';
   function L(nb, en) { return EN ? en : nb; }
   // Språkvalg: lagres og overstyrer automatisk videresending

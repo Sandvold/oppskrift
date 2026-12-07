@@ -1322,6 +1322,11 @@ if not PREVIEW:
         return f'<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>Flyttet</title><meta name="robots" content="noindex"><link rel="canonical" href="{full}"><meta http-equiv="refresh" content="0; url={full}"></head><body><p>Siden har flyttet: <a href="{full}">{full}</a></p><script>location.replace({json.dumps(full)})</script></body></html>'
     for t, v in labels.items(): write(f'search/label/{t}.html', redirect_page(f'/kategori/{max(v, key=v.get)}/'))
     write('search/label.html', redirect_page('/'))
+    # Gamle Blogger-arkivsider (/ÅÅÅÅ/ og /ÅÅÅÅ/MM/) -> forsiden, og /search/label/ uten navn
+    write('search/label/index.html', redirect_page('/'))
+    for _y in range(2015, 2022):
+        write(f'{_y}/index.html', redirect_page('/'))
+        for _m in range(1, 13): write(f'{_y}/{_m:02d}/index.html', redirect_page('/'))
     write('.htaccess', f'''# Genereres av build.py
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
