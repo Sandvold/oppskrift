@@ -696,26 +696,33 @@ def _recipe_html(rc):
 
 FEST_SEO = {
     'elegant-tapas': {
-        'nb': ('Tapasmeny til selskap – 7 retter med vin (Elegant tapas)', 'Komplett 7-retters tapasmeny til middagsselskap og nyttårsaften: sashimi, crudo, dorade, secreto, côte de bœuf, vinmeny og preppeliste.'),
+        'nb': ('Tapasmeny til selskap – 7 retter med vin', 'Komplett 7-retters tapasmeny til middagsselskap og nyttårsaften: sashimi, crudo, dorade, secreto, côte de bœuf, vinmeny og preppeliste.'),
         'en': ('Tapas dinner party menu – 7 courses with wine', 'Complete seven-course tapas dinner party menu with recipes, wine pairings for every course and a make-ahead prep list.'),
     },
     'hav-og-storfe': {
-        'nb': ('Høstmeny og festmeny – 7 retter med vin (Hav og storfe)', '7-retters høstmeny og festmeny til middagsselskap: sjømat og storfe med oppskrifter, vinmeny og preppeliste du kan lage dagen før.'),
-        'en': ('Autumn feast menu – 7 courses with wine (Sea & beef)', 'Seven-course autumn dinner party menu with seafood and beef: recipes, wine pairings and a make-ahead prep list.'),
+        'nb': ('Høstmeny – 7 retter med vin og preppeliste', '7-retters høstmeny og festmeny til middagsselskap: sjømat og storfe med oppskrifter, vinmeny og preppeliste du kan lage dagen før.'),
+        'en': ('Autumn feast menu – 7 courses with wine', 'Seven-course autumn dinner party menu with seafood and beef: recipes, wine pairings and a make-ahead prep list.'),
     },
     'moderne-kjokken': {
-        'nb': ('Gourmet festmeny – 7 retter du forbereder på forhånd', 'Moderne 7-retters festmeny til middagsselskap: oppskrifter, vinmeny og detaljert preppeliste så du kan sitte ved bordet med gjestene.'),
-        'en': ('Modern 7-course tasting menu with wine & prep list', 'Modern seven-course tasting menu for dinner parties with recipes, wine pairings and a make-ahead prep list.'),
+        'nb': ('Gourmetmeny – 7 retter du lager på forhånd', 'Moderne 7-retters festmeny til middagsselskap: oppskrifter, vinmeny og detaljert preppeliste så du kan sitte ved bordet med gjestene.'),
+        'en': ('Modern tasting menu – 7 courses with wine', 'Modern seven-course tasting menu for dinner parties with recipes, wine pairings and a make-ahead prep list.'),
     },
     'nyttar': {
         'nb': ('Nyttårsmeny – 5 retter med vin og preppeliste', 'Nyttårsmeny med fem retter: gravd ørret på chips, stekte kamskjell, soppconsommé, helstekt ytrefilet og pannacotta, med vintype til hver rett og preppeliste.'),
-        'en': ('New Year\'s Eve menu – 5 courses with wine & prep list', 'Five-course New Year\'s Eve menu: cured trout on chips, seared scallops, mushroom consommé, whole roast beef tenderloin and panna cotta, with wine styles and a make-ahead prep list.'),
+        'en': ('New Year\'s Eve menu – 5 courses with wine', 'Five-course New Year\'s Eve menu: cured trout on chips, seared scallops, mushroom consommé, whole roast beef tenderloin and panna cotta, with wine styles and a make-ahead prep list.'),
     },
     'var': {
-        'nb': ('Vårmeny og 17. mai-meny – 7 retter med vin og preppeliste', 'Frisk 7-retters vårmeny til 17. mai og vårens middagsselskaper: oppskrifter, vinmeny til hver rett og preppeliste for dagen før.'),
-        'en': ('Spring dinner party menu – 7 courses with wine & prep list', 'Fresh seven-course spring dinner party menu with recipes, wine pairings for each dish and a make-ahead prep list.'),
+        'nb': ('Vårmeny – 7 retter med vin og preppeliste', 'Frisk 7-retters vårmeny til 17. mai og vårens middagsselskaper: oppskrifter, vinmeny til hver rett og preppeliste for dagen før.'),
+        'en': ('Spring dinner party menu – 7 courses with wine', 'Fresh seven-course spring dinner party menu with recipes, wine pairings for each dish and a make-ahead prep list.'),
     },
 }
+
+def _fest_course_title(name):
+    """Tittel for festrett: legger til «oppskrift og vin» bare hvis hele <title> holder seg under ca. 60 tegn."""
+    opts = ([f'{name} – oppskrift og vin', f'{name} – oppskrift'] if LANG == 'nb' else [f'{name} – recipe & wine', f'{name} – recipe']) + [name]
+    for o in opts:
+        if len(o) + 3 + len(NAME) <= 60: return o
+    return name
 
 def fest_membership():
     """slug (bloggoppskrift) -> liste av (menu_id, menu_title, course_id) for intern lenking."""
@@ -897,7 +904,7 @@ def page_fest_course(m, c):
         {'@type': 'ListItem', 'position': 2, 'name': m['title'][L_], 'item': f'{SITE}/{LANGDIR}fest/{m["id"]}/'},
         {'@type': 'ListItem', 'position': 3, 'name': c['name'][L_]}]}
     wdesc = (' ' + t('Vin: ', 'Wine: ') + c['wine'][L_] + '.') if c.get('wine') else ''
-    h = head(t(f'{c["name"][L_]} – oppskrift og vin | ', f'{c["name"][L_]} – dinner party recipe & wine | ') + NAME,
+    h = head(_fest_course_title(c['name'][L_]) + ' | ' + NAME,
              c['desc'][L_] + wdesc,
              f'fest/{m["id"]}/{c["id"]}/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + _fest_font(th), og_img=(fest_abs(c['image'], 1200) if c.get('image') else None), og_type='article')
     return h + f'''
