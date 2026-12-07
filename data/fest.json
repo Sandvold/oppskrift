@@ -184,7 +184,8 @@
             "2026/11/havabbor-sashimi-soya-ingefaer-lime",
             "2026/11/kveite-crudo-grapefrukt-pasjonsfrukt"
           ],
-          "image": "havabbor-sashimi"
+          "image": "havabbor-sashimi",
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
         },
         {
           "eyebrow": {
@@ -286,7 +287,8 @@
           "blog": [
             "2026/11/miso-dashi-dorade"
           ],
-          "image": "miso-dashi-dorade"
+          "image": "miso-dashi-dorade",
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
         },
         {
           "eyebrow": {
@@ -303,8 +305,8 @@
           },
           "links": [],
           "wine": {
-            "nb": "Moden hvit burgund (chardonnay) eller hvit Bordeaux (sauvignon blanc og sémillon)",
-            "en": "Mature white Burgundy (chardonnay) or white Bordeaux (sauvignon blanc and sémillon)"
+            "nb": "Tørr fino- eller manzanilla-sherry, eller moden hvit burgund (chardonnay)",
+            "en": "Dry fino or manzanilla sherry, or mature white Burgundy (Chardonnay)"
           },
           "id": "skinker",
           "recipe": {
@@ -360,7 +362,8 @@
           "blog": [
             "2026/11/skinkefat-san-daniele-iberico-bellota"
           ],
-          "image": "skinkefat"
+          "image": "skinkefat",
+          "bottle": "Gonzalez Byass Tio Pepe Fino (ca. 250 kr)"
         },
         {
           "eyebrow": {
@@ -458,7 +461,8 @@
           "blog": [
             "2026/11/ostefat-comte-parmigiano-ossau-iraty"
           ],
-          "image": "ostefat"
+          "image": "ostefat",
+          "bottle": "Louis Latour Pouilly-Fuissé (ca. 495 kr)"
         },
         {
           "eyebrow": {
@@ -672,7 +676,8 @@
           "blog": [
             "2026/11/secreto-iberico-jordskokk-sopp-pare-druekompott"
           ],
-          "image": "secreto-iberico"
+          "image": "secreto-iberico",
+          "bottle": "Juillot Mercurey 1er Cru Les Champs Martins (ca. 470 kr)"
         },
         {
           "eyebrow": {
@@ -834,7 +839,8 @@
           "blog": [
             "2026/11/cote-de-boeuf-brokkolini-sjalottlok"
           ],
-          "image": "cote-de-boeuf"
+          "image": "cote-de-boeuf",
+          "bottle": "Château de Lamarque Haut-Médoc (ca. 400 kr)"
         },
         {
           "eyebrow": {
@@ -1059,7 +1065,8 @@
             "en": "Drizzle with honey just before serving and scatter the walnuts over."
           }
         ]
-      }
+      },
+      "bottles_checked": "2026-12-08"
     },
     {
       "id": "moderne-kjokken",
@@ -1251,9 +1258,10 @@
           "id": "blini",
           "image": "m7-blini",
           "wine": {
-            "nb": "Muscat",
-            "en": "Muscat"
-          }
+            "nb": "Champagne blanc de blancs, gjerne brut nature eller extra brut, eller tørr Alsace-muscat",
+            "en": "Blanc de blancs Champagne, preferably brut nature or extra brut, or dry Alsace Muscat"
+          },
+          "bottle": "Diebolt-Vallois Blanc de Blancs Brut (ca. 450 kr)"
         },
         {
           "eyebrow": {
@@ -1330,9 +1338,10 @@
           "id": "carpaccio",
           "image": "m7-carpaccio",
           "wine": {
-            "nb": "Chardonnay, for eksempel Saint-Aubin",
-            "en": "Chardonnay, for example Saint-Aubin"
-          }
+            "nb": "Chardonnay, for eksempel Chablis",
+            "en": "Chardonnay, for example Chablis"
+          },
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
         },
         {
           "eyebrow": {
@@ -1469,9 +1478,10 @@
           "id": "vaktel",
           "image": "m7-vaktel",
           "wine": {
-            "nb": "Chardonnay, for eksempel Pouilly-Fuissé",
-            "en": "Chardonnay, for example Pouilly-Fuissé"
-          }
+            "nb": "Halvtørr riesling (Kabinett feinherb)",
+            "en": "Off-dry Riesling (Kabinett feinherb)"
+          },
+          "bottle": "Karthäuserhof Bruno Riesling Kabinett Feinherb (ca. 205 kr)"
         },
         {
           "eyebrow": {
@@ -1566,7 +1576,8 @@
           "wine": {
             "nb": "Sauvignon blanc, for eksempel Sancerre",
             "en": "Sauvignon blanc, for example Sancerre"
-          }
+          },
+          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)"
         },
         {
           "eyebrow": {
@@ -1671,9 +1682,10 @@
           "id": "loksuppe",
           "image": "m7-loksuppe",
           "wine": {
-            "nb": "Pinot noir eller cabernet franc (Chinon)",
-            "en": "Pinot noir or Cabernet franc (Chinon)"
-          }
+            "nb": "Hvit Jura: chardonnay eller savagnin",
+            "en": "White Jura: Chardonnay or Savagnin"
+          },
+          "bottle": "Rijckaert Arbois Savagnin (ca. 340 kr)"
         },
         {
           "eyebrow": {
@@ -1806,9 +1818,10 @@
           "id": "lam",
           "image": "m7-lam",
           "wine": {
-            "nb": "Syrah (Côte-Rôtie) eller pinot noir",
-            "en": "Syrah (Côte-Rôtie) or Pinot noir"
-          }
+            "nb": "Cabernet franc (Saumur-Champigny) eller pinot noir",
+            "en": "Cabernet Franc (Saumur-Champigny) or Pinot Noir"
+          },
+          "bottle": "Château du Hureau Saumur-Champigny Tuffe (ca. 260 kr)"
         },
         {
           "eyebrow": {
@@ -1913,9 +1926,10 @@
           "id": "okse",
           "image": "m7-okse",
           "wine": {
-            "nb": "Merlot og cabernet, rød Bordeaux (Pomerol)",
-            "en": "Merlot and Cabernet, red Bordeaux (Pomerol)"
-          }
+            "nb": "Merlot og cabernet, rød Bordeaux (Saint-Émilion eller Pomerol)",
+            "en": "Merlot and Cabernet, red Bordeaux (Saint-Émilion or Pomerol)"
+          },
+          "bottle": "Château Peymouton Saint-Émilion Grand Cru (ca. 380 kr)"
         }
       ],
       "cover": "m7-lam",
@@ -2079,7 +2093,8 @@
             "en": "Sear the beef hard, 1–2 minutes per side, rest for 10 minutes, slice thinly against the grain and serve with the jus."
           }
         ]
-      }
+      },
+      "bottles_checked": "2026-12-08"
     },
     {
       "id": "var",
@@ -2116,8 +2131,8 @@
             "en": "Creamy burrata with warm, spicy nduja and tangy tomatoes."
           },
           "wine": {
-            "nb": "Chenin blanc, halvtørr, for eksempel Vouvray",
-            "en": "Chenin blanc, off-dry, for example Vouvray"
+            "nb": "Halvtørr: Vouvray demi-sec (chenin blanc) eller Riesling Kabinett feinherb",
+            "en": "Off-dry: Vouvray demi-sec (Chenin Blanc) or Riesling Kabinett feinherb"
           },
           "links": [],
           "recipe": {
@@ -2186,7 +2201,8 @@
               }
             ]
           },
-          "image": "m2-nduja-burrata"
+          "image": "m2-nduja-burrata",
+          "bottle": "Karthäuserhof Bruno Riesling Kabinett Feinherb (ca. 205 kr)"
         },
         {
           "id": "aspargessuppe",
@@ -2203,8 +2219,8 @@
             "en": "Silky white asparagus soup, with crisp tips and olive oil."
           },
           "wine": {
-            "nb": "Tørr riesling",
-            "en": "Dry Riesling"
+            "nb": "Grüner veltliner eller tørr riesling",
+            "en": "Grüner Veltliner or dry Riesling"
           },
           "links": [],
           "recipe": {
@@ -2293,7 +2309,8 @@
               }
             ]
           },
-          "image": "m2-aspargessuppe"
+          "image": "m2-aspargessuppe",
+          "bottle": "Schloss Gobelsburg Grüner Veltliner (ca. 280 kr)"
         },
         {
           "id": "artisjokk-geitost",
@@ -2380,7 +2397,8 @@
               }
             ]
           },
-          "image": "m2-artisjokk-geitost"
+          "image": "m2-artisjokk-geitost",
+          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)"
         },
         {
           "id": "yellowtail-gront",
@@ -2397,8 +2415,8 @@
             "en": "Quickly seared yellowtail, glazed spring vegetables and brown butter with lemon."
           },
           "wine": {
-            "nb": "Chardonnay, for eksempel Saint-Aubin",
-            "en": "Chardonnay, for example Saint-Aubin"
+            "nb": "Chardonnay, for eksempel Chablis eller Saint-Aubin",
+            "en": "Chardonnay, for example Chablis or Saint-Aubin"
           },
           "links": [],
           "recipe": {
@@ -2499,7 +2517,8 @@
               }
             ]
           },
-          "image": "m2-yellowtail-gront"
+          "image": "m2-yellowtail-gront",
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
         },
         {
           "id": "piggvar-soubise",
@@ -2638,7 +2657,8 @@
               }
             ]
           },
-          "image": "m2-piggvar-soubise"
+          "image": "m2-piggvar-soubise",
+          "bottle": "Louis Latour Pouilly-Fuissé (ca. 495 kr)"
         },
         {
           "id": "secreto-fiken",
@@ -2655,8 +2675,8 @@
             "en": "Slowly cooked and seared secreto with figs glazed in honey and balsamic."
           },
           "wine": {
-            "nb": "Blanc de blancs, musserende chardonnay",
-            "en": "Blanc de blancs, sparkling Chardonnay"
+            "nb": "Moden pinot noir (Burgund) eller grenache (Côtes-du-Rhône)",
+            "en": "Mature Pinot Noir (Burgundy) or Grenache (Côtes-du-Rhône)"
           },
           "links": [],
           "recipe": {
@@ -2741,7 +2761,8 @@
               }
             ]
           },
-          "image": "m2-secreto-fiken"
+          "image": "m2-secreto-fiken",
+          "bottle": "Juillot Mercurey 1er Cru Les Champs Martins (ca. 470 kr)"
         },
         {
           "id": "lammecarre",
@@ -2758,8 +2779,8 @@
             "en": "Pink rack of lamb with baked shallots and a dark red wine jus."
           },
           "wine": {
-            "nb": "Tempranillo (Rioja) eller nebbiolo (Barolo)",
-            "en": "Tempranillo (Rioja) or Nebbiolo (Barolo)"
+            "nb": "Tempranillo (Rioja Reserva) eller nebbiolo (Barolo)",
+            "en": "Tempranillo (Rioja Reserva) or Nebbiolo (Barolo)"
           },
           "links": [],
           "recipe": {
@@ -2860,7 +2881,8 @@
               }
             ]
           },
-          "image": "m2-lammecarre"
+          "image": "m2-lammecarre",
+          "bottle": "El Coto Coto de Imaz Rioja Reserva (ca. 200 kr)"
         }
       ],
       "prep": {
@@ -2990,7 +3012,8 @@
             "en": "Brown the racks, put them in the oven for 10–12 minutes (core about 54 °C) and rest for 10 minutes. Cut into chops and serve with shallots and jus."
           }
         ]
-      }
+      },
+      "bottles_checked": "2026-12-08"
     },
     {
       "id": "hav-og-storfe",
@@ -3105,7 +3128,8 @@
               }
             ]
           },
-          "image": "m3-kveite-crudo"
+          "image": "m3-kveite-crudo",
+          "bottle": "Diebolt-Vallois Blanc de Blancs Brut (ca. 450 kr)"
         },
         {
           "id": "kveite-sandefjordsmor",
@@ -3224,7 +3248,8 @@
               }
             ]
           },
-          "image": "m3-kveite-sandefjordsmor"
+          "image": "m3-kveite-sandefjordsmor",
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey (ca. 435 kr)"
         },
         {
           "id": "tomatconsomme",
@@ -3241,8 +3266,8 @@
             "en": "Crystal-clear, cold tomato soup that tastes more of tomato than the tomato itself."
           },
           "wine": {
-            "nb": "Lett pinot noir, eller sauvignon blanc",
-            "en": "Light Pinot Noir, or Sauvignon Blanc"
+            "nb": "Sauvignon blanc, for eksempel Sancerre, eller tørr manzanilla",
+            "en": "Sauvignon Blanc, for example Sancerre, or dry manzanilla"
           },
           "links": [],
           "recipe": {
@@ -3355,7 +3380,8 @@
               }
             ]
           },
-          "image": "m3-tomatconsomme"
+          "image": "m3-tomatconsomme",
+          "bottle": "Dom. Franck Millet Sancerre (ca. 320 kr)"
         },
         {
           "id": "bao-hoyrygg",
@@ -3372,8 +3398,8 @@
             "en": "Soft steamed bao with juicy glazed pork loin and tangy quick-pickled cucumber."
           },
           "wine": {
-            "nb": "Zinfandel",
-            "en": "Zinfandel"
+            "nb": "Halvtørr riesling (Spätlese)",
+            "en": "Off-dry Riesling (Spätlese)"
           },
           "links": [],
           "recipe": {
@@ -3538,7 +3564,8 @@
               }
             ]
           },
-          "image": "m3-bao-hoyrygg"
+          "image": "m3-bao-hoyrygg",
+          "bottle": "C.H. Berres Erdener Treppchen Riesling Spätlese (ca. 345 kr)"
         },
         {
           "id": "mont-dor",
@@ -3555,8 +3582,8 @@
             "en": "A whole Mont d’Or baked in its box with garlic and thyme, with warm potatoes and bread."
           },
           "wine": {
-            "nb": "Det som er åpent, osten passer til det meste",
-            "en": "Whatever is open, the cheese goes with almost anything"
+            "nb": "Hvit Jura: savagnin eller chardonnay",
+            "en": "White Jura: Savagnin or Chardonnay"
           },
           "links": [],
           "recipe": {
@@ -3637,7 +3664,8 @@
               }
             ]
           },
-          "image": "m3-mont-dor"
+          "image": "m3-mont-dor",
+          "bottle": "Rijckaert Arbois Savagnin (ca. 340 kr)"
         },
         {
           "id": "entrecote-kamskjell",
@@ -3760,7 +3788,8 @@
               }
             ]
           },
-          "image": "m3-entrecote-kamskjell"
+          "image": "m3-entrecote-kamskjell",
+          "bottle": "Produttori del Barbaresco Barbaresco (ca. 430 kr)"
         },
         {
           "id": "ost",
@@ -3777,8 +3806,8 @@
             "en": "A few good cheeses with honey, nuts and bread."
           },
           "wine": {
-            "nb": "Chardonnay, hvit burgunder",
-            "en": "Chardonnay, white Burgundy"
+            "nb": "Søtt: Sauternes, Coteaux du Layon eller tawny 10 år",
+            "en": "Sweet: Sauternes, Coteaux du Layon or 10-year tawny"
           },
           "links": [],
           "recipe": {
@@ -3847,7 +3876,8 @@
               }
             ]
           },
-          "image": "m3-ost"
+          "image": "m3-ost",
+          "bottle": "Kopke 10 YO Tawny Port (ca. 375 kr)"
         }
       ],
       "prep": {
@@ -3969,7 +3999,8 @@
             "en": "Put the cheese on a plate with honey, nuts, fruit and bread."
           }
         ]
-      }
+      },
+      "bottles_checked": "2026-12-08"
     },
     {
       "id": "nyttar",
