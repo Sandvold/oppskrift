@@ -431,3 +431,9 @@ body.cook .ad-slot{display:none!important}
 .stat-pos.top3{background:#E2F3E7;color:#1D6333}
 .stat-pos.top10{background:#FDF2D6;color:#8A5A00}
 .stat-warn{background:#FDF2D6;border:1px solid #E5C878;color:#6E4800;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:14px}
+.gsc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.gsc-input{flex:1 1 220px;max-width:360px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.stat-tbl th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+.stat-tbl th.sortable:hover{color:var(--terra-d)}
+.stat-tbl th.sortable[data-dir="desc"]::after{content:" ↓";font-size:11px;color:var(--terra-d)}
+.stat-tbl th.sortable[data-dir="asc"]::after{content:" ↑";font-size:11px;color:var(--terra-d)}

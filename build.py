@@ -991,9 +991,18 @@ def page_stats():
       <div class="stat-card"><span>Klikkrate (CTR)</span><strong id="gscCtr">–</strong></div>
       <div class="stat-card"><span>Snittposisjon</span><strong id="gscPos">–</strong></div>
     </div>
+    <div class="gsc-bar">
+      <input type="search" id="gscFilter" class="gsc-input" placeholder="Filtrer søkeord eller side …" autocomplete="off">
+      <div class="stats-ctrl">
+        <button type="button" class="btn btn-primary" data-gf="all">Alle</button>
+        <button type="button" class="btn btn-outline" data-gf="clicks">Med klikk</button>
+        <button type="button" class="btn btn-outline" data-gf="top3">Topp 3</button>
+        <button type="button" class="btn btn-outline" data-gf="opp">Plass 4–15</button>
+      </div>
+    </div>
     <div class="stats-grid">
-      <div class="stat-panel"><h3 class="serif">Topp søkeord i Google</h3><table class="stat-tbl"><thead><tr><th>Søkeord</th><th>Klikk</th><th>Visn.</th><th>CTR</th><th>Pos.</th></tr></thead><tbody id="gscQueries"></tbody></table></div>
-      <div class="stat-panel"><h3 class="serif">Oppskrifter i Google Søk</h3><table class="stat-tbl"><thead><tr><th>Side</th><th>Klikk</th><th>Visn.</th><th>Pos.</th></tr></thead><tbody id="gscPages"></tbody></table></div>
+      <div class="stat-panel"><h3 class="serif">Topp søkeord i Google <span class="muted" id="gscQCount"></span></h3><table class="stat-tbl"><thead><tr><th class="sortable" data-gt="q" data-sk="query">Søkeord</th><th class="sortable" data-gt="q" data-sk="clicks">Klikk</th><th class="sortable" data-gt="q" data-sk="impressions">Visn.</th><th class="sortable" data-gt="q" data-sk="ctr">CTR</th><th class="sortable" data-gt="q" data-sk="pos">Pos.</th></tr></thead><tbody id="gscQueries"></tbody></table></div>
+      <div class="stat-panel"><h3 class="serif">Oppskrifter i Google Søk <span class="muted" id="gscPCount"></span></h3><table class="stat-tbl"><thead><tr><th class="sortable" data-gt="p" data-sk="page">Side</th><th class="sortable" data-gt="p" data-sk="clicks">Klikk</th><th class="sortable" data-gt="p" data-sk="impressions">Visn.</th><th class="sortable" data-gt="p" data-sk="pos">Pos.</th></tr></thead><tbody id="gscPages"></tbody></table></div>
     </div>
   </section>
 
@@ -1088,6 +1097,45 @@ def page_stats():
       return '<tr><td><a href="'+esc(r.path)+'">'+esc(r.path)+'</a></td><td>'+r.views+'</td><td>'+r.users+'</td><td>'+dur(r.avg_sec)+'</td></tr>';
     }}).join(''):'<tr><td colspan="4">Ingen data</td></tr>';
   }}
+  var gscState={{q:'',mode:'all',qSort:{{k:'impressions',dir:-1}},pSort:{{k:'impressions',dir:-1}}}};
+  function gscMatch(r, txt){{
+    if(gscState.mode==='clicks'&&!(r.clicks>0))return false;
+    if(gscState.mode==='top3'&&!(r.pos>0&&r.pos<=3))return false;
+    if(gscState.mode==='opp'&&!(r.pos>3&&r.pos<=15))return false;
+    if(gscState.q&&txt.toLowerCase().indexOf(gscState.q)===-1)return false;
+    return true;
+  }}
+  function gscSort(arr, st){{
+    return arr.slice().sort(function(a,b){{
+      var av=a[st.k], bv=b[st.k];
+      if(typeof av==='string')return av.localeCompare(bv,'nb')*st.dir;
+      return (av-bv)*st.dir || (b.impressions-a.impressions);
+    }});
+  }}
+  function renderGSC(){{
+    if(!gData||!gData.gsc)return;
+    var sc=gData.gsc;
+    document.querySelectorAll('[data-gf]').forEach(function(b){{b.className='btn '+(b.dataset.gf===gscState.mode?'btn-primary':'btn-outline');}});
+    document.querySelectorAll('th.sortable').forEach(function(th){{
+      var st=th.dataset.gt==='q'?gscState.qSort:gscState.pSort;
+      th.dataset.dir=(st.k===th.dataset.sk)?(st.dir>0?'asc':'desc'):'';
+    }});
+    var qs=gscSort((sc.queries||[]).filter(function(r){{return gscMatch(r, r.query);}}), gscState.qSort);
+    document.getElementById('gscQCount').textContent='('+qs.length+')';
+    document.getElementById('gscQueries').innerHTML=qs.length?qs.map(function(r){{
+      return '<tr><td>'+esc(r.query)+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+String(r.ctr).replace('.',',')+'%</td><td>'+posBadge(r.pos)+'</td></tr>';
+    }}).join(''):'<tr><td colspan="5">Ingen treff for filteret</td></tr>';
+    var ps=gscSort((sc.pages||[]).filter(function(r){{
+      var qtxt=(r.queries||[]).map(function(q){{return q.q;}}).join(' ');
+      return gscMatch(r, r.page+' '+qtxt);
+    }}), gscState.pSort);
+    document.getElementById('gscPCount').textContent='('+ps.length+')';
+    document.getElementById('gscPages').innerHTML=ps.length?ps.map(function(r){{
+      var subQs=(r.queries||[]).map(function(q){{return esc(q.q)+' ('+q.impressions+')';}}).join(', ');
+      var sub='<div class="muted" style="font-size:12px;margin-top:2px">'+(subQs||'Skjult av Google (få søk)')+'</div>';
+      return '<tr><td><a href="'+esc(r.page)+'">'+esc(r.page)+'</a>'+sub+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+posBadge(r.pos)+'</td></tr>';
+    }}).join(''):'<tr><td colspan="4">Ingen treff for filteret</td></tr>';
+  }}
   function loadGoogle(){{
     fetch('./google.json?t='+Date.now()).then(function(r){{return r.ok?r.json():null;}}).then(function(d){{
       gData=d;
@@ -1103,17 +1151,20 @@ def page_stats():
         document.getElementById('gscImpr').textContent=sm.impressions;
         document.getElementById('gscCtr').textContent=String(sm.ctr).replace('.',',')+'%';
         document.getElementById('gscPos').textContent=String(sm.pos).replace('.',',');
-        document.getElementById('gscQueries').innerHTML=(sc.queries||[]).length?sc.queries.map(function(r){{
-          return '<tr><td>'+esc(r.query)+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+String(r.ctr).replace('.',',')+'%</td><td>'+posBadge(r.pos)+'</td></tr>';
-        }}).join(''):'<tr><td colspan="5">Ingen søkeord ennå</td></tr>';
-        document.getElementById('gscPages').innerHTML=(sc.pages||[]).length?sc.pages.map(function(r){{
-          var qs=(r.queries||[]).map(function(q){{return esc(q.q)+' ('+q.impressions+')';}}).join(', ');
-          var sub='<div class="muted" style="font-size:12px;margin-top:2px">'+(qs||'Skjult av Google (få søk)')+'</div>';
-          return '<tr><td><a href="'+esc(r.page)+'">'+esc(r.page)+'</a>'+sub+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+posBadge(r.pos)+'</td></tr>';
-        }}).join(''):'<tr><td colspan="4">Ingen sider ennå</td></tr>';
+        renderGSC();
       }}
     }}).catch(function(){{}});
   }}
+  document.getElementById('gscFilter').addEventListener('input',function(e){{gscState.q=e.target.value.trim().toLowerCase();renderGSC();}});
+  document.querySelectorAll('[data-gf]').forEach(function(b){{b.addEventListener('click',function(){{gscState.mode=b.dataset.gf;renderGSC();}});}});
+  document.querySelectorAll('th.sortable').forEach(function(th){{
+    th.addEventListener('click',function(){{
+      var st=th.dataset.gt==='q'?gscState.qSort:gscState.pSort, k=th.dataset.sk;
+      if(st.k===k)st.dir=-st.dir;
+      else{{st.k=k;st.dir=(k==='pos'||k==='query'||k==='page')?1:-1;}}
+      renderGSC();
+    }});
+  }});
   document.querySelectorAll('[data-days]').forEach(function(b){{b.addEventListener('click',function(){{loadSupa(+b.dataset.days);}});}});
   document.querySelectorAll('[data-ga]').forEach(function(b){{b.addEventListener('click',function(){{renderGA(b.dataset.ga);}});}});
   document.getElementById('statsRefresh').addEventListener('click',function(){{loadSupa(days);loadRatings();loadGoogle();}});

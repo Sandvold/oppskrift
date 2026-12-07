@@ -165,14 +165,14 @@ def fetch_gsc(token):
     tot_impr = sum(x['impressions'] for x in by_day)
     avg_pos = round(sum(x['pos'] * x['impressions'] for x in by_day) / tot_impr, 1) if tot_impr else 0
 
-    queries_raw = gsc_query(token, site_url, s_str, e_str, ['query'], row_limit=35)
+    queries_raw = gsc_query(token, site_url, s_str, e_str, ['query'], row_limit=100)
     queries = [
         {'query': r['keys'][0], 'clicks': int(r['clicks']), 'impressions': int(r['impressions']), 'ctr': round(r['ctr'] * 100, 1), 'pos': round(r['position'], 1)}
         for r in queries_raw
     ]
     queries.sort(key=lambda x: (-x['clicks'], -x['impressions']))
 
-    pq_raw = gsc_query(token, site_url, s_str, e_str, ['page', 'query'], row_limit=200)
+    pq_raw = gsc_query(token, site_url, s_str, e_str, ['page', 'query'], row_limit=300)
     pq_map = {}
     for r in pq_raw:
         pg = r['keys'][0].replace('https://oppskrift.sandvold.as', '') or '/'
@@ -185,7 +185,7 @@ def fetch_gsc(token):
     for lst in pq_map.values():
         lst.sort(key=lambda x: (-x['clicks'], -x['impressions']))
 
-    pages_raw = gsc_query(token, site_url, s_str, e_str, ['page'], row_limit=25)
+    pages_raw = gsc_query(token, site_url, s_str, e_str, ['page'], row_limit=60)
     pages = []
     for r in pages_raw:
         pg = r['keys'][0].replace('https://oppskrift.sandvold.as', '') or '/'
