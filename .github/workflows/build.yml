@@ -27,6 +27,13 @@ jobs:
           -H "apikey: sb_publishable_10Qs6zJOKRNzBm_b_mzLoA_PU6VCDN9"
           -H "Content-Type: application/json"
           -d '{}' -o data/ratings.json || echo '{}' > data/ratings.json
+      - name: Hent GA4 og Search Console
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+        run: |
+          pip install --quiet google-auth requests
+          python3 tools/fetch_google_stats.py || true
       - run: python3 build.py
       - uses: actions/upload-pages-artifact@v3
         with:

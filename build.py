@@ -909,39 +909,103 @@ def page_stats():
     depth = 1
     api = CFG.get('rating_api', '')
     key = CFG.get('rating_key', '')
-    h = head('Statistikk | ' + NAME, 'Enkel besøksstatistikk for oppskrift.sandvold.as.', 'stats/index.html', depth, noindex=True, no_track=True)
+    h = head('Admin & statistikk | ' + NAME, 'Samlet oversikt: Supabase, Google Analytics 4 og Google Search Console.', 'stats/index.html', depth, noindex=True, no_track=True)
     return h + f'''
 <body>
 {header(depth)}
 <main class="wrap stats-wrap" data-stats-api="{E(api)}" data-stats-key="{E(key)}">
   <div class="stats-head">
-    <div><h1 class="serif">Statistikk</h1><p class="lead">Anonym, cookiefri sidevisningsteller (norsk tidssone).</p></div>
-    <div class="stats-ctrl">
-      <button type="button" class="btn btn-outline" data-days="7">7 dager</button>
-      <button type="button" class="btn btn-primary" data-days="30">30 dager</button>
-      <button type="button" class="btn btn-outline" data-days="90">90 dager</button>
-      <button type="button" class="btn btn-soft" id="statsRefresh">Oppdater</button>
+    <div><h1 class="serif">Admin &amp; statistikk</h1><p class="lead" id="stUpdated">Samlet oversikt fra Supabase (sanntid), GA4 og Google Search Console.</p></div>
+    <nav class="stats-nav" aria-label="Seksjoner">
+      <a class="btn btn-soft" href="#sec-live">Sanntid</a>
+      <a class="btn btn-soft" href="#sec-ga4">GA4</a>
+      <a class="btn btn-soft" href="#sec-gsc">Google Søk</a>
+      <a class="btn btn-soft" href="#sec-ratings">Stjerner</a>
+      <button type="button" class="btn btn-outline" id="statsRefresh">Oppdater</button>
+    </nav>
+  </div>
+  <div id="stErrors" class="stat-warn" hidden></div>
+
+  <section id="sec-live" class="stats-sec">
+    <div class="stats-sec-head">
+      <div><h2 class="serif">Sanntid (Supabase – uten cookies)</h2><p class="stats-sub">Teller alle sidevisninger i norsk tidssone, også de som sier nei til cookies.</p></div>
+      <div class="stats-ctrl">
+        <button type="button" class="btn btn-outline" data-days="7">7 dager</button>
+        <button type="button" class="btn btn-primary" data-days="30">30 dager</button>
+        <button type="button" class="btn btn-outline" data-days="90">90 dager</button>
+      </div>
     </div>
-  </div>
-  <div class="stats-kpis" id="statsKpis">
-    <div class="stat-card"><span>I dag</span><strong id="stToday">–</strong></div>
-    <div class="stat-card"><span>I går</span><strong id="stYest">–</strong></div>
-    <div class="stat-card"><span id="stPerLbl">Siste 30 dager</span><strong id="stTotal">–</strong></div>
-  </div>
-  <section class="stat-panel">
-    <h2 class="serif">Sidevisninger per dag</h2>
-    <div class="stat-bars" id="stBars">Laster …</div>
+    <div class="stats-kpis">
+      <div class="stat-card"><span>I dag</span><strong id="stToday">–</strong></div>
+      <div class="stat-card"><span>I går</span><strong id="stYest">–</strong></div>
+      <div class="stat-card"><span id="stPerLbl">Siste 30 dager</span><strong id="stTotal">–</strong></div>
+      <div class="stat-card"><span>Stjernevurderinger</span><strong id="stRateTot">–</strong></div>
+    </div>
+    <div class="stat-panel">
+      <h3 class="serif">Sidevisninger per dag</h3>
+      <div class="stat-bars" id="stBars">Laster …</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-panel"><h3 class="serif">Trafikkkilder</h3><table class="stat-tbl"><thead><tr><th>Kilde</th><th>Visninger</th></tr></thead><tbody id="stSources"></tbody></table></div>
+      <div class="stat-panel"><h3 class="serif">Mest leste sider</h3><table class="stat-tbl"><thead><tr><th>Side</th><th>Visninger</th></tr></thead><tbody id="stPages"></tbody></table></div>
+    </div>
   </section>
-  <div class="stats-grid">
-    <section class="stat-panel">
-      <h2 class="serif">Trafikkkilder</h2>
-      <table class="stat-tbl"><thead><tr><th>Kilde</th><th>Visninger</th></tr></thead><tbody id="stSources"></tbody></table>
-    </section>
-    <section class="stat-panel">
-      <h2 class="serif">Mest leste sider</h2>
-      <table class="stat-tbl"><thead><tr><th>Side</th><th>Visninger</th></tr></thead><tbody id="stPages"></tbody></table>
-    </section>
-  </div>
+
+  <section id="sec-ga4" class="stats-sec">
+    <div class="stats-sec-head">
+      <div><h2 class="serif">Google Analytics 4</h2><p class="stats-sub">Unike brukere, tid på siden, land, enhet og kanaler.</p></div>
+      <div class="stats-ctrl">
+        <button type="button" class="btn btn-outline" data-ga="7">Siste 7 dager</button>
+        <button type="button" class="btn btn-primary" data-ga="30">Siste 30 dager</button>
+      </div>
+    </div>
+    <div class="stats-kpis">
+      <div class="stat-card"><span>Unike brukere</span><strong id="gaUsers">–</strong></div>
+      <div class="stat-card"><span>Nye brukere</span><strong id="gaNew">–</strong></div>
+      <div class="stat-card"><span>Økter</span><strong id="gaSess">–</strong></div>
+      <div class="stat-card"><span>Sidevisninger</span><strong id="gaViews">–</strong></div>
+      <div class="stat-card"><span>Snitt tid på siden</span><strong id="gaDur">–</strong></div>
+      <div class="stat-card"><span>Sider / økt · Engasjement</span><strong id="gaEng">–</strong></div>
+    </div>
+    <div class="stat-panel">
+      <h3 class="serif">Unike brukere per dag (GA4)</h3>
+      <div class="stat-bars" id="gaBars">Laster …</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-panel"><h3 class="serif">Hvor brukerne kommer fra</h3><table class="stat-tbl"><thead><tr><th>Kanal / kilde</th><th>Brukere</th><th>Økter</th><th>Snitt tid</th></tr></thead><tbody id="gaChannels"></tbody></table></div>
+      <div class="stat-panel"><h3 class="serif">Land &amp; enhet</h3><table class="stat-tbl"><thead><tr><th>Land</th><th>Brukere</th><th>Økter</th></tr></thead><tbody id="gaCountries"></tbody></table><table class="stat-tbl" style="margin-top:16px"><thead><tr><th>Enhet</th><th>Brukere</th><th>Økter</th></tr></thead><tbody id="gaDevices"></tbody></table><table class="stat-tbl" style="margin-top:16px"><thead><tr><th>Handlinger</th><th>Antall</th></tr></thead><tbody id="gaEvents"></tbody></table></div>
+    </div>
+    <div class="stat-panel">
+      <h3 class="serif">Mest leste sider i GA4 (med tid på siden)</h3>
+      <table class="stat-tbl"><thead><tr><th>Side</th><th>Visninger</th><th>Unike</th><th>Snitt tid</th></tr></thead><tbody id="gaPages"></tbody></table>
+    </div>
+  </section>
+
+  <section id="sec-gsc" class="stats-sec">
+    <div class="stats-sec-head">
+      <div><h2 class="serif">Google Search Console</h2><p class="stats-sub" id="gscRange">Siste 28 dager (ligger ~2 dager bak).</p></div>
+    </div>
+    <div class="stats-kpis">
+      <div class="stat-card"><span>Google-klikk</span><strong id="gscClicks">–</strong></div>
+      <div class="stat-card"><span>Visninger i søk</span><strong id="gscImpr">–</strong></div>
+      <div class="stat-card"><span>Klikkrate (CTR)</span><strong id="gscCtr">–</strong></div>
+      <div class="stat-card"><span>Snittposisjon</span><strong id="gscPos">–</strong></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-panel"><h3 class="serif">Topp søkeord i Google</h3><table class="stat-tbl"><thead><tr><th>Søkeord</th><th>Klikk</th><th>Visn.</th><th>CTR</th><th>Pos.</th></tr></thead><tbody id="gscQueries"></tbody></table></div>
+      <div class="stat-panel"><h3 class="serif">Oppskrifter i Google Søk</h3><table class="stat-tbl"><thead><tr><th>Side</th><th>Klikk</th><th>Visn.</th><th>Pos.</th></tr></thead><tbody id="gscPages"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="sec-ratings" class="stats-sec">
+    <div class="stats-sec-head">
+      <div><h2 class="serif">Stjernevurderinger (Supabase live)</h2><p class="stats-sub">Vises også i Google-søk (aggregateRating) etter nattlig bygg.</p></div>
+    </div>
+    <div class="stat-panel">
+      <table class="stat-tbl"><thead><tr><th>Oppskrift</th><th>Snitt</th><th>Stemmer</th></tr></thead><tbody id="stRatings"></tbody></table>
+    </div>
+  </section>
+
   <p class="stats-ignore"><button type="button" class="link-btn" id="toggleSelf"></button></p>
 </main>
 {footer(depth)}
@@ -949,12 +1013,23 @@ def page_stats():
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 <script>
 (function(){{
-  var m=document.querySelector('.stats-wrap'), api=m.dataset.statsApi, key=m.dataset.statsKey, days=30;
+  var m=document.querySelector('.stats-wrap'), api=m.dataset.statsApi, key=m.dataset.statsKey, days=30, gaDays='30', gData=null;
   var NAMES={{google:'Google',pinterest:'Pinterest',bing:'Bing',duckduckgo:'DuckDuckGo',facebook:'Facebook',instagram:'Instagram',reddit:'Reddit',direct:'Direkte / bokmerke',internal:'Internt (klikk på siden)',other:'Annet'}};
+  var EVNAMES={{save_recipe:'Lagret i favoritter',share_recipe:'Delt oppskrift',rate_recipe:'Gitt stjernevurdering'}};
   function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c];}});}}
-  function load(d){{
+  function dur(sec){{sec=Math.round(sec||0);var mn=Math.floor(sec/60),s=sec%60;return mn+'m '+(s<10?'0':'')+s+'s';}}
+  function posBadge(p){{var cls=p<=3?'top3':(p<=10?'top10':'');return '<span class="stat-pos '+cls+'">'+String(p).replace('.',',')+'</span>';}}
+  function bars(el, arr, keyName, label){{
+    if(!arr||!arr.length){{el.textContent='Ingen data ennå.';return;}}
+    var max=1; arr.forEach(function(r){{if(r[keyName]>max)max=r[keyName];}});
+    el.innerHTML=arr.map(function(r){{
+      var v=r[keyName]||0, pct=Math.round((v/max)*100);
+      return '<div class="stat-bar-col" title="'+esc(r.day)+': '+v+' '+label+'"><div class="stat-bar" style="height:'+Math.max(pct,v?4:0)+'%"></div><span>'+esc(r.day.slice(8))+'</span></div>';
+    }}).join('');
+  }}
+  function loadSupa(d){{
     days=d;
-    document.querySelectorAll('[data-days]').forEach(function(b){{var on=+b.dataset.days===d;b.className='btn '+(on?'btn-primary':'btn-outline');}});
+    document.querySelectorAll('[data-days]').forEach(function(b){{b.className='btn '+(+b.dataset.days===d?'btn-primary':'btn-outline');}});
     document.getElementById('stPerLbl').textContent='Siste '+d+' dager';
     fetch(api+'/oppskrift_get_stats',{{method:'POST',headers:{{'Content-Type':'application/json',apikey:key}},body:JSON.stringify({{p_days:d}})}})
       .then(function(r){{return r.json();}})
@@ -962,26 +1037,88 @@ def page_stats():
         document.getElementById('stToday').textContent=x.today;
         document.getElementById('stYest').textContent=x.yesterday;
         document.getElementById('stTotal').textContent=x.total;
-        var max=1; (x.by_day||[]).forEach(function(r){{if(r.views>max)max=r.views;}});
-        document.getElementById('stBars').innerHTML=(x.by_day||[]).map(function(r){{
-          var pct=Math.round((r.views/max)*100);
-          return '<div class="stat-bar-col" title="'+esc(r.day)+': '+r.views+' visninger"><div class="stat-bar" style="height:'+Math.max(pct,r.views?4:0)+'%"></div><span>'+esc(r.day.slice(8))+'</span></div>';
-        }}).join('');
+        bars(document.getElementById('stBars'), x.by_day, 'views', 'visninger');
         document.getElementById('stSources').innerHTML=(x.by_source||[]).length?(x.by_source||[]).map(function(r){{
           return '<tr><td>'+esc(NAMES[r.source]||r.source)+'</td><td>'+r.views+'</td></tr>';
         }}).join(''):'<tr><td colspan="2">Ingen data ennå</td></tr>';
         document.getElementById('stPages').innerHTML=(x.top_pages||[]).length?(x.top_pages||[]).map(function(r){{
           return '<tr><td><a href="'+esc(r.path)+'">'+esc(r.path)+'</a></td><td>'+r.views+'</td></tr>';
         }}).join(''):'<tr><td colspan="2">Ingen data ennå</td></tr>';
-      }})
-      .catch(function(){{document.getElementById('stBars').textContent='Kunne ikke hente tall akkurat nå.';}});
+      }}).catch(function(){{document.getElementById('stBars').textContent='Kunne ikke hente Supabase-tall.';}});
   }}
-  document.querySelectorAll('[data-days]').forEach(function(b){{b.addEventListener('click',function(){{load(+b.dataset.days);}});}});
-  document.getElementById('statsRefresh').addEventListener('click',function(){{load(days);}});
+  function loadRatings(){{
+    fetch(api+'/oppskrift_get_ratings',{{method:'POST',headers:{{'Content-Type':'application/json',apikey:key}},body:'{{}}'}})
+      .then(function(r){{return r.json();}})
+      .then(function(obj){{
+        var rows=Object.keys(obj||{{}}).filter(function(k){{return k!=='test/slug';}}).map(function(k){{return {{slug:k,avg:obj[k].avg,count:obj[k].count}};}});
+        rows.sort(function(a,b){{return b.count-a.count||b.avg-a.avg;}});
+        var tot=rows.reduce(function(s,r){{return s+r.count;}},0);
+        document.getElementById('stRateTot').textContent=tot;
+        document.getElementById('stRatings').innerHTML=rows.length?rows.map(function(r){{
+          var u=r.slug.indexOf('fest/')===0?'/'+r.slug+'/':'/'+r.slug+'.html';
+          return '<tr><td><a href="'+esc(u)+'">'+esc(r.slug)+'</a></td><td>'+String(r.avg).replace('.',',')+' ★</td><td>'+r.count+'</td></tr>';
+        }}).join(''):'<tr><td colspan="3">Ingen stjernevurderinger ennå</td></tr>';
+      }}).catch(function(){{}});
+  }}
+  function renderGA(p){{
+    gaDays=p;
+    document.querySelectorAll('[data-ga]').forEach(function(b){{b.className='btn '+(b.dataset.ga===p?'btn-primary':'btn-outline');}});
+    if(!gData||!gData.ga4||!gData.ga4[p]){{document.getElementById('gaBars').textContent='Ingen GA4-data hentet ennå (kjøres automatisk ved neste bygg i GitHub Actions).';return;}}
+    var g=gData.ga4[p], s=g.summary;
+    document.getElementById('gaUsers').textContent=s.users;
+    document.getElementById('gaNew').textContent=s.new_users;
+    document.getElementById('gaSess').textContent=s.sessions;
+    document.getElementById('gaViews').textContent=s.views;
+    document.getElementById('gaDur').textContent=dur(s.avg_sec);
+    document.getElementById('gaEng').textContent=String(s.pages_per_session).replace('.',',')+' · '+String(s.eng_rate).replace('.',',')+'%';
+    bars(document.getElementById('gaBars'), g.by_day, 'users', 'unike brukere');
+    document.getElementById('gaChannels').innerHTML=(g.channels||[]).length?g.channels.map(function(r){{
+      return '<tr><td><strong>'+esc(r.channel)+'</strong> <span class="muted">('+esc(r.source)+')</span></td><td>'+r.users+'</td><td>'+r.sessions+'</td><td>'+dur(r.avg_sec)+'</td></tr>';
+    }}).join(''):'<tr><td colspan="4">Ingen data</td></tr>';
+    document.getElementById('gaCountries').innerHTML=(g.countries||[]).length?g.countries.map(function(r){{
+      return '<tr><td>'+esc(r.country)+'</td><td>'+r.users+'</td><td>'+r.sessions+'</td></tr>';
+    }}).join(''):'<tr><td colspan="3">Ingen data</td></tr>';
+    document.getElementById('gaDevices').innerHTML=(g.devices||[]).length?g.devices.map(function(r){{
+      return '<tr><td>'+esc(r.device)+'</td><td>'+r.users+'</td><td>'+r.sessions+'</td></tr>';
+    }}).join(''):'<tr><td colspan="3">Ingen data</td></tr>';
+    document.getElementById('gaEvents').innerHTML=(g.events||[]).length?g.events.map(function(r){{
+      return '<tr><td>'+esc(EVNAMES[r.event]||r.event)+'</td><td>'+r.count+'</td></tr>';
+    }}).join(''):'<tr><td colspan="2">Ingen hendelser registrert ennå</td></tr>';
+    document.getElementById('gaPages').innerHTML=(g.pages||[]).length?g.pages.map(function(r){{
+      return '<tr><td><a href="'+esc(r.path)+'">'+esc(r.path)+'</a></td><td>'+r.views+'</td><td>'+r.users+'</td><td>'+dur(r.avg_sec)+'</td></tr>';
+    }}).join(''):'<tr><td colspan="4">Ingen data</td></tr>';
+  }}
+  function loadGoogle(){{
+    fetch('./google.json?t='+Date.now()).then(function(r){{return r.ok?r.json():null;}}).then(function(d){{
+      gData=d;
+      if(!d) return;
+      if(d.updated_at) document.getElementById('stUpdated').textContent='Google-tall sist hentet: '+d.updated_at+' · Supabase-tall oppdateres i sanntid.';
+      var errBox=document.getElementById('stErrors');
+      if(d.errors&&d.errors.length){{errBox.hidden=false;errBox.innerHTML='<strong>Merk fra Google-henting:</strong> '+d.errors.map(esc).join(' · ');}}
+      renderGA(gaDays);
+      if(d.gsc){{
+        var sc=d.gsc, sm=sc.summary;
+        document.getElementById('gscRange').textContent='Periode: '+sc.range+' ('+sc.site+')';
+        document.getElementById('gscClicks').textContent=sm.clicks;
+        document.getElementById('gscImpr').textContent=sm.impressions;
+        document.getElementById('gscCtr').textContent=String(sm.ctr).replace('.',',')+'%';
+        document.getElementById('gscPos').textContent=String(sm.pos).replace('.',',');
+        document.getElementById('gscQueries').innerHTML=(sc.queries||[]).length?sc.queries.map(function(r){{
+          return '<tr><td>'+esc(r.query)+'</td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+String(r.ctr).replace('.',',')+'%</td><td>'+posBadge(r.pos)+'</td></tr>';
+        }}).join(''):'<tr><td colspan="5">Ingen søkeord ennå</td></tr>';
+        document.getElementById('gscPages').innerHTML=(sc.pages||[]).length?sc.pages.map(function(r){{
+          return '<tr><td><a href="'+esc(r.page)+'">'+esc(r.page)+'</a></td><td>'+r.clicks+'</td><td>'+r.impressions+'</td><td>'+posBadge(r.pos)+'</td></tr>';
+        }}).join(''):'<tr><td colspan="4">Ingen sider ennå</td></tr>';
+      }}
+    }}).catch(function(){{}});
+  }}
+  document.querySelectorAll('[data-days]').forEach(function(b){{b.addEventListener('click',function(){{loadSupa(+b.dataset.days);}});}});
+  document.querySelectorAll('[data-ga]').forEach(function(b){{b.addEventListener('click',function(){{renderGA(b.dataset.ga);}});}});
+  document.getElementById('statsRefresh').addEventListener('click',function(){{loadSupa(days);loadRatings();loadGoogle();}});
   var ts=document.getElementById('toggleSelf');
   function updSelf(){{var off=localStorage.getItem('oppskrift_no_track')==='1';ts.textContent=off?'Egne besøk ignoreres i denne nettleseren (klikk for å slå på telling)':'Ignorer mine egne besøk i denne nettleseren';}}
   ts.addEventListener('click',function(){{if(localStorage.getItem('oppskrift_no_track')==='1')localStorage.removeItem('oppskrift_no_track');else localStorage.setItem('oppskrift_no_track','1');updSelf();}});
-  updSelf(); load(30);
+  updSelf(); loadSupa(30); loadRatings(); loadGoogle();
 }})();
 </script>
 </body></html>'''
@@ -1013,6 +1150,8 @@ prep('nb')
 if not PREVIEW:
     write('404.html', page_404())
     write('stats/index.html', page_stats())
+    _gs = ROOT / 'data/google_stats.json'
+    write('stats/google.json', _gs.read_text(encoding='utf-8') if _gs.exists() else '{}')
     _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
     rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
