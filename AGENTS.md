@@ -28,10 +28,11 @@ Kristoffer jobber med flere agenter (Claude og Antigravity/Gemini) i samme repo,
 
 ## Sjekkliste for nye festmenyer (SEO og struktur)
 Når du lager eller oppdaterer en festmeny i `data/fest.json`:
-1. **Søkbar tittel og beskrivelse i `FEST_SEO` (`build.py`):** Legg alltid inn både `nb` og `en` i `FEST_SEO` med riktig sesong/anledning (f.eks. *høstmeny*, *vårmeny*, *nyttårsmeny*, *tapasmeny*, *17. mai-meny*) + *«7 retter med vin og preppeliste»*. Hold `<title>` under ~60 tegn og `meta description` under 155 tegn. Ikke gjett sesong — bruk sesongen menyen faktisk er laget for.
-2. **Bilder på alle 7 retter:** Hver rett må ha `-640.jpg` og `-1200.jpg` i `src/img/` og `image` satt i `data/fest.json` (`image` er påkrevd for Googles `Recipe` Rich Results).
+1. **Søkbar tittel og beskrivelse i `FEST_SEO` (`build.py`):** Legg alltid inn både `nb` og `en` i `FEST_SEO` med riktig sesong/anledning (f.eks. *høstmeny*, *vårmeny*, *nyttårsmeny*, *tapasmeny*, *17. mai-meny*) + *«N retter med vin og preppeliste»* (N = faktisk antall retter, f.eks. 5 eller 7). Hold `<title>` under ~60 tegn og `meta description` under 155 tegn. Ikke gjett sesong — bruk sesongen menyen faktisk er laget for.
+2. **Bilder på alle rettene:** Hver rett må ha `-640.jpg` og `-1200.jpg` i `src/img/` og `image` satt i `data/fest.json` (`image` er påkrevd for Googles `Recipe` Rich Results).
 3. **Dato for JSON-LD:** Sett `"published": "YYYY-MM-DD"` på menyen i `data/fest.json` så alle rettene får riktig `datePublished` i `Recipe` JSON-LD.
 4. **Vinmeny + Preppeliste på begge språk:** Fyll alltid ut `wine` på hver rett og `prep` (`days`, `before`, `during`) på både `nb` og `en`. `build.py` rendrer både `#vinmeny` og `#preppeliste` fullt synlig i HTML (aldri `hidden`).
 5. **Intern lenking (`blog`):** Hvis en rett også finnes som egen oppskrift i `data/recipes.json`, legg slug-en inn i `blog` på retten i `data/fest.json`. Da setter `build.py` automatisk riktig `canonical` og viser `.fest-banner`-lenken fra oppskriftssiden til festmenyen.
 6. **Nyttig `note` (unngå tynt innhold):** Skriv 2–4 korte, konkrete setninger per rett (råvaretips, erstatninger, forberedelse/timing) på både `nb` og `en`.
-7. **Verifiser før push:** Kjør `python build.py` (Python 3.11+ kompatibelt) og sjekk at alle rettene har bilde og gyldig `Recipe` JSON-LD.
+7. **Flaskeforslag utløper etter 6 måneder:** Vintype i `wine` er permanent. Konkrete flasker (`bottle` på hver rett: produsent og vin, aldri pris eller årgang) er valgfritt og krever `bottles_checked: "ÅÅÅÅ-MM-DD"` på menyen, datoen flaskene sist ble sjekket mot vinmonopolet.no. `build.py` viser dem bare i 183 dager etter denne datoen. Etter det forsvinner de fra siden, og de må sjekkes på nytt og datoen oppdateres. Se aldri `bottle` som erstatning for `wine`.
+8. **Verifiser før push:** Kjør `python build.py` (Python 3.11+ kompatibelt) og sjekk at alle rettene har bilde og gyldig `Recipe` JSON-LD.

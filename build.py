@@ -2,7 +2,7 @@
 """Bygger hele nettstedet til dist/ fra data/recipes.json.
 Bruk:  python3 build.py            (produksjon, penke mappe-URL-er)
        python3 build.py --preview  (lenker til index.html, for forhåndsvisning uten webserver)"""
-import json, re, shutil, sys, html, os, copy, hashlib, struct
+import json, re, shutil, sys, html, os, copy, hashlib, struct, datetime
 from pathlib import Path
 SITE = 'https://oppskrift.sandvold.as'
 NAME = 'Oppskrift'
@@ -795,7 +795,10 @@ def page_fest_menu(m):
         items += f'<li class="fest-course{" has-pic" if pic else ""}">{pic}<div class="fest-txt"><span class="fest-nr serif">{nr}</span><span class="fest-eye">{E(c["eyebrow"][LANG])}</span><h3 class="serif">{E(c["name"][LANG])}</h3><p>{E(c["desc"][LANG])}</p>{wine}<div class="fest-links">{lk}</div></div></li>'
     dt = m['date'][LANG]
     jump_links = [f'<a href="#meny">{t(f"Meny ({len(m['courses'])} retter)", f"Menu ({len(m['courses'])} courses)")}</a>']
-    wines = [(ROMAN[i-1] if th == 'tapas' else f'{i:02d}', c['name'][LANG], c['wine'][LANG], f'fest/{m["id"]}/{c["id"]}/' if c.get('recipe') else None) for i, c in enumerate(m['courses'], 1) if c.get('wine')]
+    # Flaskeforslag vises bare i 6 måneder etter bottles_checked (pris/årgang/lager går ut på dato)
+    try: show_bottles = (datetime.date.today() - datetime.date.fromisoformat(m.get('bottles_checked', '1970-01-01'))).days <= 183
+    except ValueError: show_bottles = False
+    wines = [(ROMAN[i-1] if th == 'tapas' else f'{i:02d}', c['name'][LANG], c['wine'][LANG] + (f' · {t("Flaskeforslag", "Bottle suggestion")}: {c["bottle"]}' if show_bottles and c.get('bottle') else ''), f'fest/{m["id"]}/{c["id"]}/' if c.get('recipe') else None) for i, c in enumerate(m['courses'], 1) if c.get('wine')]
     wine_sec = ''
     if wines:
         jump_links.append(f'<a href="#vinmeny">{t("Vinmeny", "Wine pairings")}</a>')

@@ -4009,7 +4009,8 @@
             "nb": "Champagne, gjerne blanc de blancs",
             "en": "Champagne, preferably blanc de blancs"
           },
-          "links": []
+          "links": [],
+          "bottle": "Diebolt-Vallois Blanc de Blancs Brut"
         },
         {
           "id": "kamskjell-urtesaus",
@@ -4029,7 +4030,8 @@
             "nb": "Chardonnay, for eksempel Chablis eller Saint-Aubin",
             "en": "Chardonnay, for example Chablis or Saint-Aubin"
           },
-          "links": []
+          "links": [],
+          "bottle": "Domaine Laroche Chablis Premier Cru Les Vaudevey"
         },
         {
           "id": "sopp-consomme",
@@ -4049,7 +4051,8 @@
             "nb": "Amontillado-sherry, eller en moden Chardonnay",
             "en": "Amontillado sherry, or a mature Chardonnay"
           },
-          "links": []
+          "links": [],
+          "bottle": "Louis Latour Pouilly-Fuissé"
         },
         {
           "id": "ytrefilet",
@@ -4069,7 +4072,8 @@
             "nb": "Moden rødvin: Bordeaux eller Pinot Noir fra Burgund",
             "en": "Mature red: Bordeaux or Pinot Noir from Burgundy"
           },
-          "links": []
+          "links": [],
+          "bottle": "Produttori del Barbaresco Barbaresco"
         },
         {
           "id": "pannacotta-blodappelsin",
@@ -4089,7 +4093,8 @@
             "nb": "Moscato d’Asti, eller en lett søt hvitvin",
             "en": "Moscato d’Asti, or a lightly sweet white wine"
           },
-          "links": []
+          "links": [],
+          "bottle": "G.D. Vajra Moscato d'Asti"
         }
       ],
       "prep": {
@@ -4163,7 +4168,8 @@
             "en": "Take the tenderloin out at 50–52 °C and rest it up to 54–55 °C, about as long as the cooking time. Mount the jus with butter just before serving."
           }
         ]
-      }
+      },
+      "bottles_checked": "2026-12-07"
     }
   ]
 }
