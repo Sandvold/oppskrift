@@ -238,4 +238,28 @@
     btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.ftabbtn); if (history.replaceState) history.replaceState(null, '', b.dataset.ftabbtn === 'prep' ? '#preppeliste' : location.pathname + location.search); }); });
     if (location.hash === '#preppeliste') show('prep');
   })();
+
+  // Anonym, cookiefri besøksteller (lagrer kun dato + sti + kilde i Supabase)
+  (function () {
+    var html = document.documentElement, api = html.dataset.api, key = html.dataset.key;
+    if (!api || location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    if (/^\/stats(\/|$)/.test(location.pathname)) return;
+    if (/bot|crawl|spider|slurp|lighthouse|headless|google|bing|yandex|duckduck|pinterest|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+    try { if (localStorage.getItem('oppskrift_no_track') === '1') return; } catch (e) {}
+    var ref = (document.referrer || '').toLowerCase(), src = 'direct';
+    if (ref) {
+      if (ref.indexOf('oppskrift.sandvold.as') > -1) src = 'internal';
+      else if (ref.indexOf('google.') > -1) src = 'google';
+      else if (ref.indexOf('pinterest.') > -1 || ref.indexOf('pin.it') > -1) src = 'pinterest';
+      else if (ref.indexOf('bing.') > -1) src = 'bing';
+      else if (ref.indexOf('duckduckgo.') > -1) src = 'duckduckgo';
+      else if (ref.indexOf('facebook.') > -1 || ref.indexOf('fb.') > -1) src = 'facebook';
+      else if (ref.indexOf('instagram.') > -1) src = 'instagram';
+      else if (ref.indexOf('reddit.') > -1) src = 'reddit';
+      else src = 'other';
+    }
+    var p = (location.pathname || '/').replace(/index\.html$/, '') || '/';
+    var hdr = { 'Content-Type': 'application/json' }; if (key) hdr.apikey = key;
+    try { fetch(api + '/oppskrift_track_view', { method: 'POST', headers: hdr, body: JSON.stringify({ p_path: p, p_source: src }), keepalive: true }); } catch (e) {}
+  })();
 })();

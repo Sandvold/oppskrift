@@ -395,3 +395,27 @@ body.cook .step p{font-size:21px;line-height:1.8}body.cook .ing-list label{font-
 .ad-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .ad-slot ins.adsbygoogle{display:block;width:100%}
 body.cook .ad-slot{display:none!important}
+
+/* Enkel statistikkside (/stats/) */
+.stats-wrap{padding:36px 0 64px}
+.stats-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.stats-head h1{margin:0 0 4px}
+.stats-head .lead{margin:0}
+.stats-ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.stats-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.stat-card{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stat-card span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.stat-card strong{font-size:32px;line-height:1.1;font-family:'Fraunces',Georgia,serif}
+.stat-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+.stat-panel h2{font-size:20px;margin:0 0 14px}
+.stat-bars{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:12px}
+.stat-bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.stat-bar{width:100%;background:var(--terra-d,#B85A3A);border-radius:4px 4px 0 0;min-height:2px}
+.stat-bar-col span{font-size:10px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.stat-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.stat-tbl th,.stat-tbl td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.stat-tbl th:last-child,.stat-tbl td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat-tbl td a{color:inherit;text-decoration:none;word-break:break-word}
+.stat-tbl td a:hover{text-decoration:underline}
+.stats-ignore{margin-top:8px;font-size:13px;color:var(--muted)}

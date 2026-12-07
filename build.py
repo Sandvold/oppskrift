@@ -247,9 +247,12 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
         alts = f'<link rel="alternate" hreflang="nb" href="{pub("nb")}">\n<link rel="alternate" hreflang="en" href="{pub("en")}">\n<link rel="alternate" hreflang="x-default" href="{pub("nb")}">\n'
     robots = ''
     if noindex:
-        robots = '<meta name="robots" content="noindex">\n' if path == '404.html' else '<meta name="robots" content="noindex, follow">\n'
+        robots = '<meta name="robots" content="noindex">\n' if path in ('404.html', 'stats/index.html') else '<meta name="robots" content="noindex, follow">\n'
+    s_attr = ''
+    if not no_track and not PREVIEW and CFG.get('rating_api'):
+        s_attr = f' data-api="{E(CFG["rating_api"])}"' + (f' data-key="{E(CFG.get("rating_key", ""))}"' if CFG.get('rating_key') else '')
     return f'''<!doctype html>
-<html lang="{LANG}" data-root="{p or './'}">
+<html lang="{LANG}" data-root="{p or './'}"{s_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -902,6 +905,87 @@ def page_404():
     return head('Siden finnes ikke – ' + NAME, 'Fant ikke siden du lette etter.', '404.html', 0, noindex=True, no_track=True, abs_assets=True) + f'''
 <body><main class="wrap" style="padding:96px 0;text-align:center"><h1 class="serif">Fant ikke siden</h1><p class="lead">Kanskje oppskriften har fått ny adresse. Se alle oppskriftene her:</p><p><a class="btn btn-primary" href="/">Til oppskriftene</a></p></main></body></html>'''
 
+def page_stats():
+    depth = 1
+    api = CFG.get('rating_api', '')
+    key = CFG.get('rating_key', '')
+    h = head('Statistikk | ' + NAME, 'Enkel besøksstatistikk for oppskrift.sandvold.as.', 'stats/index.html', depth, noindex=True, no_track=True)
+    return h + f'''
+<body>
+{header(depth)}
+<main class="wrap stats-wrap" data-stats-api="{E(api)}" data-stats-key="{E(key)}">
+  <div class="stats-head">
+    <div><h1 class="serif">Statistikk</h1><p class="lead">Anonym, cookiefri sidevisningsteller (norsk tidssone).</p></div>
+    <div class="stats-ctrl">
+      <button type="button" class="btn btn-outline" data-days="7">7 dager</button>
+      <button type="button" class="btn btn-primary" data-days="30">30 dager</button>
+      <button type="button" class="btn btn-outline" data-days="90">90 dager</button>
+      <button type="button" class="btn btn-soft" id="statsRefresh">Oppdater</button>
+    </div>
+  </div>
+  <div class="stats-kpis" id="statsKpis">
+    <div class="stat-card"><span>I dag</span><strong id="stToday">–</strong></div>
+    <div class="stat-card"><span>I går</span><strong id="stYest">–</strong></div>
+    <div class="stat-card"><span id="stPerLbl">Siste 30 dager</span><strong id="stTotal">–</strong></div>
+  </div>
+  <section class="stat-panel">
+    <h2 class="serif">Sidevisninger per dag</h2>
+    <div class="stat-bars" id="stBars">Laster …</div>
+  </section>
+  <div class="stats-grid">
+    <section class="stat-panel">
+      <h2 class="serif">Trafikkkilder</h2>
+      <table class="stat-tbl"><thead><tr><th>Kilde</th><th>Visninger</th></tr></thead><tbody id="stSources"></tbody></table>
+    </section>
+    <section class="stat-panel">
+      <h2 class="serif">Mest leste sider</h2>
+      <table class="stat-tbl"><thead><tr><th>Side</th><th>Visninger</th></tr></thead><tbody id="stPages"></tbody></table>
+    </section>
+  </div>
+  <p class="stats-ignore"><button type="button" class="link-btn" id="toggleSelf"></button></p>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
+<script>
+(function(){{
+  var m=document.querySelector('.stats-wrap'), api=m.dataset.statsApi, key=m.dataset.statsKey, days=30;
+  var NAMES={{google:'Google',pinterest:'Pinterest',bing:'Bing',duckduckgo:'DuckDuckGo',facebook:'Facebook',instagram:'Instagram',reddit:'Reddit',direct:'Direkte / bokmerke',internal:'Internt (klikk på siden)',other:'Annet'}};
+  function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c];}});}}
+  function load(d){{
+    days=d;
+    document.querySelectorAll('[data-days]').forEach(function(b){{var on=+b.dataset.days===d;b.className='btn '+(on?'btn-primary':'btn-outline');}});
+    document.getElementById('stPerLbl').textContent='Siste '+d+' dager';
+    fetch(api+'/oppskrift_get_stats',{{method:'POST',headers:{{'Content-Type':'application/json',apikey:key}},body:JSON.stringify({{p_days:d}})}})
+      .then(function(r){{return r.json();}})
+      .then(function(x){{
+        document.getElementById('stToday').textContent=x.today;
+        document.getElementById('stYest').textContent=x.yesterday;
+        document.getElementById('stTotal').textContent=x.total;
+        var max=1; (x.by_day||[]).forEach(function(r){{if(r.views>max)max=r.views;}});
+        document.getElementById('stBars').innerHTML=(x.by_day||[]).map(function(r){{
+          var pct=Math.round((r.views/max)*100);
+          return '<div class="stat-bar-col" title="'+esc(r.day)+': '+r.views+' visninger"><div class="stat-bar" style="height:'+Math.max(pct,r.views?4:0)+'%"></div><span>'+esc(r.day.slice(8))+'</span></div>';
+        }}).join('');
+        document.getElementById('stSources').innerHTML=(x.by_source||[]).length?(x.by_source||[]).map(function(r){{
+          return '<tr><td>'+esc(NAMES[r.source]||r.source)+'</td><td>'+r.views+'</td></tr>';
+        }}).join(''):'<tr><td colspan="2">Ingen data ennå</td></tr>';
+        document.getElementById('stPages').innerHTML=(x.top_pages||[]).length?(x.top_pages||[]).map(function(r){{
+          return '<tr><td><a href="'+esc(r.path)+'">'+esc(r.path)+'</a></td><td>'+r.views+'</td></tr>';
+        }}).join(''):'<tr><td colspan="2">Ingen data ennå</td></tr>';
+      }})
+      .catch(function(){{document.getElementById('stBars').textContent='Kunne ikke hente tall akkurat nå.';}});
+  }}
+  document.querySelectorAll('[data-days]').forEach(function(b){{b.addEventListener('click',function(){{load(+b.dataset.days);}});}});
+  document.getElementById('statsRefresh').addEventListener('click',function(){{load(days);}});
+  var ts=document.getElementById('toggleSelf');
+  function updSelf(){{var off=localStorage.getItem('oppskrift_no_track')==='1';ts.textContent=off?'Egne besøk ignoreres i denne nettleseren (klikk for å slå på telling)':'Ignorer mine egne besøk i denne nettleseren';}}
+  ts.addEventListener('click',function(){{if(localStorage.getItem('oppskrift_no_track')==='1')localStorage.removeItem('oppskrift_no_track');else localStorage.setItem('oppskrift_no_track','1');updSelf();}});
+  updSelf(); load(30);
+}})();
+</script>
+</body></html>'''
+
 def write(path, content):
     f = DIST / (LANGDIR + path); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(content, encoding='utf-8')
 
@@ -928,6 +1012,7 @@ for _lang in ('nb', 'en'):
 prep('nb')
 if not PREVIEW:
     write('404.html', page_404())
+    write('stats/index.html', page_stats())
     _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
     rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
