@@ -742,10 +742,10 @@ def fest_abs(n, size):
     v = hashlib.md5((ROOT / f'src/img/{n}-{size}.jpg').read_bytes()).hexdigest()[:6]
     return f'{SITE}/img/{n}-{size}.jpg?v={v}'
 def fest_minutes(txt):
-    """Grov tolkning av norsk tidstekst («1 time 30 minutter», «3 t 45 min»); deler etter «+» ignoreres."""
-    txt = txt.split('+')[0]; mn = 0
-    mh = re.search(r'(\d+)\s*(?:timer|time|t)\b', txt); mm = re.search(r'(\d+)\s*(?:minutter|min)\b', txt)
-    if mh: mn += int(mh.group(1)) * 60
+    """Grov tolkning av norsk tidstekst («1 time 30 minutter», «3 t 45 min», «2–2½ t»); deler etter «+» ignoreres. Ved intervall brukes øvre grense."""
+    txt = txt.split('+')[0].replace('½', '.5'); mn = 0
+    mh = re.search(r'(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(?:timer|time|t)\b', txt); mm = re.search(r'(\d+)\s*(?:minutter|min)\b', txt)
+    if mh: mn += round(float(mh.group(2) or mh.group(1)) * 60)
     if mm: mn += int(mm.group(1))
     return mn
 def fest_short(names, limit=150):

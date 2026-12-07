@@ -2,6 +2,7 @@
   "menus": [
     {
       "id": "elegant-tapas",
+      "published": "2026-11-28",
       "title": {
         "nb": "Elegant tapas",
         "en": "Elegant tapas"
@@ -1070,6 +1071,7 @@
     },
     {
       "id": "moderne-kjokken",
+      "published": "2026-11-28",
       "title": {
         "nb": "Moderne kjøkken",
         "en": "Modern cuisine"
@@ -2121,6 +2123,7 @@
     },
     {
       "id": "var",
+      "published": "2026-11-28",
       "theme": "var",
       "title": {
         "nb": "Vår",
@@ -3061,6 +3064,7 @@
     },
     {
       "id": "hav-og-storfe",
+      "published": "2026-11-28",
       "theme": "hav",
       "title": {
         "nb": "Hav og storfe",
