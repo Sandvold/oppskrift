@@ -1375,11 +1375,12 @@ if not PREVIEW:
         return email.utils.format_datetime(datetime.datetime.fromisoformat(d + 'T08:00:00+00:00'))
     FEED_SKIP = {'2026/11/char-siu-ribbe-kalrabistappe', '2026/11/pinnekjott-patatas-bravas'}  # pinnes manuelt 25. des.
     EN_FEED_SINCE = '2026-12-03'  # kun nye oppskrifter i /en/feed.xml, så tidligere publiserte engelske pins ikke legges ut dobbelt
+    FEST_FEED_SINCE = '2026-12-07'  # kun nye festmenyer og festretter i RSS, så eldre menyer ikke pinnes dobbelt
     def _build_feed(lang):
         prep(lang)
         pin_dir = 'pins-en' if lang == 'en' else 'pins'
         feed_url = f'{SITE}/{LANGDIR}feed.xml'
-        items = ''
+        entries = []
         pool = [x for x in new_first if x['slug'] not in FCANON and x['slug'] not in FEED_SKIP]
         if lang == 'en': pool = [x for x in pool if x['published'] >= EN_FEED_SINCE]
         for r in pool[:30]:
@@ -1388,12 +1389,34 @@ if not PREVIEW:
             pin = ROOT / f'src/{pin_dir}/{n}.jpg'
             pfile = pin if pin.exists() else (ROOT / f'src/img/{n}-1200.jpg')
             iu = f'{SITE}/{pin_dir}/{n}.jpg' if pin.exists() else f'{SITE}/img/{n}-1200.jpg'
+            entries.append((r['published'], r['title'], f'{SITE}/{LANGDIR}{r["slug"]}.html', SEO.get(r['slug'], {}).get('d') or r.get('note', ''), pfile, iu))
+        for m in _fest_data()['menus']:
+            pub = m.get('published') or ''
+            if pub < FEST_FEED_SINCE: continue
+            fseo = FEST_SEO.get(m['id'], {}).get(lang)
+            m_title = fseo[0] if fseo else m['title'][lang]
+            m_desc = fseo[1] if fseo else m['intro'][lang]
+            mpin = ROOT / f'src/{pin_dir}/fest-{m["id"]}.jpg'
+            first_img = next((c['image'] for c in m['courses'] if c.get('image')), None)
+            if mpin.exists():
+                entries.append((pub, m_title, f'{SITE}/{LANGDIR}fest/{m["id"]}/', m_desc, mpin, f'{SITE}/{pin_dir}/fest-{m["id"]}.jpg'))
+            elif first_img:
+                pfile = ROOT / f'src/img/{first_img}-1200.jpg'
+                entries.append((pub, m_title, f'{SITE}/{LANGDIR}fest/{m["id"]}/', m_desc, pfile, f'{SITE}/img/{first_img}-1200.jpg'))
+            for c in m['courses']:
+                if not (c.get('recipe') and c.get('image')): continue
+                img = c['image']
+                cpin = ROOT / f'src/{pin_dir}/{img}.jpg'
+                pfile = cpin if cpin.exists() else (ROOT / f'src/img/{img}-1200.jpg')
+                iu = f'{SITE}/{pin_dir}/{img}.jpg' if cpin.exists() else f'{SITE}/img/{img}-1200.jpg'
+                entries.append((pub, c['name'][lang], f'{SITE}/{LANGDIR}fest/{m["id"]}/{c["id"]}/', c['desc'][lang], pfile, iu))
+        entries.sort(key=lambda x: x[0], reverse=True)
+        items = ''
+        for pub, ttl, link, sd, pfile, iu in entries[:30]:
             plen = pfile.stat().st_size if pfile.exists() else 0
             pw, ph = _jpg_size(pfile)
-            link = f'{SITE}/{LANGDIR}{r["slug"]}.html'
-            sd = SEO.get(r['slug'], {}).get('d') or r.get('note', '')
-            items += (f'<item><title>{E(r["title"])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
-                      f'<pubDate>{_rfc(r["published"])}</pubDate><description>{E(sd)}</description>'
+            items += (f'<item><title>{E(ttl)}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
+                      f'<pubDate>{_rfc(pub)}</pubDate><description>{E(sd)}</description>'
                       f'<enclosure url="{iu}" type="image/jpeg" length="{plen}"/><media:content url="{iu}" medium="image" type="image/jpeg" width="{pw or 1000}" height="{ph or 1500}"/></item>\n')
         desc_txt = 'Recipes, feast menus and cookbook.' if lang == 'en' else 'Oppskrifter, festmenyer og kokebok.'
         write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
