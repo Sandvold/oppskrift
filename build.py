@@ -687,8 +687,8 @@ FEST_SEO = {
         'en': ('Tapas dinner party menu – 7 courses with wine', 'Complete seven-course tapas dinner party menu with recipes, wine pairings for every course and a make-ahead prep list.'),
     },
     'hav-og-storfe': {
-        'nb': ('Nyttårsmeny og festmeny – 7 retter med vin (Hav og storfe)', '7-retters festmeny til nyttårsaften og middagsselskap: sjømat og storfe med oppskrifter, vinmeny og preppeliste du kan lage dagen før.'),
-        'en': ('New Year\'s & feast menu – 7 courses with wine (Sea & beef)', 'Seven-course celebration and New Year\'s Eve menu with seafood and beef: recipes, wine pairings and a make-ahead prep list.'),
+        'nb': ('Høstmeny og festmeny – 7 retter med vin (Hav og storfe)', '7-retters høstmeny og festmeny til middagsselskap: sjømat og storfe med oppskrifter, vinmeny og preppeliste du kan lage dagen før.'),
+        'en': ('Autumn feast menu – 7 courses with wine (Sea & beef)', 'Seven-course autumn dinner party menu with seafood and beef: recipes, wine pairings and a make-ahead prep list.'),
     },
     'moderne-kjokken': {
         'nb': ('Gourmet festmeny – 7 retter du forbereder på forhånd', 'Moderne 7-retters festmeny til middagsselskap: oppskrifter, vinmeny og detaljert preppeliste så du kan sitte ved bordet med gjestene.'),
