@@ -228,7 +228,8 @@
     "steps": [
       {
         "nb": "Vask hendene og finn frem alt utstyret. Sett ovnen på 175 grader og kle formen med bakepapir.",
-        "en": "Wash your hands and gather all equipment. Preheat the oven to 175 °C and line the pan with parchment paper."
+        "en": "Wash your hands and gather all equipment. Preheat the oven to 175 °C and line the pan with parchment paper.",
+        "img": "brownies-1"
       },
       {
         "nb": "Smelt smøret i en kjele på lav varme sammen med olje, hvitt sukker, brunt sukker og vaniljeekstrakt. Ta kjelen av varmen.",
@@ -236,15 +237,18 @@
         "tip": {
           "nb": "Be en voksen hjelpe ved kokeplaten så smøret ikke spruter.",
           "en": "Ask an adult to help at the stove."
-        }
+        },
+        "img": "brownies-2"
       },
       {
         "nb": "Hell blandingen i en stor bolle og pisk inn eggene – ett eller alle – til røren blir blank og lysebrun.",
-        "en": "Pour the mixture into a large bowl and whisk in the eggs until glossy and light brown."
+        "en": "Pour the mixture into a large bowl and whisk in the eggs until glossy and light brown.",
+        "img": "brownies-3"
       },
       {
         "nb": "Bruk en sil og dryss mel, kakaopulver og salt ned i bollen. Rør forsiktig sammen med en slikkepott – stopp med én gang alt er blandet!",
-        "en": "Sift the flour, cocoa powder and salt into the bowl. Fold gently with a spatula and stop as soon as no dry flour remains!"
+        "en": "Sift the flour, cocoa powder and salt into the bowl. Fold gently with a spatula and stop as soon as no dry flour remains!",
+        "img": "brownies-4"
       },
       {
         "nb": "Hakk kokesjokoladen i biter. Rør inn mesteparten (tre fjerdedeler) av sjokoladen i røren, og spar resten til toppen.",
@@ -252,11 +256,13 @@
         "tip": {
           "nb": "Pass fingrene når du hakker sjokolade – bruk gjerne hjelp fra en voksen.",
           "en": "Watch your fingers when chopping chocolate – ask an adult to help if needed."
-        }
+        },
+        "img": "brownies-5"
       },
       {
         "nb": "Hell røren i formen, glatt ut toppen og dryss over resten av sjokoladebitene.",
-        "en": "Pour the batter into the pan, smooth the top and scatter the remaining chocolate chunks over it."
+        "en": "Pour the batter into the pan, smooth the top and scatter the remaining chocolate chunks over it.",
+        "img": "brownies-6"
       },
       {
         "nb": "Stek midt i ovnen i 25 minutter for ekstra myk og seig brownie (eller 35 minutter for en fastere kake).",
@@ -265,7 +271,8 @@
         "tip": {
           "nb": "Bruk grytekluter eller be en voksen ta ut formen. La kaken stå og hvile i 15–20 minutter før dere skjærer den i biter!",
           "en": "Use oven mitts or ask an adult to take out the pan. Let it rest for 15–20 minutes before slicing!"
-        }
+        },
+        "img": "brownies-7"
       }
     ]
   },
