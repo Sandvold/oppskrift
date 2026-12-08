@@ -1145,7 +1145,7 @@ def page_stats():
     var max=1; arr.forEach(function(r){{if(r[keyName]>max)max=r[keyName];}});
     el.innerHTML=arr.map(function(r){{
       var v=r[keyName]||0, pct=Math.round((v/max)*100);
-      return '<div class="stat-bar-col" title="'+esc(r.day)+': '+v+' '+label+'"><div class="stat-bar" style="height:'+Math.max(pct,v?4:0)+'%"></div><span>'+esc(r.day.slice(8))+'</span></div>';
+      return '<div class="stat-bar-col" title="'+esc(String(r.day).slice(0,10))+': '+v+' '+label+'"><div class="stat-bar" style="height:'+Math.max(pct,v?4:0)+'%"></div><span>'+esc(String(r.day).slice(8,10))+'</span></div>';
     }}).join('');
   }}
   function loadSupa(d){{
