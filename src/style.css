@@ -469,6 +469,44 @@ body.cook .ad-slot{display:none!important}
 .fh-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.5;flex:1}
 .fh-card .more{font-size:13.5px;font-weight:600;color:var(--terra-d);margin-top:6px}
 
+/* Barnekokebok (/barn/) og interaktiv steg-for-steg-visning */
+.tab-barn[aria-current="page"]{background:#2E7D5B;color:#fff}
+.btn-barn{background:#E8F5EE;border:1px solid #8CC6A7;color:#1D5C40;font-weight:600}
+.btn-barn:hover{background:#D5EDE0}
+.btn-barn-go{background:#2E7D5B;border:1px solid #2E7D5B;color:#fff;font-weight:700}
+.btn-barn-go:hover{background:#246549}
+.barn-hero{padding:44px 0 28px;background:linear-gradient(180deg,#EEF7F1 0%,var(--bg,#FAF8F5) 100%);border-bottom:1px solid var(--line)}
+.barn-eye{color:#2E7D5B}
+.barn-cat,.barn-pill{background:#2E7D5B;color:#fff}
+.barn-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.barn-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--cream);border:1px solid var(--line);color:var(--ink)}
+.barn-badge-warn{background:#FFF4D6;border-color:#E7C66C;color:#7A4E00}
+.barn-intro{font-size:16.5px;line-height:1.55;color:var(--ink)}
+.barn-prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:28px 0}
+.barn-tools-card{background:#F3FAF5;border-color:#CBE4D4}
+.barn-card-sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.barn-steps-card{margin-top:8px}
+.barn-step{align-items:flex-start}
+.barn-step-body{flex:1;min-width:0}
+.barn-step-body p{margin:0;font-size:17px;line-height:1.55}
+.barn-tip{margin-top:10px;padding:10px 14px;border-radius:10px;background:#FFF7DF;border:1px solid #EAD18A;color:#6E4900;font-size:14.5px;line-height:1.45}
+.barn-timer-btn{margin-top:10px;font-size:14px}
+.kid-modal[hidden]{display:none}
+.kid-modal{position:fixed;inset:0;z-index:200;background:#FAF8F5;display:flex;flex-direction:column}
+.kid-modal-in{max-width:780px;width:100%;margin:0 auto;padding:18px 20px 24px;height:100%;display:flex;flex-direction:column;gap:14px}
+.km-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.km-count{font-weight:700;color:#2E7D5B;font-size:15px}
+.km-prog{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.km-prog-bar{height:100%;background:#2E7D5B;transition:width .25s ease}
+.km-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 6px;overflow-y:auto}
+.km-num{width:64px;height:64px;border-radius:999px;background:#E8F5EE;color:#2E7D5B;display:grid;place-items:center;font-size:30px;font-weight:700;margin-bottom:18px}
+.km-text{font-size:clamp(22px,3.6vw,32px);line-height:1.42;max-width:640px;margin:0}
+.km-tip{max-width:580px;text-align:left;margin-top:18px;font-size:16px}
+.km-timer{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:14px 20px;border-radius:14px;background:#EEF7F1;border:1px solid #CBE4D4}
+.km-clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;color:#1D5C40;min-width:96px}
+.km-foot{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+.km-nav{flex:1;padding:14px 18px;font-size:17px;justify-content:center}
+
 .stat-card .delta{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px}
 .stat-card .delta.up{color:#1D6333}.stat-card .delta.down{color:#9A2F1B}
 .src-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}

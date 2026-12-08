@@ -1,0 +1,510 @@
+{
+  "2021/04/kanelboller-fungerer-egentlig-for-alle": {
+    "level": "middels",
+    "help": ["ovn", "plate", "maskin", "voksen"],
+    "intro": {
+      "nb": "Myke, saftige kanelboller med kremostglasur! Det er gøy å kjevle ut deigen, smøre på fyll og rulle sammen til en stor pølse.",
+      "en": "Soft, juicy cinnamon rolls with cream cheese frosting! Rolling out the dough, spreading the filling and slicing swirls is super fun."
+    },
+    "tools": {
+      "nb": ["Kjøkkenmaskin (eller stor bakebolle og sleiv)", "Liten kjele til å varme melk", "Målebeger og teskje/spiseskje", "Kjevle", "Smørkniv eller slikkepott", "Skarp kniv (til å skjære snurrer)", "Stor ildfast form eller stekebrett", "Bakepapir", "Håndmikser (til glasur)", "Grytekluter og kjøkkenhåndkle"],
+      "en": ["Stand mixer (or large bowl and wooden spoon)", "Small saucepan for warming milk", "Measuring cup and spoons", "Rolling pin", "Butter knife or spatula", "Sharp knife (for slicing rolls)", "Large baking dish or baking sheet", "Parchment paper", "Hand mixer (for frosting)", "Oven mitts and clean kitchen towel"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene godt med såpe og vann. Finn frem alt utstyret og alle ingrediensene på kjøkkenbenken før du starter.",
+        "en": "Wash your hands well with soap and water. Lay out all the equipment and ingredients on the counter before you start."
+      },
+      {
+        "nb": "Varm melken i en liten kjele til den er fingervarm (lunken, ikke varm!), og rør inn gjæren.",
+        "en": "Warm the milk in a small saucepan until lukewarm (not hot!), then stir in the yeast.",
+        "tip": {
+          "nb": "Kjenn med en ren finger – melken skal føles som lunkent badevann. Be en voksen hjelpe ved kokeplaten.",
+          "en": "Test with a clean finger – it should feel like warm bath water. Ask an adult to help at the stove."
+        }
+      },
+      {
+        "nb": "Rør sammen sukker, egg, eggeplomme, mykt smør og salt i en liten bolle.",
+        "en": "Stir together the sugar, egg, egg yolk, soft butter and salt in a small bowl."
+      },
+      {
+        "nb": "Ha melet i kjøkkenmaskinen, hell i melkeblandingen og eggeblandingen, og elt i 10 minutter til deigen er glatt og myk.",
+        "en": "Put the flour in the mixer, pour in the milk mixture and egg mixture, and knead for 10 minutes until smooth and elastic.",
+        "timer": 10,
+        "tip": {
+          "nb": "Sitter deigen fast i bunnen? Tilsett litt ekstra mel, én spiseskje om gangen. Pass på fingrene når maskinen går!",
+          "en": "Sticking to the bottom? Add a tablespoon of flour at a time. Keep fingers away while the mixer is running!"
+        }
+      },
+      {
+        "nb": "Legg et rent kjøkkenhåndkle over bollen og la deigen heve i 1 time til den blir dobbelt så stor.",
+        "en": "Cover the bowl with a clean kitchen towel and let the dough rise for 1 hour until doubled in size.",
+        "timer": 60
+      },
+      {
+        "nb": "Strø litt mel på benken og kjevle deigen ut til et flatt rektangel (ca. 1 cm tykt). Smør mykt smør over hele deigen, og dryss over brunt sukker og kanel.",
+        "en": "Dust the counter with flour and roll the dough into a flat rectangle (about 1 cm thick). Spread soft butter all over, then sprinkle with brown sugar and cinnamon."
+      },
+      {
+        "nb": "Rull deigen sammen fra langsiden til en lang pølse. Skjær pølsen i 8 store biter (eller 16 mindre barneboller) og legg dem i en form med bakepapir.",
+        "en": "Roll the dough from the long side into a log. Slice into 8 big pieces (or 16 smaller kid-sized rolls) and place in a parchment-lined dish.",
+        "tip": {
+          "nb": "Be en voksen hjelpe hvis du bruker skarp kniv til å skjære pølsen.",
+          "en": "Ask an adult to help if using a sharp knife to slice the log."
+        }
+      },
+      {
+        "nb": "Legg kjøkkenhåndkleet over formen og la bollene etterheve i 1 time. Mot slutten: sett ovnen på 180 grader.",
+        "en": "Cover the dish with the towel and let the rolls rise for 1 hour. Near the end, preheat the oven to 180 °C.",
+        "timer": 60
+      },
+      {
+        "nb": "Stek bollene midt i ovnen på 180 grader i 20–25 minutter (15–18 minutter hvis du lagde 16 små boller) til de er gyldne.",
+        "en": "Bake in the middle of the oven at 180 °C for 20–25 minutes (15–18 minutes for 16 smaller rolls) until golden.",
+        "timer": 20,
+        "tip": {
+          "nb": "Pass på – ovnen er veldig varm! Bruk grytekluter eller be en voksen ta ut formen.",
+          "en": "Careful – the oven is very hot! Use oven mitts or ask an adult to take the dish out."
+        }
+      },
+      {
+        "nb": "Mens bollene avkjøles i 10 minutter: visp sammen kremost, mykt smør, melis og vanilje til en luftig glasur, og smør den på de lune bollene!",
+        "en": "While the rolls cool for 10 minutes, whisk cream cheese, soft butter, powdered sugar and vanilla until fluffy, then spread on the warm rolls!",
+        "timer": 10
+      }
+    ]
+  },
+  "2026/11/julekjeks-appelsin-sjokolade": {
+    "level": "lett",
+    "help": ["ovn", "plate", "kniv", "voksen"],
+    "intro": {
+      "nb": "Myke, duftende julekjeks med appelsinskall og sjokoladebiter! Enkle å røre sammen og supergode rett fra brettet.",
+      "en": "Soft, fragrant Christmas cookies with orange zest and chocolate chunks! Easy to mix and delicious fresh off the tray."
+    },
+    "tools": {
+      "nb": ["Liten kjele", "Stor bakebolle", "Visp og slikkepott", "Rivjern (til appelsinskall)", "Skjærebrett og kniv (til sjokolade)", "Sil", "Vekt og teskje/spiseskje", "Stekebrett og bakepapir", "Grytekluter og rist"],
+      "en": ["Small saucepan", "Large mixing bowl", "Whisk and spatula", "Grater (for orange zest)", "Cutting board and knife (for chocolate)", "Sieve", "Kitchen scale and spoons", "Baking sheet and parchment paper", "Oven mitts and cooling rack"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene godt. Finn frem alt utstyret og vei opp alle ingrediensene før du begynner.",
+        "en": "Wash your hands well. Lay out all the equipment and weigh your ingredients before starting."
+      },
+      {
+        "nb": "Smelt smøret i en liten kjele på lav varme. Ta kjelen av platen når nesten alt er smeltet, og la det kjøle seg litt i 3–4 minutter.",
+        "en": "Melt the butter in a small saucepan over low heat. Take it off the heat when almost melted and let it cool for 3–4 minutes.",
+        "timer": 4,
+        "tip": {
+          "nb": "Be en voksen hjelpe ved kokeplaten. Smøret må ikke være glovarmt når egget skal oppi.",
+          "en": "Ask an adult for help at the stove. The butter should cool slightly before adding the egg."
+        }
+      },
+      {
+        "nb": "Hell smøret i bakebollen og rør inn brunt sukker og vanlig sukker. Ha i vaniljeekstrakt og egget, og rør godt til røren blir lysere.",
+        "en": "Pour the butter into the bowl and stir in brown sugar and white sugar. Add vanilla and the egg, and stir well until lighter in color."
+      },
+      {
+        "nb": "Vask appelsinen godt og riv bare det ytterste oransje skallet rett ned i bollen. Hakke kokesjokoladen i biter på skjærebrettet.",
+        "en": "Wash the orange well and grate only the outer orange zest into the bowl. Chop the dark chocolate into chunks on a cutting board.",
+        "tip": {
+          "nb": "Pass fingrene på rivjernet og kniven – spør gjerne en voksen om hjelp til å hakke sjokoladen.",
+          "en": "Watch your fingers on the grater and knife – ask an adult to help chop the chocolate."
+        }
+      },
+      {
+        "nb": "Sikt mel, kanel, bakepulver, nellik og en klype salt ned i bollen. Rør forsiktig til det akkurat blir en deig, og vend inn sjokoladebitene.",
+        "en": "Sift flour, cinnamon, baking powder, cloves and a pinch of salt into the bowl. Stir gently until just combined, then fold in the chocolate."
+      },
+      {
+        "nb": "Sett ovnen på 180 grader. Legg bakepapir på et stekebrett. Form 12 runde kuler (ca. 1,5–2 spiseskjeer deig per kjeks) med god avstand på brettet, trykk dem lett flate og dryss over litt havsalt.",
+        "en": "Preheat the oven to 180 °C. Line a baking sheet with parchment. Roll 12 balls (about 1.5–2 tbsp each) with plenty of space between them, press lightly and sprinkle with sea salt."
+      },
+      {
+        "nb": "Stek kjeksene midt i ovnen i 9–10 minutter. De skal fortsatt være litt myke når du tar dem ut!",
+        "en": "Bake in the middle of the oven for 9–10 minutes. They should still feel a little soft when you take them out!",
+        "timer": 10,
+        "tip": {
+          "nb": "Bruk grytekluter eller be en voksen ta ut brettet. La kjeksene hvile på brettet i 5 minutter før du flytter dem til en rist.",
+          "en": "Use oven mitts or ask an adult to remove the tray. Let the cookies rest on the tray for 5 minutes before moving to a rack."
+        }
+      }
+    ]
+  },
+  "2021/04/brownied": {
+    "level": "lett",
+    "help": ["ovn", "plate", "kniv", "voksen"],
+    "intro": {
+      "nb": "Superseig sjokoladebrownie med sprø topp! Alt røres sammen i én kjele/bolle – enkelt å lage og magisk godt.",
+      "en": "Super fudgy chocolate brownie with a crackly top! Everything mixes together easily in one bowl."
+    },
+    "tools": {
+      "nb": ["Ildfast form (ca. 20x30 cm)", "Bakepapir", "Kjele (til å smelte smør)", "Stor bakebolle", "Visp og slikkepott", "Sil (til mel og kakao)", "Skjærebrett og kniv (til sjokolade)", "Vekt og måleskjeer", "Grytekluter"],
+      "en": ["Baking pan (about 20x30 cm)", "Parchment paper", "Saucepan (to melt butter)", "Large mixing bowl", "Whisk and spatula", "Sieve (for flour and cocoa)", "Cutting board and knife (for chocolate)", "Kitchen scale and measuring spoons", "Oven mitts"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene og finn frem alt utstyret. Sett ovnen på 175 grader og kle formen med bakepapir.",
+        "en": "Wash your hands and gather all equipment. Preheat the oven to 175 °C and line the pan with parchment paper."
+      },
+      {
+        "nb": "Smelt smøret i en kjele på lav varme sammen med olje, hvitt sukker, brunt sukker og vaniljeekstrakt. Ta kjelen av varmen.",
+        "en": "Melt the butter in a saucepan over low heat with the oil, white sugar, brown sugar and vanilla. Remove from the heat.",
+        "tip": {
+          "nb": "Be en voksen hjelpe ved kokeplaten så smøret ikke spruter.",
+          "en": "Ask an adult to help at the stove."
+        }
+      },
+      {
+        "nb": "Hell blandingen i en stor bolle og pisk inn eggene – ett eller alle – til røren blir blank og lysebrun.",
+        "en": "Pour the mixture into a large bowl and whisk in the eggs until glossy and light brown."
+      },
+      {
+        "nb": "Bruk en sil og dryss mel, kakaopulver og salt ned i bollen. Rør forsiktig sammen med en slikkepott – stopp med én gang alt er blandet!",
+        "en": "Sift the flour, cocoa powder and salt into the bowl. Fold gently with a spatula and stop as soon as no dry flour remains!"
+      },
+      {
+        "nb": "Hakk kokesjokoladen i biter. Rør inn mesteparten (tre fjerdedeler) av sjokoladen i røren, og spar resten til toppen.",
+        "en": "Chop the dark chocolate. Fold three-quarters of it into the batter and save the rest for the top.",
+        "tip": {
+          "nb": "Pass fingrene når du hakker sjokolade – bruk gjerne hjelp fra en voksen.",
+          "en": "Watch your fingers when chopping chocolate – ask an adult to help if needed."
+        }
+      },
+      {
+        "nb": "Hell røren i formen, glatt ut toppen og dryss over resten av sjokoladebitene.",
+        "en": "Pour the batter into the pan, smooth the top and scatter the remaining chocolate chunks over it."
+      },
+      {
+        "nb": "Stek midt i ovnen i 25 minutter for ekstra myk og seig brownie (eller 35 minutter for en fastere kake).",
+        "en": "Bake in the middle of the oven for 25 minutes for extra fudgy brownies (or 35 minutes for a firmer cake).",
+        "timer": 25,
+        "tip": {
+          "nb": "Bruk grytekluter eller be en voksen ta ut formen. La kaken stå og hvile i 15–20 minutter før dere skjærer den i biter!",
+          "en": "Use oven mitts or ask an adult to take out the pan. Let it rest for 15–20 minutes before slicing!"
+        }
+      }
+    ]
+  },
+  "2018/08/pizzadeig": {
+    "level": "lett",
+    "help": ["maskin"],
+    "intro": {
+      "nb": "Lag din egen pizzabunn fra bunnen av! Ingen varme plater trengs for deigen – bare gøy å elte og forme.",
+      "en": "Make your own pizza dough from scratch! No hot stove needed for the dough – just fun kneading and shaping."
+    },
+    "tools": {
+      "nb": ["Stor bakebolle (eller kjøkkenmaskin)", "Målebeger og måleskjeer", "Sleiv", "Rent kjøkkenhåndkle eller plastfolie", "Kjevle (valgfritt)"],
+      "en": ["Large mixing bowl (or stand mixer)", "Measuring cup and spoons", "Wooden spoon", "Clean kitchen towel or plastic wrap", "Rolling pin (optional)"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene godt og finn frem alt utstyret og ingrediensene.",
+        "en": "Wash your hands well and lay out all the equipment and ingredients."
+      },
+      {
+        "nb": "Ha mel, gjær, sukker, salt (og litt hvitløkspulver hvis du vil) i bollen, og rør det tørre godt sammen.",
+        "en": "Put the flour, yeast, sugar, salt (and garlic powder if using) into the bowl and stir the dry ingredients together."
+      },
+      {
+        "nb": "Mål opp lunkent vann fra springen (kjenn med en finger at det er lunkent, ikke varmt) og hell i bollen sammen med oljen.",
+        "en": "Measure lukewarm tap water (test with a finger so it is warm, not hot) and pour it into the bowl with the oil."
+      },
+      {
+        "nb": "Elt deigen godt i ca. 15 minutter for hånd (eller 10 minutter i kjøkkenmaskin). Den er litt klissete i starten, men blir glatt og fin etter hvert!",
+        "en": "Knead the dough well for about 15 minutes by hand (or 10 minutes in a mixer). It feels sticky at first, then turns smooth and stretchy!",
+        "timer": 15,
+        "tip": {
+          "nb": "Hvis du bruker kjøkkenmaskin, hold fingrene unna bollen mens den går.",
+          "en": "If using a stand mixer, keep your fingers away from the bowl while it runs."
+        }
+      },
+      {
+        "nb": "Dekk bollen med et kjøkkenhåndkle og la deigen heve i minst 40 minutter (eller i kjøleskap over natten). Så er den klar til å bakes ut med pizzasaus og favorittfyllet ditt!",
+        "en": "Cover the bowl with a towel and let the dough rise for at least 40 minutes (or overnight in the fridge). Then shape and top with pizza sauce and your favorite toppings!",
+        "timer": 40
+      }
+    ]
+  },
+  "2018/08/pizzasaus-1-fersk": {
+    "level": "middels",
+    "help": ["plate", "kniv", "maskin", "voksen"],
+    "intro": {
+      "nb": "Ekte, søt og smakfull pizzasaus av ferske tomater – mye bedre enn saus fra glass!",
+      "en": "Real, sweet and flavorful pizza sauce made from fresh tomatoes – way better than store-bought!"
+    },
+    "tools": {
+      "nb": ["Skjærebrett og kniv", "Stor stekepanne eller vid kjele", "Sleiv eller stekespade", "Stavmikser (og høy beholder eller kjele)", "Teskje"],
+      "en": ["Cutting board and knife", "Large frying pan or wide pot", "Wooden spoon", "Immersion blender", "Teaspoon"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene og skyll tomatene. Del de to store tomatene i fire biter, skrell løken og del den i store biter, og skrell hvitløksfeddene.",
+        "en": "Wash your hands and rinse the tomatoes. Quarter the two large tomatoes, peel and roughly chop the onions, and peel the garlic cloves.",
+        "tip": {
+          "nb": "Bruk en voksen som hjelper hvis kniven er skarp – løk kan også svi litt i øynene!",
+          "en": "Ask an adult to help with the sharp knife – onions can sting your eyes too!"
+        }
+      },
+      {
+        "nb": "Varm opp en stor panne eller kjele med en god klunk olje. Ha i cherrytomatene og la dem frese i 2 minutter.",
+        "en": "Heat a large pan or pot with a generous splash of oil. Add the cherry tomatoes and let them sizzle for 2 minutes.",
+        "timer": 2,
+        "tip": {
+          "nb": "Pass på! Pannen er varm og oljen kan sprute litt – be en voksen stå sammen med deg.",
+          "en": "Watch out! The pan is hot and oil can splatter – have an adult stand with you."
+        }
+      },
+      {
+        "nb": "Ha i hele hvitløksfedd, løk og litt chiliflakes (dropp chili hvis du vil ha helt mild saus). Rør rundt til cherrytomatene blir myke, og ha i de store tomatene.",
+        "en": "Add the garlic cloves, onion and a pinch of chili flakes (skip chili for a mild sauce). Stir until the cherry tomatoes soften, then add the big tomatoes."
+      },
+      {
+        "nb": "Skru ned varmen når tomatene er myke. Ha i halvparten av basilikum/oregano, laurbærblad, spisskummen (cumin) og litt pepper. La sausen småputre i 25 minutter.",
+        "en": "Turn down the heat once the tomatoes soften. Add half the herbs, bay leaves, cumin and pepper. Let the sauce simmer gently for 25 minutes.",
+        "timer": 25
+      },
+      {
+        "nb": "Ha i resten av urtene og en klype salt, og la det putre i 5 minutter til.",
+        "en": "Add the remaining herbs and a pinch of salt, and simmer for 5 more minutes.",
+        "timer": 5
+      },
+      {
+        "nb": "Ta kjelen av varmen. Plukk ut løkbitene, hvitløksfeddene og laurbærbladene med en skje. Kjør resten helt glatt med en stavmikser – tilsett litt vann hvis den er tykk!",
+        "en": "Take the pot off the heat. Fish out the onion chunks, garlic cloves and bay leaves with a spoon. Blend the rest smooth with an immersion blender – add a splash of water if too thick!",
+        "tip": {
+          "nb": "Stavmikseren har skarpt blad og sausen er varm – be en voksen hjelpe med å kjøre sausen glatt.",
+          "en": "The blender blade is sharp and the sauce is hot – ask an adult to help blend it smooth."
+        }
+      }
+    ]
+  },
+  "2021/04/pitabrd": {
+    "level": "lett",
+    "help": ["ovn", "maskin", "voksen"],
+    "intro": {
+      "nb": "Det er nesten magisk å se pitabrødene blåse seg opp som ballonger i ovnen! Perfekt til taco, kylling eller salat.",
+      "en": "Watching pita breads puff up like little balloons in the oven is pure magic! Great for tacos, chicken or salad."
+    },
+    "tools": {
+      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Vekt og måleskjeer", "Kjevle", "Stekebrett (eller pizzastein)", "Rent kjøkkenhåndkle", "Grytekluter og stekespade"],
+      "en": ["Stand mixer (or large bowl)", "Kitchen scale and measuring spoons", "Rolling pin", "Baking sheet (or pizza stone)", "Clean kitchen towel", "Oven mitts and spatula"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene og finn frem alt utstyret og ingrediensene.",
+        "en": "Wash your hands and gather all equipment and ingredients."
+      },
+      {
+        "nb": "Ha mel, gjær, salt, sukker og lunkent vann i bollen. Elt alt sammen i ca. 10 minutter til deigen er glatt og myk.",
+        "en": "Put flour, yeast, salt, sugar and lukewarm water in the bowl. Knead for about 10 minutes until smooth and soft.",
+        "timer": 10
+      },
+      {
+        "nb": "Legg et kjøkkenhåndkle over bollen og la deigen heve i 30 minutter.",
+        "en": "Cover the bowl with a kitchen towel and let the dough rise for 30 minutes.",
+        "timer": 30
+      },
+      {
+        "nb": "Sett ovnen på 220 grader med et tomt stekebrett inni, så brettet blir skikkelig varmt!",
+        "en": "Preheat the oven to 220 °C with an empty baking sheet inside so the tray gets super hot!",
+        "tip": {
+          "nb": "Husk at stekebrettet inni ovnen blir kjempevarmt – be en voksen hjelpe når dere skal legge på brødene.",
+          "en": "Remember the tray inside the oven gets scorching hot – ask an adult to help when placing the dough on it."
+        }
+      },
+      {
+        "nb": "Strø litt mel på benken, del deigen i 8 like store biter, og kjevle hver bit ut til en runding som er ca. 1 cm tykk.",
+        "en": "Dust the counter with flour, divide the dough into 8 equal pieces, and roll each into a round about 1 cm thick."
+      },
+      {
+        "nb": "Legg pitabrødene forsiktig over på det varme brettet og stek i ca. 3 minutter til de blåser seg opp og får litt farge i kantene.",
+        "en": "Carefully place the pita rounds on the hot tray and bake for about 3 minutes until they puff up and color slightly at the edges.",
+        "timer": 3,
+        "tip": {
+          "nb": "Titt gjennom ovnsglasset – det er kjempegøy å se dem blåse seg opp! Bruk grytekluter og pakk de ferdige brødene i et rent kjøkkenhåndkle så de holder seg myke.",
+          "en": "Peek through the oven window – it's awesome watching them puff up! Use oven mitts and wrap finished pitas in a clean towel to keep them soft."
+        }
+      }
+    ]
+  },
+  "2021/04/hjemmelaget-baguette": {
+    "level": "lett",
+    "help": ["ovn", "maskin", "voksen"],
+    "intro": {
+      "nb": "Knallgode, sprø baguetter med bare fem helt vanlige ingredienser! Kjempegøy å rulle ut til lange pølser.",
+      "en": "Delicious, crispy baguettes with just five everyday ingredients! Fun to roll out into long loaves."
+    },
+    "tools": {
+      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Vekt, målebeger og teskje", "Stekebrett (eller baguetteform)", "Bakepapir", "Rent kjøkkenhåndkle", "Grytekluter"],
+      "en": ["Stand mixer (or large bowl)", "Kitchen scale, measuring cup and teaspoon", "Baking sheet (or baguette pan)", "Parchment paper", "Clean kitchen towel", "Oven mitts"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene godt og finn frem utstyr og ingredienser.",
+        "en": "Wash your hands well and lay out all equipment and ingredients."
+      },
+      {
+        "nb": "Bland mel, sukker, salt og gjær i bollen. Hell i lunkent vann og elt deigen godt i ca. 10 minutter til den er smidig.",
+        "en": "Mix flour, sugar, salt and yeast in the bowl. Pour in lukewarm water and knead for about 10 minutes until elastic.",
+        "timer": 10
+      },
+      {
+        "nb": "Legg et kjøkkenhåndkle over bollen og la deigen heve i 45 minutter.",
+        "en": "Cover the bowl with a kitchen towel and let the dough rise for 45 minutes.",
+        "timer": 45
+      },
+      {
+        "nb": "Del deigen i tre like store biter på en melet benk. Rull hver bit ut til en lang baguette-pølse og legg dem på et stekebrett med bakepapir.",
+        "en": "Divide the dough into three equal pieces on a floured counter. Roll each into a long baguette shape and place on a parchment-lined baking sheet."
+      },
+      {
+        "nb": "Legg håndkleet over og la baguettene etterheve i 30 minutter. Sett ovnen på 200 grader mens de hever.",
+        "en": "Cover with the towel and let rise for 30 minutes. Preheat the oven to 200 °C while they rise.",
+        "timer": 30
+      },
+      {
+        "nb": "Stek baguettene midt i ovnen på 200 grader i 20 minutter til de er gyldne og sprø!",
+        "en": "Bake in the middle of the oven at 200 °C for 20 minutes until golden and crisp!",
+        "timer": 20,
+        "tip": {
+          "nb": "Bruk grytekluter eller be en voksen ta ut brettet. La baguettene kjøle seg litt før dere skjærer i dem.",
+          "en": "Use oven mitts or ask an adult to take out the tray. Let the baguettes cool a few minutes before slicing."
+        }
+      }
+    ]
+  },
+  "2021/04/hjemmelaget-pasta": {
+    "level": "middels",
+    "help": ["plate", "maskin", "kniv", "voksen"],
+    "intro": {
+      "nb": "Å lage egen pasta av bare mel og egg føles som å leke med deilig modellkitt – og så kan dere spise den etterpå!",
+      "en": "Making fresh pasta from just flour and eggs feels like playing with delicious dough – and then you get to eat it!"
+    },
+    "tools": {
+      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Målebeger og teskje", "Plastfolie", "Kjevle (eller pastamaskin)", "Kniv eller pizzahjul (til å skjære strimler)", "Stor kjele til koking", "Dørslag (sil) og grytekluter"],
+      "en": ["Stand mixer (or large bowl)", "Measuring cup and teaspoon", "Plastic wrap", "Rolling pin (or pasta machine)", "Knife or pizza cutter (for slicing strips)", "Large pot for boiling", "Colander and oven mitts"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene godt og finn frem alt utstyret.",
+        "en": "Wash your hands well and gather all equipment."
+      },
+      {
+        "nb": "Knekk eggene i bollen (pass på at det ikke kommer skall oppi!) og visp dem sammen med saltet.",
+        "en": "Crack the eggs into the bowl (watch out for shells!) and whisk them together with the salt."
+      },
+      {
+        "nb": "Tilsett melet (og 2 eggeplommer eller 2 ss vann) og elt til du får en fast deigklump. Er deigen for tørr? Ha i 1 spiseskje vann om gangen.",
+        "en": "Add the flour (and 2 egg yolks or 2 tbsp water) and knead into a firm dough ball. Too dry? Add 1 tablespoon of water at a time.",
+        "timer": 3
+      },
+      {
+        "nb": "Kna deigen et par minutter for hånd på benken til den er en glatt ball. Pakk den godt inn i plastfolie og la den hvile i 30 minutter.",
+        "en": "Knead by hand for a couple of minutes until smooth. Wrap tightly in plastic wrap and let rest for 30 minutes.",
+        "timer": 30
+      },
+      {
+        "nb": "Strø godt med mel på benken. Kjevle deigen så tynt du klarer (eller kjør den gjennom pastamaskin med en voksen). Skjær i fine strimler og dryss litt mel over så de ikke klistrer seg sammen.",
+        "en": "Dust the counter well with flour. Roll the dough as thin as you can (or run through a pasta machine with an adult). Cut into strips and dust with flour so they don't stick.",
+        "tip": {
+          "nb": "Pizzahjul er kjempelett og trygt for barn å bruke til å skjære pastastrimler!",
+          "en": "A pizza cutter is super easy for kids to use for slicing pasta strips!"
+        }
+      },
+      {
+        "nb": "Kok opp en stor kjele med godt saltet vann. Legg pastaen forsiktig oppi og kok i 4 minutter. Hell av vannet i et dørslag og server med smør, ost eller tomatsaus!",
+        "en": "Bring a large pot of salted water to a boil. Gently drop in the pasta and boil for 4 minutes. Drain in a colander and serve with butter, cheese or tomato sauce!",
+        "timer": 4,
+        "tip": {
+          "nb": "Kokende vann er kjempevarmt – la alltid en voksen helle av pastavannet i vasken!",
+          "en": "Boiling water is very hot – always let an adult drain the pasta in the sink!"
+        }
+      }
+    ]
+  },
+  "2021/04/deig-som-passer-til-alt-fra-burgerbrd": {
+    "level": "lett",
+    "help": ["ovn", "maskin", "voksen"],
+    "intro": {
+      "nb": "Én superenkel gjærdeig som kan bli både myke burgerbrød, pølsebrød og deilige pizzasnurrer!",
+      "en": "One super easy yeast dough that makes soft burger buns, hot dog buns or yummy pizza rolls!"
+    },
+    "tools": {
+      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Vekt, målebeger og teskje", "Kjevle (hvis dere lager pizzasnurrer)", "Stekebrett og bakepapir", "Rent kjøkkenhåndkle", "Grytekluter"],
+      "en": ["Stand mixer (or large bowl)", "Kitchen scale, measuring cup and teaspoon", "Rolling pin (if making pizza rolls)", "Baking sheet and parchment paper", "Clean kitchen towel", "Oven mitts"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene og finn frem alt utstyret og ingrediensene.",
+        "en": "Wash your hands and gather all equipment and ingredients."
+      },
+      {
+        "nb": "Ha mel, tørrgjær, salt, mykt smør og lunken melk i bollen. Elt alt godt sammen i 10 minutter til deigen er myk og glatt.",
+        "en": "Put flour, dry yeast, salt, soft butter and lukewarm milk in the bowl. Knead well for 10 minutes until soft and smooth.",
+        "timer": 10
+      },
+      {
+        "nb": "Legg et rent kjøkkenhåndkle over bollen og la deigen heve i 1 time.",
+        "en": "Cover the bowl with a clean towel and let the dough rise for 1 hour.",
+        "timer": 60
+      },
+      {
+        "nb": "Form deigen til det du vil lage! Rull litt flate boller til burgerbrød, eller kjevle ut et rektangel, ha på pizzasaus og ost, rull sammen og skjær i skiver til pizzasnurrer. Legg dem på bakepapir.",
+        "en": "Shape into whatever you like! Roll slightly flat buns for burgers, or roll out flat, spread pizza sauce and cheese, roll up and slice for pizza rolls. Place on parchment paper."
+      },
+      {
+        "nb": "Legg håndkleet over og la dem etterheve i 45 minutter. Sett ovnen på 215 grader mot slutten av hevingen.",
+        "en": "Cover with the towel and let rise for 45 minutes. Preheat the oven to 215 °C near the end.",
+        "timer": 45
+      },
+      {
+        "nb": "Stek midt i ovnen på 215 grader i ca. 15 minutter til de er gyldne og fine!",
+        "en": "Bake in the middle of the oven at 215 °C for about 15 minutes until golden!",
+        "timer": 15,
+        "tip": {
+          "nb": "Ovnen er veldig varm – bruk grytekluter eller be en voksen ta ut stekebrettet.",
+          "en": "The oven is very hot – use oven mitts or ask an adult to take out the tray."
+        }
+      }
+    ]
+  },
+  "2018/02/thai-omelett": {
+    "level": "lett",
+    "help": ["plate", "voksen"],
+    "intro": {
+      "nb": "Verdens raskeste, luftigste omelett med sprø kanter – klar på bare 10 minutter! Supergod over varm ris.",
+      "en": "The fastest, fluffiest omelet with crispy edges – ready in just 10 minutes! Amazing over warm rice."
+    },
+    "tools": {
+      "nb": ["Liten bolle", "Gaffel eller visp", "Spiseskje", "Stekepanne", "Stekespade", "Tallerken"],
+      "en": ["Small bowl", "Fork or whisk", "Tablespoon", "Frying pan", "Spatula", "Plate"]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene og finn frem alt utstyret og ingrediensene.",
+        "en": "Wash your hands and lay out all equipment and ingredients."
+      },
+      {
+        "nb": "Knekk de 3 eggene i bollen. Ha i soyasaus (og litt finhakket stekt svinekjøtt hvis du vil ha det med).",
+        "en": "Crack the 3 eggs into the bowl. Add the soy sauce (and finely chopped pork if using)."
+      },
+      {
+        "nb": "Pisk eggene skikkelig godt med en gaffel eller visp til det skummer litt på toppen – det gjør omeletten ekstra luftig!",
+        "en": "Whisk the eggs really well with a fork or whisk until slightly foamy on top – that makes the omelet super fluffy!"
+      },
+      {
+        "nb": "Varm opp en stekepanne på høy varme med rikelig med olje (ca. 2–3 spiseskjeer).",
+        "en": "Heat a frying pan over high heat with plenty of oil (about 2–3 tablespoons).",
+        "tip": {
+          "nb": "Varm olje i panne kan sprute! Be alltid en voksen hjelpe når du steker på høy varme.",
+          "en": "Hot oil in a pan can splatter! Always have an adult help when frying on high heat."
+        }
+      },
+      {
+        "nb": "Hell eggene forsiktig i den varme pannen. Se hvordan den bobler opp! Når bunnen er fast og gyllen, bretter du den sammen med stekespaden, snur den og steker i 1–2 minutter til.",
+        "en": "Pour the eggs carefully into the hot pan and watch it puff up! Once set and golden underneath, fold it over with the spatula, flip and fry for 1–2 more minutes.",
+        "timer": 2
+      }
+    ]
+  }
+}

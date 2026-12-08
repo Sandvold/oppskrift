@@ -50,13 +50,13 @@
   });
 
   // ---------- Forside: søk og filter ----------
-  var st = { q: '', cat: 'all', quick: false, fav: false, sort: 'default' };
+  var st = { q: '', cat: 'all', quick: false, fav: false, barn: false, sort: 'default' };
   var grid = $('#grid');
   function applyFilters() {
     if (!grid) return;
     var cards = $$('.card', grid), n = 0, q = st.q.trim().toLowerCase();
     cards.forEach(function (c) {
-      var ok = (st.cat === 'all' || (' ' + c.dataset.cats + ' ').indexOf(' ' + st.cat + ' ') > -1) && (!st.quick || +c.dataset.min <= 30) && (!st.fav || favs.indexOf(c.dataset.slug) > -1) && (!q || c.dataset.search.indexOf(q) > -1);
+      var ok = (st.cat === 'all' || (' ' + c.dataset.cats + ' ').indexOf(' ' + st.cat + ' ') > -1) && (!st.quick || +c.dataset.min <= 30) && (!st.fav || favs.indexOf(c.dataset.slug) > -1) && (!st.barn || c.dataset.barn === '1') && (!q || c.dataset.search.indexOf(q) > -1);
       c.hidden = !ok; if (ok) n++;
     });
     var arr = cards.slice();
@@ -66,20 +66,23 @@
     else arr.sort(function (a, b) { return a.dataset.ord - b.dataset.ord; });
     arr.forEach(function (c) { grid.appendChild(c); });
     $('#counter').textContent = L('Viser ' + n + ' av ' + cards.length + ' oppskrifter', 'Showing ' + n + ' of ' + cards.length + ' recipes');
-    var any = st.q || st.cat !== 'all' || st.quick || st.fav;
+    var any = st.q || st.cat !== 'all' || st.quick || st.fav || st.barn;
     $('#reset').hidden = !any; $('#empty').hidden = n > 0;
     $('#quick').setAttribute('aria-pressed', st.quick); $('#onlyFav').setAttribute('aria-pressed', st.fav);
+    var ob = $('#onlyBarn'); if (ob) ob.setAttribute('aria-pressed', st.barn);
     $$('.pill').forEach(function (p) { p.classList.toggle('active', p.dataset.cat === st.cat); });
   }
   if (grid) {
     $('#q').addEventListener('input', function (e) { st.q = e.target.value; applyFilters(); });
     $('#quick').addEventListener('click', function () { st.quick = !st.quick; applyFilters(); });
+    var ob = $('#onlyBarn'); if (ob) ob.addEventListener('click', function () { st.barn = !st.barn; applyFilters(); });
     $('#onlyFav').addEventListener('click', function () { st.fav = !st.fav; applyFilters(); });
     $('#sort').addEventListener('change', function (e) { st.sort = e.target.value; applyFilters(); });
     $('#pills').addEventListener('click', function (e) { var p = e.target.closest('.pill'); if (p) { st.cat = p.dataset.cat; applyFilters(); } });
-    function reset() { st = { q: '', cat: 'all', quick: false, fav: false, sort: 'default' }; $('#q').value = ''; $('#sort').value = 'default'; applyFilters(); }
+    function reset() { st = { q: '', cat: 'all', quick: false, fav: false, barn: false, sort: 'default' }; $('#q').value = ''; $('#sort').value = 'default'; applyFilters(); }
     $('#reset').addEventListener('click', reset); $('#empty-reset').addEventListener('click', reset);
     if (location.hash === '#favoritter') { st.fav = true; }
+    if (location.hash === '#barn') { st.barn = true; }
     applyFilters();
   }
 
@@ -239,6 +242,144 @@
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.ftabbtn); if (history.replaceState) history.replaceState(null, '', b.dataset.ftabbtn === 'prep' ? '#preppeliste' : location.pathname + location.search); }); });
     if (location.hash === '#preppeliste') show('prep');
+  })();
+
+  // ---------- Barnekokebok: filter på /barn/ ----------
+  var bgrid = $('#barnGrid');
+  if (bgrid) (function () {
+    var bst = { q: '', lv: 'all', noOvn: false, noPlate: false, noKniv: false, quick: false };
+    function applyBarn() {
+      var cards = $$('.barn-card', bgrid), n = 0, q = bst.q.trim().toLowerCase();
+      cards.forEach(function (c) {
+        var h = ' ' + (c.dataset.help || '') + ' ';
+        var ok = (bst.lv === 'all' || c.dataset.level === bst.lv) &&
+          (!bst.noOvn || h.indexOf(' ovn ') === -1) &&
+          (!bst.noPlate || h.indexOf(' plate ') === -1) &&
+          (!bst.noKniv || h.indexOf(' kniv ') === -1) &&
+          (!bst.quick || +c.dataset.min <= 30) &&
+          (!q || (c.dataset.search || '').indexOf(q) > -1);
+        c.hidden = !ok; if (ok) n++;
+      });
+      $('#bCounter').textContent = L('Viser ' + n + ' av ' + cards.length + ' barneoppskrifter', 'Showing ' + n + ' of ' + cards.length + ' kids recipes');
+      var any = bst.q || bst.lv !== 'all' || bst.noOvn || bst.noPlate || bst.noKniv || bst.quick;
+      $('#bReset').hidden = !any; $('#bEmpty').hidden = n > 0;
+      $$('[data-blv]').forEach(function (p) { p.classList.toggle('active', p.dataset.blv === bst.lv); });
+      $$('[data-bfilt]').forEach(function (b) {
+        var k = b.dataset.bfilt;
+        var on = (k === 'no-ovn' && bst.noOvn) || (k === 'no-plate' && bst.noPlate) || (k === 'no-kniv' && bst.noKniv) || (k === 'quick' && bst.quick);
+        b.setAttribute('aria-pressed', on);
+      });
+    }
+    $('#bq').addEventListener('input', function (e) { bst.q = e.target.value; applyBarn(); });
+    $$('[data-bfilt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.bfilt;
+        if (k === 'no-ovn') bst.noOvn = !bst.noOvn;
+        else if (k === 'no-plate') bst.noPlate = !bst.noPlate;
+        else if (k === 'no-kniv') bst.noKniv = !bst.noKniv;
+        else if (k === 'quick') bst.quick = !bst.quick;
+        applyBarn();
+      });
+    });
+    $('#bPills').addEventListener('click', function (e) { var p = e.target.closest('[data-blv]'); if (p) { bst.lv = p.dataset.blv; applyBarn(); } });
+    function bReset() { bst = { q: '', lv: 'all', noOvn: false, noPlate: false, noKniv: false, quick: false }; $('#bq').value = ''; applyBarn(); }
+    $('#bReset').addEventListener('click', bReset);
+    $('#bEmptyReset').addEventListener('click', bReset);
+    applyBarn();
+  })();
+
+  // ---------- Barnekokebok: interaktiv 1-steg-om-gangen-visning + timer ----------
+  var km = $('#kidModal'), bstepsEl = $('#barn-steps');
+  if (km && bstepsEl) (function () {
+    var steps = JSON.parse(bstepsEl.textContent || '[]');
+    var idx = 0, wake = null, iv = null, rem = 0, tot = 0, running = false;
+    function fmtClock(s) {
+      var m = Math.floor(s / 60), sc = s % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc;
+    }
+    function beep() {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+        var ctx = new Ctx();
+        [0, 0.22, 0.44].forEach(function (t0) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.setValueAtTime(0.18, ctx.currentTime + t0);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t0 + 0.18);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + 0.19);
+        });
+      } catch (e) {}
+    }
+    function stopTimer() { if (iv) { clearInterval(iv); iv = null; } running = false; $('#kmTimerToggle').textContent = L('Start timer', 'Start timer'); }
+    function tick() {
+      if (rem <= 0) { stopTimer(); $('#kmClock').textContent = '00:00'; beep(); toast(L('Tiden er ute! 🔔', 'Time is up! 🔔')); return; }
+      rem -= 1; $('#kmClock').textContent = fmtClock(rem);
+    }
+    function renderStep() {
+      stopTimer();
+      var done = idx >= steps.length;
+      var pct = Math.min(100, Math.round(((done ? steps.length : idx + 1) / steps.length) * 100));
+      $('#kmProg').style.width = pct + '%';
+      $('#kmPrev').disabled = idx === 0;
+      if (done) {
+        $('#kmCount').textContent = L('Ferdig!', 'Done!');
+        $('#kmNum').textContent = '🎉';
+        $('#kmText').textContent = L('Hurra, du klarte det! Rydde litt på benken – og så god appetitt!', 'Hooray, you did it! Tidy up the counter and enjoy!');
+        $('#kmTip').hidden = true;
+        $('#kmTimerBox').hidden = true;
+        $('#kmNext').textContent = L('Lukk visning', 'Close');
+        return;
+      }
+      var s = steps[idx];
+      $('#kmCount').textContent = L('Steg ' + s.n + ' av ' + steps.length, 'Step ' + s.n + ' of ' + steps.length);
+      $('#kmNum').textContent = s.n;
+      $('#kmText').textContent = s.text;
+      if (s.tip) { $('#kmTip').textContent = '💡 ' + s.tip; $('#kmTip').hidden = false; }
+      else { $('#kmTip').hidden = true; }
+      if (s.timer) {
+        tot = s.timer * 60; rem = tot;
+        $('#kmClock').textContent = fmtClock(rem);
+        $('#kmTimerBox').hidden = false;
+      } else { $('#kmTimerBox').hidden = true; }
+      $('#kmNext').textContent = (idx === steps.length - 1) ? L('Ferdig! 🎉', 'Finish! 🎉') : L('Neste steg →', 'Next step →');
+    }
+    async function openModal(startIdx) {
+      idx = startIdx || 0;
+      km.hidden = false; document.body.style.overflow = 'hidden';
+      renderStep();
+      if (navigator.wakeLock) { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
+    }
+    function closeModal() {
+      stopTimer(); km.hidden = true; document.body.style.overflow = '';
+      if (wake) { try { wake.release(); } catch (e) {} wake = null; }
+    }
+    $('#startKidsMode').addEventListener('click', function () { openModal(0); });
+    var b2 = $('#startKidsMode2'); if (b2) b2.addEventListener('click', function () { openModal(0); });
+    $('#kmClose').addEventListener('click', closeModal);
+    $('#kmPrev').addEventListener('click', function () { if (idx > 0) { idx -= 1; renderStep(); } });
+    $('#kmNext').addEventListener('click', function () { if (idx >= steps.length) closeModal(); else { idx += 1; renderStep(); } });
+    $('#kmTimerToggle').addEventListener('click', function () {
+      if (running) { stopTimer(); }
+      else { if (rem <= 0) rem = tot; running = true; $('#kmTimerToggle').textContent = L('Pause', 'Pause'); iv = setInterval(tick, 1000); }
+    });
+    $('#kmTimerReset').addEventListener('click', function () { stopTimer(); rem = tot; $('#kmClock').textContent = fmtClock(rem); });
+    document.addEventListener('keydown', function (e) {
+      if (km.hidden) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') $('#kmNext').click();
+      else if (e.key === 'ArrowLeft' && idx > 0) $('#kmPrev').click();
+    });
+    // Klikk på timer-knapp direkte i listen åpner modusen på det steget og starter timeren
+    $$('.barn-timer-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var li = btn.closest('.barn-step');
+        var stepIdx = li ? Math.max(0, parseInt(li.id.replace('steg-', ''), 10) - 1) : 0;
+        openModal(stepIdx);
+        setTimeout(function () { if (!running && rem > 0) $('#kmTimerToggle').click(); }, 150);
+      });
+    });
   })();
 
   // Anonym, cookiefri besøksteller (lagrer kun dato + sti + kilde i Supabase)

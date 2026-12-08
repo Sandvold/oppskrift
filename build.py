@@ -204,6 +204,7 @@ ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5
 SEO_NB = json.loads((ROOT / 'data/seo.json').read_text(encoding='utf-8')); SEO = SEO_NB
 CFG = json.loads((ROOT / 'data/site.json').read_text(encoding='utf-8'))
 RATINGS = json.loads((ROOT / 'data/ratings.json').read_text(encoding='utf-8')) if (ROOT / 'data/ratings.json').exists() else {}
+BARN = json.loads((ROOT / 'data/barn.json').read_text(encoding='utf-8')) if (ROOT / 'data/barn.json').exists() else {}
 TODAY = __import__('datetime').date.today().isoformat()
 
 def share_btn():
@@ -295,13 +296,14 @@ def header(depth, active='overview'):
     ao = ' aria-current="page"' if active == 'overview' else ''
     ak = ' aria-current="page"' if active == 'kokebok' else ''
     af = ' aria-current="page"' if active == 'fest' else ''
+    ab = ' aria-current="page"' if active == 'barn' else ''
     other = other_lang_url(depth)
     if LANG == 'en': sw = f'<span class="lang-on" aria-current="true" lang="en">EN</span><a class="lang-off" href="{other}" data-lang="nb" hreflang="nb" lang="nb" title="Norsk">NO</a>'
     else: sw = f'<span class="lang-on" aria-current="true" lang="nb">NO</span><a class="lang-off" href="{other}" data-lang="en" hreflang="en" lang="en" title="English">EN</a>'
     return f'''<header class="site-header no-print">
   <div class="wrap bar">
     <a class="brand" href="{url('', depth)}"><span class="brand-mark">{ICON_BOOK}</span><span><span class="brand-name">{NAME}</span><span class="brand-sub">{t('Oppskrifter inspirert av alt mulig','Recipes inspired by all sorts')}</span></span></a>
-    <nav class="tabs" aria-label="{t('Visning','View')}"><a class="tab" href="{url('', depth)}"{ao}>{t('Oversikt','Overview')}</a><a class="tab tab-book" href="{url('kokebok/', depth)}"{ak}>{t('Kokebok','Cookbook')}</a><a class=\"tab tab-fest\" href=\"{url('fest/', depth)}\"{af}>{t('Fest','Feast')}</a></nav>
+    <nav class="tabs" aria-label="{t('Visning','View')}"><a class="tab" href="{url('', depth)}"{ao}>{t('Oversikt','Overview')}</a><a class="tab tab-book" href="{url('kokebok/', depth)}"{ak}>{t('Kokebok','Cookbook')}</a><a class="tab tab-fest" href="{url('fest/', depth)}"{af}>{t('Fest','Feast')}</a><a class="tab tab-barn" href="{url('barn/', depth)}"{ab}>{t('Barn','Kids')}</a></nav>
     <nav class="bar-actions" aria-label="{t('Hovedmeny','Main menu')}">
       <span class="lang" role="group" aria-label="Språk / Language">{sw}</span>
       <button type="button" class="btn btn-ghost" id="favNav" title="{t('Vis lagrede favoritter','Show saved favorites')}">{fav_svg()}<span class="hide-sm">{t('Favoritter','Favorites')}</span><span class="count" id="favCount">0</span></button>
@@ -315,7 +317,7 @@ def footer(depth):
     return f'''<footer class="site-footer no-print">
   <div class="wrap foot">
     <div><strong class="serif">{NAME}</strong><span>{t(' – oppskrifter inspirert av alt mulig, testet og prøvd ut til jeg liker dem. Av ', ' – recipes inspired by all sorts, tested and tweaked until I like them. By ')}{AUTHOR}.</span></div>
-    <nav class="foot-links" aria-label="{t('Kategorier','Categories')}"><a href="{url('', depth)}">{t('Alle oppskrifter','All recipes')}</a><a href="{url('kokebok/', depth)}">{t('Kokeboken','The cookbook')}</a>{cats}<a href="{url('personvern/', depth)}">{t('Personvern','Privacy')}</a></nav>
+    <nav class="foot-links" aria-label="{t('Kategorier','Categories')}"><a href="{url('', depth)}">{t('Alle oppskrifter','All recipes')}</a><a href="{url('kokebok/', depth)}">{t('Kokeboken','The cookbook')}</a><a href="{url('barn/', depth)}">{t('Barnekokebok','Kids cookbook')}</a>{cats}<a href="{url('personvern/', depth)}">{t('Personvern','Privacy')}</a></nav>
   </div>
 </footer>
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>'''
@@ -335,7 +337,8 @@ def card(r, depth, eager=False, high=False):
         im = img_url(r['image'], 640)
         fl = ' fetchpriority="high"' if high else ('' if eager else ' loading="lazy"')
         im_tag = f'<img src="{E(im)}" alt="{E(r["title"])}"{fl} decoding="async" onerror="this.parentNode.classList.add(&quot;noimg&quot;);this.remove()">' if im else ''
-    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-date="{r['published']}" data-ord="{listing.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
+    is_barn = '1' if r['slug'] in BARN else '0'
+    return f'''<article class="card" data-slug="{E(r['slug'])}" data-cat="{r['cat']}" data-cats="{' '.join(r['cats'])}" data-min="{r['minutes']}" data-barn="{is_barn}" data-date="{r['published']}" data-ord="{listing.index(r)}" data-title="{E(r['title'].lower())}" data-search="{E(search)}">
   <div class="card-img img-box">{im_tag}<span class="card-cat">{E(CATMAP[r['cat']][1])}</span></div>
   <button type="button" class="fav" data-fav="{E(r['slug'])}" aria-pressed="false" aria-label="{t('Lagre','Save')} {E(r['title'])} {t('i favoritter','to favorites')}">{fav_svg()}</button>
   <div class="card-body">
@@ -373,6 +376,7 @@ def page_index():
         <input type="search" id="q" placeholder="{t('Søk i tittel, ingredienser (lime, svineknoke, steinbit) eller steg …','Search title, ingredients (lime, pork hock, wolffish) or steps …')}" autocomplete="off"></label>
       <div class="toggles">
         <button type="button" class="btn btn-outline" id="quick" aria-pressed="false">⚡ {t('Under 30 min','Under 30 min')}</button>
+        <button type="button" class="btn btn-outline" id="onlyBarn" aria-pressed="false">👩‍🍳 {t('For barn','For kids')}</button>
         <button type="button" class="btn btn-outline" id="onlyFav" aria-pressed="false"><span class="heart">♥</span> {t('Kun favoritter','Favorites only')}</button>
         <label class="sr" for="sort">{t('Sorter','Sort')}</label>
         <select id="sort" class="select"><option value="default">{t('Nyeste først','Newest first')}</option><option value="oldest">{t('Eldste først','Oldest first')}</option><option value="alpha">{t('Alfabetisk (A–Å)','Alphabetical (A–Z)')}</option><option value="quickest">{t('Raskest først','Quickest first')}</option></select>
@@ -451,6 +455,8 @@ def page_recipe(r):
     _rt = RATINGS.get(r['slug'])
     if _rt and _rt.get('count', 0) >= 1:
         ld['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': round(float(_rt['avg']), 1), 'ratingCount': int(_rt['count']), 'bestRating': 5, 'worstRating': 1}
+    if r['slug'] in BARN:
+        ld['tool'] = [{'@type': 'HowToTool', 'name': x} for x in BARN[r['slug']]['tools'][LANG]]
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': t('Oppskrifter', 'Recipes'), 'item': SITE + '/' + LANGDIR},
         {'@type': 'ListItem', 'position': 2, 'name': cat[1], 'item': f'{SITE}/{LANGDIR}kategori/{cat[0]}/'},
@@ -512,6 +518,7 @@ def page_recipe(r):
       <div class="tags">{tags}</div>
       <div class="r-actions no-print">
         <button type="button" class="btn btn-outline" id="cook" aria-pressed="false">☀ {t('Kokkemodus','Cook mode')}</button>
+        {f'<a class="btn btn-barn" href="{url("barn/" + r["slug"] + ".html", depth)}">👩‍🍳 {t("Barnevisning","Kids mode")}</a>' if r['slug'] in BARN else ''}
         <button type="button" class="btn btn-outline fav-btn" data-fav="{E(r['slug'])}" aria-pressed="false">{fav_svg()}<span class="fav-label">{t('Lagre','Save')}</span></button>
         {share_btn()}
         <a class="btn btn-outline" href="{url('kokebok/' + r['slug'] + '.html', depth)}">{t('Åpne i kokeboken','Open in the cookbook')}</a>
@@ -952,6 +959,200 @@ def page_fest_course(m, c):
 <script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
 </body></html>'''
 
+BARN_HELP = {
+    'ovn': ('♨️', 'Stekeovn', 'Oven'),
+    'plate': ('🔥', 'Kokeplate', 'Stovetop'),
+    'kniv': ('🔪', 'Skarp kniv', 'Sharp knife'),
+    'maskin': ('⚡', 'Kjøkkenmaskin', 'Mixer / blender'),
+    'voksen': ('🤝', 'Be en voksen om hjelp', 'Ask an adult for help'),
+}
+BARN_LEVEL = {
+    'lett': ('Enkel', 'Easy'),
+    'middels': ('Litt øvelse', 'A bit of practice'),
+}
+
+def _barn_badges(help_list):
+    out = ''
+    for k in help_list:
+        if k not in BARN_HELP: continue
+        ico, nb, en = BARN_HELP[k]
+        lbl = en if LANG == 'en' else nb
+        cls = ' barn-badge-warn' if k == 'voksen' else ''
+        out += f'<span class="barn-badge{cls}">{ico} {E(lbl)}</span>'
+    return out
+
+def page_barn():
+    depth = 1
+    items = [r for r in new_first if r['slug'] in BARN]
+    n = len(items)
+    cards = ''
+    for i, r in enumerate(items):
+        b = BARN[r['slug']]
+        loc = LOCAL.get(r['slug'])
+        if loc:
+            im_tag = f'<img {img_attrs(loc, 640, depth, sizes="(max-width:640px) 100vw, 400px", eager=(i < 3), high=(i == 0))} alt="{E(r["title"])}">'
+        else:
+            im_tag = ''
+        lv_nb, lv_en = BARN_LEVEL.get(b['level'], ('Enkel', 'Easy'))
+        lv_txt = lv_en if LANG == 'en' else lv_nb
+        helps = ' '.join(b.get('help', []))
+        tools_n = len(b['tools'][LANG])
+        steps_n = len(b['steps'])
+        search = ' '.join([r['title'], b['intro'][LANG], ' '.join(b['tools'][LANG]), ' '.join(r['flat'])]).lower()
+        cards += f'''<article class="card barn-card" data-level="{b['level']}" data-help="{helps}" data-min="{r['minutes']}" data-search="{E(search)}">
+  <div class="card-img img-box">{im_tag}<span class="card-cat barn-cat">{E(lv_txt)}</span></div>
+  <div class="card-body">
+    <div class="card-meta">⏱ {E(r['time'])} · {tools_n} {t('utstyr','tools')} · {steps_n} {t('steg','steps')}</div>
+    <h3><a class="stretch" href="{url('barn/' + r['slug'] + '.html', depth)}">{E(r['h1'])}</a></h3>
+    <p>{E(b['intro'][LANG])}</p>
+    <div class="barn-badges">{_barn_badges(b.get('help', []))}</div>
+  </div>
+</article>'''
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Barnekokebok', "Kids' cookbook"), 'url': f'{SITE}/{LANGDIR}barn/',
+          'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f'{SITE}/{LANGDIR}{r["slug"]}.html'} for r in items]}
+    h = head(t('Barnekokebok – oppskrifter for barn å lage selv | ', "Kids' cookbook – step-by-step recipes for kids | ") + NAME,
+             t(f'Barnevennlige oppskrifter med utstyrsliste, sikkerhetstips og enkel steg-for-steg-visning med timer. {n} oppskrifter for barn og familier.',
+               f'Kid-friendly recipes with equipment checklists, safety tips and one-step-at-a-time mode with built-in timers. {n} recipes for kids and families.'),
+             'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
+    return h + f'''
+<body class="page-barn">
+{header(depth, 'barn')}
+<main>
+<section class="barn-hero">
+  <div class="wrap">
+    <span class="eyebrow barn-eye">👩‍🍳 {t("Barnekokebok · Steg for steg","Kids' cookbook · Step by step")}</span>
+    <h1 class="serif">{t('Mat barn kan lage selv','Recipes kids can make')}</h1>
+    <p class="lead">{t('Hver oppskrift viser alt utstyret du trenger før du starter, tydelige sikkerhetstips og en egen steg-for-steg-visning med nedtellingstimer.', 'Every recipe lists all the equipment you need before starting, clear safety tips and a one-step-at-a-time mode with built-in timers.')}</p>
+    <div class="controls no-print">
+      <label class="search"><span class="sr">{t('Søk i barnekokeboken','Search kids recipes')}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="bq" placeholder="{t('Søk på boller, pizza, brownies, omelett …','Search cinnamon rolls, pizza, brownies, omelet …')}" autocomplete="off"></label>
+      <div class="toggles">
+        <button type="button" class="btn btn-outline" data-bfilt="no-ovn" aria-pressed="false">{t('Uten stekeovn','No oven')}</button>
+        <button type="button" class="btn btn-outline" data-bfilt="no-plate" aria-pressed="false">{t('Uten kokeplate','No stove')}</button>
+        <button type="button" class="btn btn-outline" data-bfilt="no-kniv" aria-pressed="false">{t('Uten skarp kniv','No sharp knife')}</button>
+        <button type="button" class="btn btn-outline" data-bfilt="quick" aria-pressed="false">⚡ {t('Under 30 min','Under 30 min')}</button>
+      </div>
+    </div>
+    <div class="pills no-print" id="bPills" role="group" aria-label="{t('Vanskelighetsgrad','Difficulty')}">
+      <button type="button" class="pill active" data-blv="all">{t('Alle','All')} <span>{n}</span></button>
+      <button type="button" class="pill" data-blv="lett">{t('Enkel','Easy')} <span>{sum(1 for r in items if BARN[r['slug']]['level'] == 'lett')}</span></button>
+      <button type="button" class="pill" data-blv="middels">{t('Litt øvelse','A bit of practice')} <span>{sum(1 for r in items if BARN[r['slug']]['level'] == 'middels')}</span></button>
+    </div>
+  </div>
+</section>
+<section class="wrap results">
+  <div class="results-bar"><p id="bCounter" aria-live="polite">{t(f'Viser {n} av {n} barneoppskrifter', f'Showing {n} of {n} kids recipes')}</p><button type="button" class="link-btn" id="bReset" hidden>{t('Nullstill filtre','Reset filters')}</button></div>
+  <div class="grid" id="barnGrid">{cards}</div>
+  <div class="empty" id="bEmpty" hidden><h2 class="serif">{t('Ingen oppskrifter passer filteret','No recipes match that filter')}</h2><p>{t('Prøv å fjerne et filter.','Try removing a filter.')}</p><button type="button" class="btn btn-primary" id="bEmptyReset">{t('Vis alle','Show all')}</button></div>
+</section>
+</main>
+{footer(depth)}
+{index_json(depth)}
+<script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
+</body></html>'''
+
+def page_barn_recipe(r):
+    b = BARN[r['slug']]
+    depth = r['slug'].count('/') + 1
+    path = 'barn/' + r['slug'] + '.html'
+    loc = LOCAL.get(r['slug'])
+    big = local_img(r, 1200, depth) or img_url(r['image'], 1000)
+    bigabs = local_img(r, 1200) or big
+    hero_img = f'<img {img_attrs(loc, 1200, depth, sizes="(max-width:900px) 100vw, 520px", eager=True, high=True)} alt="{E(r["title"])}">' if loc else (f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async">' if big else '')
+    lv_nb, lv_en = BARN_LEVEL.get(b['level'], ('Enkel', 'Easy'))
+    lv_txt = lv_en if LANG == 'en' else lv_nb
+    tools_li = ''.join(f'<li><label><input type="checkbox" class="ing-cb"><span>{E(x)}</span></label></li>' for x in b['tools'][LANG])
+    groups = ''
+    for g in r['groups']:
+        groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
+            f'<li><label><input type="checkbox" class="ing-cb"><span class="ing-text" data-orig="{E(x)}">{E(x)}</span></label></li>' for x in g['items']) + '</ul>'
+    steps_li = ''
+    steps_data = []
+    for idx, st in enumerate(b['steps'], 1):
+        txt = st[LANG]
+        tip = st.get('tip', {}).get(LANG, '') if isinstance(st.get('tip'), dict) else ''
+        tm = st.get('timer', 0)
+        steps_data.append({'n': idx, 'text': txt, 'tip': tip, 'timer': tm})
+        tip_html = f'<div class="barn-tip">💡 {E(tip)}</div>' if tip else ''
+        tm_html = f'<button type="button" class="btn btn-soft barn-timer-btn" data-timer-min="{tm}">⏱ {t(f"Start timer ({tm} min)", f"Start timer ({tm} min)")}</button>' if tm else ''
+        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{idx}</span><div class="barn-step-body"><p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
+    h = head(f'{r["h1"]} – {t("barneoppskrift","kids recipe")} | {NAME}', b['intro'][LANG], path, depth,
+             og_img=bigabs, og_type='article', canon=f'{SITE}/{LANGDIR}{r["slug"]}.html', noindex=True)
+    steps_json = '<script id="barn-steps" type="application/json">' + json.dumps(steps_data, ensure_ascii=False) + '</script>'
+    return h + f'''
+<body class="page-recipe page-barn-rec" data-slug="{E(r['slug'])}">
+{header(depth, 'barn')}
+<main class="wrap recipe">
+  <nav class="crumbs no-print" aria-label="{t('Brødsmulesti','Breadcrumbs')}"><a href="{url('barn/', depth)}">👩‍🍳 {t('Barnekokebok','Kids cookbook')}</a><span>/</span><span>{E(r['h1'])}</span></nav>
+  <article>
+  <div class="r-top barn-top">
+    <figure class="r-img img-box">{hero_img}</figure>
+    <div class="r-head">
+      <span class="cat-pill barn-pill">👩‍🍳 {t('Barnekokebok','Kids cookbook')} · {E(lv_txt)}</span>
+      <h1 class="serif">{E(r['h1'])}</h1>
+      <div class="chips"><span class="chip">⏱ {E(r['time'])}</span>{f'<span class="chip">{E(r["servings"])}</span>' if r['servings'] else ''}<span class="chip">🧰 {len(b['tools'][LANG])} {t('utstyr','tools')}</span></div>
+      <p class="r-note barn-intro">{E(b['intro'][LANG])}</p>
+      <div class="barn-badges">{_barn_badges(b.get('help', []))}</div>
+      <div class="r-actions no-print">
+        <button type="button" class="btn btn-barn-go" id="startKidsMode">▶ {t('Start steg-for-steg','Start step-by-step')}</button>
+        <a class="btn btn-outline" href="{url(r['slug'] + '.html', depth)}">{t('Vanlig visning','Regular view')}</a>
+        {share_btn()}
+        <button type="button" class="btn btn-outline" id="print">{t('Skriv ut','Print')}</button>
+      </div>
+    </div>
+  </div>
+  <div class="barn-prep-grid">
+    <section class="ing-card barn-tools-card" aria-labelledby="tools-h">
+      <div class="ing-head"><h2 class="serif" id="tools-h">🧰 {t('Utstyr du trenger','Equipment you need')}</h2><span class="small">{len(b['tools'][LANG])} {t('stk','items')}</span></div>
+      <p class="barn-card-sub">{t('Finn frem alt dette på kjøkkenbenken før du starter og kryss av!', 'Gather everything on the counter before you start and tick it off!')}</p>
+      <ul class="ing-list">{tools_li}</ul>
+    </section>
+    <section class="ing-card" aria-labelledby="ing-h">
+      <div class="ing-head"><h2 class="serif" id="ing-h">🥣 {t('Ingredienser','Ingredients')}</h2><span class="small">{len(r['flat'])} {t('stk','items')}</span></div>
+      <div class="scale no-print" role="group" aria-label="{t('Skaler mengder','Scale quantities')}"><span>{t('Mengde:','Scale:')}</span>
+        <button type="button" data-mult="0.5" aria-pressed="false">{t('Halv','0.5x')}</button><button type="button" data-mult="1" aria-pressed="true">{t('Vanlig','1x')}</button><button type="button" data-mult="2" aria-pressed="false">{t('Dobbel','2x')}</button></div>
+      {groups}
+      <button type="button" class="btn btn-soft block no-print" id="copyList">{t('Kopier handleliste','Copy shopping list')}</button>
+    </section>
+  </div>
+  <section class="steps-card barn-steps-card" aria-labelledby="steps-h">
+    <div class="ing-head"><h2 class="serif" id="steps-h">👣 {t('Steg for steg','Step by step')}</h2><button type="button" class="btn btn-barn-go no-print" id="startKidsMode2">▶ {t('Stor steg-visning','Big step mode')}</button></div>
+    <ol class="steps">{steps_li}</ol>
+  </section>
+  </article>
+  <p class="fest-back-course no-print"><a href="{url('barn/', depth)}">← {t('Tilbake til alle barneoppskriftene','Back to all kids recipes')}</a></p>
+</main>
+<div id="kidModal" class="kid-modal no-print" role="dialog" aria-modal="true" aria-labelledby="kmTitle" hidden>
+  <div class="kid-modal-in">
+    <div class="km-top">
+      <span class="km-count" id="kmCount"></span>
+      <strong class="serif" id="kmTitle">{E(r['h1'])}</strong>
+      <button type="button" class="btn btn-soft" id="kmClose">✕ {t('Lukk','Close')}</button>
+    </div>
+    <div class="km-prog"><div class="km-prog-bar" id="kmProg"></div></div>
+    <div class="km-body">
+      <div class="km-num serif" id="kmNum"></div>
+      <p class="km-text" id="kmText"></p>
+      <div class="barn-tip km-tip" id="kmTip" hidden></div>
+      <div class="km-timer" id="kmTimerBox" hidden>
+        <span class="km-clock" id="kmClock">00:00</span>
+        <button type="button" class="btn btn-barn-go" id="kmTimerToggle">{t('Start timer','Start timer')}</button>
+        <button type="button" class="btn btn-soft" id="kmTimerReset">{t('Nullstill','Reset')}</button>
+      </div>
+    </div>
+    <div class="km-foot">
+      <button type="button" class="btn btn-outline km-nav" id="kmPrev">← {t('Forrige','Previous')}</button>
+      <button type="button" class="btn btn-barn-go km-nav" id="kmNext">{t('Neste steg →','Next step →')}</button>
+    </div>
+  </div>
+</div>
+{footer(depth)}
+{index_json(depth)}
+{steps_json}
+<script src="{aprefix(depth)}app.js?v={_av("app.js")}" defer></script>
+</body></html>'''
+
 def page_privacy():
     depth = 1
     h = head(t('Personvern og informasjonskapsler | ', 'Privacy and cookies | ') + NAME, t('Slik bruker oppskrift.sandvold.as informasjonskapsler, Google Analytics, AdSense og annonselenker, og hvordan du endrer samtykke.', 'How oppskrift.sandvold.as uses cookies, Google Analytics, AdSense and affiliate links, and how to change your consent.'), 'personvern/index.html', depth)
@@ -1368,6 +1569,9 @@ for _lang in ('nb', 'en'):
     for r in recipes: write(r['slug'] + '.html', page_recipe(r))
     write('personvern/index.html', page_privacy())
     write('kokebok/index.html', page_kokebok())
+    write('barn/index.html', page_barn())
+    for r in recipes:
+        if r['slug'] in BARN: write('barn/' + r['slug'] + '.html', page_barn_recipe(r))
     write('fest/index.html', page_fest())
     for _m in _fest_data()['menus']:
         write(f'fest/{_m["id"]}/index.html', page_fest_menu(_m))
@@ -1381,7 +1585,7 @@ if not PREVIEW:
     _gs = ROOT / 'data/google_stats.json'
     write('stats/google.json', _gs.read_text(encoding='utf-8') if _gs.exists() else '{}')
     _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
-    rel = ['', 'kokebok/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON]
+    rel = ['', 'kokebok/', 'barn/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
     def entry(path, L):
         u = SITE + '/' + ('en/' if L == 'en' else '') + path
