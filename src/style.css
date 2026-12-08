@@ -489,6 +489,9 @@ body.cook .ad-slot{display:none!important}
 .barn-step{align-items:flex-start}
 .barn-step-body{flex:1;min-width:0}
 .barn-step-body p{margin:0;font-size:17px;line-height:1.55}
+.barn-step-img{display:block;width:260px;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;background:#FAF8F5}
+.km-img{display:block;max-height:36vh;max-width:100%;width:auto;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 auto 14px;object-fit:contain;background:#FAF8F5}
+.km-img[hidden]{display:none}
 .barn-tip{margin-top:10px;padding:10px 14px;border-radius:10px;background:#FFF7DF;border:1px solid #EAD18A;color:#6E4900;font-size:14.5px;line-height:1.45}
 .barn-timer-btn{margin-top:10px;font-size:14px}
 .kid-modal[hidden]{display:none}

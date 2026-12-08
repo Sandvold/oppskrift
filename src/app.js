@@ -325,9 +325,11 @@
       var pct = Math.min(100, Math.round(((done ? steps.length : idx + 1) / steps.length) * 100));
       $('#kmProg').style.width = pct + '%';
       $('#kmPrev').disabled = idx === 0;
+      var ki = $('#kmImg');
       if (done) {
         $('#kmCount').textContent = L('Ferdig!', 'Done!');
         $('#kmNum').textContent = '🎉';
+        if (ki) ki.hidden = true;
         $('#kmText').textContent = L('Hurra, du klarte det! Rydde litt på benken – og så god appetitt!', 'Hooray, you did it! Tidy up the counter and enjoy!');
         $('#kmTip').hidden = true;
         $('#kmTimerBox').hidden = true;
@@ -337,6 +339,10 @@
       var s = steps[idx];
       $('#kmCount').textContent = L('Steg ' + s.n + ' av ' + steps.length, 'Step ' + s.n + ' of ' + steps.length);
       $('#kmNum').textContent = s.n;
+      if (ki) {
+        if (s.img) { ki.src = s.img; ki.hidden = false; }
+        else { ki.hidden = true; ki.removeAttribute('src'); }
+      }
       $('#kmText').textContent = s.text;
       if (s.tip) { $('#kmTip').textContent = '💡 ' + s.tip; $('#kmTip').hidden = false; }
       else { $('#kmTip').hidden = true; }

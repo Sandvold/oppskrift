@@ -1101,10 +1101,21 @@ def page_barn_recipe(r):
         txt = st[LANG]
         tip = st.get('tip', {}).get(LANG, '') if isinstance(st.get('tip'), dict) else ''
         tm = st.get('timer', 0)
-        steps_data.append({'n': idx, 'text': txt, 'tip': tip, 'timer': tm})
+        im_name = st.get('img', '')
+        im_u = ''
+        im_html = ''
+        if im_name:
+            imp = ROOT / f'src/img/barn/{im_name}.jpg'
+            if imp.exists():
+                iv = hashlib.md5(imp.read_bytes()).hexdigest()[:6]
+                iw, ih = _jpg_size(imp)
+                im_u = aprefix(depth) + f'img/barn/{im_name}.jpg?v={iv}'
+                dim = f' width="{iw}" height="{ih}"' if iw and ih else ''
+                im_html = f'<img class="barn-step-img" src="{E(im_u)}" alt=""{dim} loading="lazy" decoding="async">'
+        steps_data.append({'n': idx, 'text': txt, 'tip': tip, 'timer': tm, 'img': im_u})
         tip_html = f'<div class="barn-tip">💡 {E(tip)}</div>' if tip else ''
         tm_html = f'<button type="button" class="btn btn-soft barn-timer-btn" data-timer-min="{tm}">⏱ {t(f"Start timer ({tm} min)", f"Start timer ({tm} min)")}</button>' if tm else ''
-        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0"><span class="num">{idx}</span><div class="barn-step-body"><p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
+        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0"><span class="num">{idx}</span><div class="barn-step-body">{im_html}<p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
     only = r['barn_only']
     rld = ''
     if only:
@@ -1172,6 +1183,7 @@ def page_barn_recipe(r):
     <div class="km-prog"><div class="km-prog-bar" id="kmProg"></div></div>
     <div class="km-body">
       <div class="km-num serif" id="kmNum"></div>
+      <img class="km-img" id="kmImg" alt="" hidden>
       <p class="km-text" id="kmText"></p>
       <div class="barn-tip km-tip" id="kmTip" hidden></div>
       <div class="km-timer" id="kmTimerBox" hidden>

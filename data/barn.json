@@ -1,14 +1,41 @@
 {
   "2021/04/kanelboller-fungerer-egentlig-for-alle": {
     "level": "middels",
-    "help": ["ovn", "plate", "maskin", "voksen"],
+    "help": [
+      "ovn",
+      "plate",
+      "maskin",
+      "voksen"
+    ],
     "intro": {
       "nb": "Myke, saftige kanelboller med kremostglasur! Det er gøy å kjevle ut deigen, smøre på fyll og rulle sammen til en stor pølse.",
       "en": "Soft, juicy cinnamon rolls with cream cheese frosting! Rolling out the dough, spreading the filling and slicing swirls is super fun."
     },
     "tools": {
-      "nb": ["Kjøkkenmaskin (eller stor bakebolle og sleiv)", "Liten kjele til å varme melk", "Målebeger og teskje/spiseskje", "Kjevle", "Smørkniv eller slikkepott", "Skarp kniv (til å skjære snurrer)", "Stor ildfast form eller stekebrett", "Bakepapir", "Håndmikser (til glasur)", "Grytekluter og kjøkkenhåndkle"],
-      "en": ["Stand mixer (or large bowl and wooden spoon)", "Small saucepan for warming milk", "Measuring cup and spoons", "Rolling pin", "Butter knife or spatula", "Sharp knife (for slicing rolls)", "Large baking dish or baking sheet", "Parchment paper", "Hand mixer (for frosting)", "Oven mitts and clean kitchen towel"]
+      "nb": [
+        "Kjøkkenmaskin (eller stor bakebolle og sleiv)",
+        "Liten kjele til å varme melk",
+        "Målebeger og teskje/spiseskje",
+        "Kjevle",
+        "Smørkniv eller slikkepott",
+        "Skarp kniv (til å skjære snurrer)",
+        "Stor ildfast form eller stekebrett",
+        "Bakepapir",
+        "Håndmikser (til glasur)",
+        "Grytekluter og kjøkkenhåndkle"
+      ],
+      "en": [
+        "Stand mixer (or large bowl and wooden spoon)",
+        "Small saucepan for warming milk",
+        "Measuring cup and spoons",
+        "Rolling pin",
+        "Butter knife or spatula",
+        "Sharp knife (for slicing rolls)",
+        "Large baking dish or baking sheet",
+        "Parchment paper",
+        "Hand mixer (for frosting)",
+        "Oven mitts and clean kitchen towel"
+      ]
     },
     "steps": [
       {
@@ -76,19 +103,45 @@
   },
   "2026/11/julekjeks-appelsin-sjokolade": {
     "level": "lett",
-    "help": ["ovn", "plate", "kniv", "voksen"],
+    "help": [
+      "ovn",
+      "plate",
+      "kniv",
+      "voksen"
+    ],
     "intro": {
       "nb": "Myke, duftende julekjeks med appelsinskall og sjokoladebiter! Enkle å røre sammen og supergode rett fra brettet.",
       "en": "Soft, fragrant Christmas cookies with orange zest and chocolate chunks! Easy to mix and delicious fresh off the tray."
     },
     "tools": {
-      "nb": ["Liten kjele", "Stor bakebolle", "Visp og slikkepott", "Rivjern (til appelsinskall)", "Skjærebrett og kniv (til sjokolade)", "Sil", "Vekt og teskje/spiseskje", "Stekebrett og bakepapir", "Grytekluter og rist"],
-      "en": ["Small saucepan", "Large mixing bowl", "Whisk and spatula", "Grater (for orange zest)", "Cutting board and knife (for chocolate)", "Sieve", "Kitchen scale and spoons", "Baking sheet and parchment paper", "Oven mitts and cooling rack"]
+      "nb": [
+        "Liten kjele",
+        "Stor bakebolle",
+        "Visp og slikkepott",
+        "Rivjern (til appelsinskall)",
+        "Skjærebrett og kniv (til sjokolade)",
+        "Sil",
+        "Vekt og teskje/spiseskje",
+        "Stekebrett og bakepapir",
+        "Grytekluter og rist"
+      ],
+      "en": [
+        "Small saucepan",
+        "Large mixing bowl",
+        "Whisk and spatula",
+        "Grater (for orange zest)",
+        "Cutting board and knife (for chocolate)",
+        "Sieve",
+        "Kitchen scale and spoons",
+        "Baking sheet and parchment paper",
+        "Oven mitts and cooling rack"
+      ]
     },
     "steps": [
       {
         "nb": "Vask hendene godt. Finn frem alt utstyret og vei opp alle ingrediensene før du begynner.",
-        "en": "Wash your hands well. Lay out all the equipment and weigh your ingredients before starting."
+        "en": "Wash your hands well. Lay out all the equipment and weigh your ingredients before starting.",
+        "img": "julekjeks-1"
       },
       {
         "nb": "Smelt smøret i en liten kjele på lav varme. Ta kjelen av platen når nesten alt er smeltet, og la det kjøle seg litt i 3–4 minutter.",
@@ -97,11 +150,13 @@
         "tip": {
           "nb": "Be en voksen hjelpe ved kokeplaten. Smøret må ikke være glovarmt når egget skal oppi.",
           "en": "Ask an adult for help at the stove. The butter should cool slightly before adding the egg."
-        }
+        },
+        "img": "julekjeks-2"
       },
       {
         "nb": "Hell smøret i bakebollen og rør inn brunt sukker og vanlig sukker. Ha i vaniljeekstrakt og egget, og rør godt til røren blir lysere.",
-        "en": "Pour the butter into the bowl and stir in brown sugar and white sugar. Add vanilla and the egg, and stir well until lighter in color."
+        "en": "Pour the butter into the bowl and stir in brown sugar and white sugar. Add vanilla and the egg, and stir well until lighter in color.",
+        "img": "julekjeks-3"
       },
       {
         "nb": "Vask appelsinen godt og riv bare det ytterste oransje skallet rett ned i bollen. Hakke kokesjokoladen i biter på skjærebrettet.",
@@ -109,15 +164,18 @@
         "tip": {
           "nb": "Pass fingrene på rivjernet og kniven – spør gjerne en voksen om hjelp til å hakke sjokoladen.",
           "en": "Watch your fingers on the grater and knife – ask an adult to help chop the chocolate."
-        }
+        },
+        "img": "julekjeks-4"
       },
       {
         "nb": "Sikt mel, kanel, bakepulver, nellik og en klype salt ned i bollen. Rør forsiktig til det akkurat blir en deig, og vend inn sjokoladebitene.",
-        "en": "Sift flour, cinnamon, baking powder, cloves and a pinch of salt into the bowl. Stir gently until just combined, then fold in the chocolate."
+        "en": "Sift flour, cinnamon, baking powder, cloves and a pinch of salt into the bowl. Stir gently until just combined, then fold in the chocolate.",
+        "img": "julekjeks-5"
       },
       {
         "nb": "Sett ovnen på 180 grader. Legg bakepapir på et stekebrett. Form 12 runde kuler (ca. 1,5–2 spiseskjeer deig per kjeks) med god avstand på brettet, trykk dem lett flate og dryss over litt havsalt.",
-        "en": "Preheat the oven to 180 °C. Line a baking sheet with parchment. Roll 12 balls (about 1.5–2 tbsp each) with plenty of space between them, press lightly and sprinkle with sea salt."
+        "en": "Preheat the oven to 180 °C. Line a baking sheet with parchment. Roll 12 balls (about 1.5–2 tbsp each) with plenty of space between them, press lightly and sprinkle with sea salt.",
+        "img": "julekjeks-6"
       },
       {
         "nb": "Stek kjeksene midt i ovnen i 9–10 minutter. De skal fortsatt være litt myke når du tar dem ut!",
@@ -126,20 +184,46 @@
         "tip": {
           "nb": "Bruk grytekluter eller be en voksen ta ut brettet. La kjeksene hvile på brettet i 5 minutter før du flytter dem til en rist.",
           "en": "Use oven mitts or ask an adult to remove the tray. Let the cookies rest on the tray for 5 minutes before moving to a rack."
-        }
+        },
+        "img": "julekjeks-7"
       }
     ]
   },
   "2021/04/brownied": {
     "level": "lett",
-    "help": ["ovn", "plate", "kniv", "voksen"],
+    "help": [
+      "ovn",
+      "plate",
+      "kniv",
+      "voksen"
+    ],
     "intro": {
       "nb": "Superseig sjokoladebrownie med sprø topp! Alt røres sammen i én kjele/bolle – enkelt å lage og magisk godt.",
       "en": "Super fudgy chocolate brownie with a crackly top! Everything mixes together easily in one bowl."
     },
     "tools": {
-      "nb": ["Ildfast form (ca. 20x30 cm)", "Bakepapir", "Kjele (til å smelte smør)", "Stor bakebolle", "Visp og slikkepott", "Sil (til mel og kakao)", "Skjærebrett og kniv (til sjokolade)", "Vekt og måleskjeer", "Grytekluter"],
-      "en": ["Baking pan (about 20x30 cm)", "Parchment paper", "Saucepan (to melt butter)", "Large mixing bowl", "Whisk and spatula", "Sieve (for flour and cocoa)", "Cutting board and knife (for chocolate)", "Kitchen scale and measuring spoons", "Oven mitts"]
+      "nb": [
+        "Ildfast form (ca. 20x30 cm)",
+        "Bakepapir",
+        "Kjele (til å smelte smør)",
+        "Stor bakebolle",
+        "Visp og slikkepott",
+        "Sil (til mel og kakao)",
+        "Skjærebrett og kniv (til sjokolade)",
+        "Vekt og måleskjeer",
+        "Grytekluter"
+      ],
+      "en": [
+        "Baking pan (about 20x30 cm)",
+        "Parchment paper",
+        "Saucepan (to melt butter)",
+        "Large mixing bowl",
+        "Whisk and spatula",
+        "Sieve (for flour and cocoa)",
+        "Cutting board and knife (for chocolate)",
+        "Kitchen scale and measuring spoons",
+        "Oven mitts"
+      ]
     },
     "steps": [
       {
@@ -187,14 +271,28 @@
   },
   "2018/08/pizzadeig": {
     "level": "lett",
-    "help": ["maskin"],
+    "help": [
+      "maskin"
+    ],
     "intro": {
       "nb": "Lag din egen pizzabunn fra bunnen av! Ingen varme plater trengs for deigen – bare gøy å elte og forme.",
       "en": "Make your own pizza dough from scratch! No hot stove needed for the dough – just fun kneading and shaping."
     },
     "tools": {
-      "nb": ["Stor bakebolle (eller kjøkkenmaskin)", "Målebeger og måleskjeer", "Sleiv", "Rent kjøkkenhåndkle eller plastfolie", "Kjevle (valgfritt)"],
-      "en": ["Large mixing bowl (or stand mixer)", "Measuring cup and spoons", "Wooden spoon", "Clean kitchen towel or plastic wrap", "Rolling pin (optional)"]
+      "nb": [
+        "Stor bakebolle (eller kjøkkenmaskin)",
+        "Målebeger og måleskjeer",
+        "Sleiv",
+        "Rent kjøkkenhåndkle eller plastfolie",
+        "Kjevle (valgfritt)"
+      ],
+      "en": [
+        "Large mixing bowl (or stand mixer)",
+        "Measuring cup and spoons",
+        "Wooden spoon",
+        "Clean kitchen towel or plastic wrap",
+        "Rolling pin (optional)"
+      ]
     },
     "steps": [
       {
@@ -227,14 +325,31 @@
   },
   "2018/08/pizzasaus-1-fersk": {
     "level": "middels",
-    "help": ["plate", "kniv", "maskin", "voksen"],
+    "help": [
+      "plate",
+      "kniv",
+      "maskin",
+      "voksen"
+    ],
     "intro": {
       "nb": "Ekte, søt og smakfull pizzasaus av ferske tomater – mye bedre enn saus fra glass!",
       "en": "Real, sweet and flavorful pizza sauce made from fresh tomatoes – way better than store-bought!"
     },
     "tools": {
-      "nb": ["Skjærebrett og kniv", "Stor stekepanne eller vid kjele", "Sleiv eller stekespade", "Stavmikser (og høy beholder eller kjele)", "Teskje"],
-      "en": ["Cutting board and knife", "Large frying pan or wide pot", "Wooden spoon", "Immersion blender", "Teaspoon"]
+      "nb": [
+        "Skjærebrett og kniv",
+        "Stor stekepanne eller vid kjele",
+        "Sleiv eller stekespade",
+        "Stavmikser (og høy beholder eller kjele)",
+        "Teskje"
+      ],
+      "en": [
+        "Cutting board and knife",
+        "Large frying pan or wide pot",
+        "Wooden spoon",
+        "Immersion blender",
+        "Teaspoon"
+      ]
     },
     "steps": [
       {
@@ -280,14 +395,32 @@
   },
   "2021/04/pitabrd": {
     "level": "lett",
-    "help": ["ovn", "maskin", "voksen"],
+    "help": [
+      "ovn",
+      "maskin",
+      "voksen"
+    ],
     "intro": {
       "nb": "Det er nesten magisk å se pitabrødene blåse seg opp som ballonger i ovnen! Perfekt til taco, kylling eller salat.",
       "en": "Watching pita breads puff up like little balloons in the oven is pure magic! Great for tacos, chicken or salad."
     },
     "tools": {
-      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Vekt og måleskjeer", "Kjevle", "Stekebrett (eller pizzastein)", "Rent kjøkkenhåndkle", "Grytekluter og stekespade"],
-      "en": ["Stand mixer (or large bowl)", "Kitchen scale and measuring spoons", "Rolling pin", "Baking sheet (or pizza stone)", "Clean kitchen towel", "Oven mitts and spatula"]
+      "nb": [
+        "Kjøkkenmaskin (eller stor bakebolle)",
+        "Vekt og måleskjeer",
+        "Kjevle",
+        "Stekebrett (eller pizzastein)",
+        "Rent kjøkkenhåndkle",
+        "Grytekluter og stekespade"
+      ],
+      "en": [
+        "Stand mixer (or large bowl)",
+        "Kitchen scale and measuring spoons",
+        "Rolling pin",
+        "Baking sheet (or pizza stone)",
+        "Clean kitchen towel",
+        "Oven mitts and spatula"
+      ]
     },
     "steps": [
       {
@@ -329,14 +462,32 @@
   },
   "2021/04/hjemmelaget-baguette": {
     "level": "lett",
-    "help": ["ovn", "maskin", "voksen"],
+    "help": [
+      "ovn",
+      "maskin",
+      "voksen"
+    ],
     "intro": {
       "nb": "Knallgode, sprø baguetter med bare fem helt vanlige ingredienser! Kjempegøy å rulle ut til lange pølser.",
       "en": "Delicious, crispy baguettes with just five everyday ingredients! Fun to roll out into long loaves."
     },
     "tools": {
-      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Vekt, målebeger og teskje", "Stekebrett (eller baguetteform)", "Bakepapir", "Rent kjøkkenhåndkle", "Grytekluter"],
-      "en": ["Stand mixer (or large bowl)", "Kitchen scale, measuring cup and teaspoon", "Baking sheet (or baguette pan)", "Parchment paper", "Clean kitchen towel", "Oven mitts"]
+      "nb": [
+        "Kjøkkenmaskin (eller stor bakebolle)",
+        "Vekt, målebeger og teskje",
+        "Stekebrett (eller baguetteform)",
+        "Bakepapir",
+        "Rent kjøkkenhåndkle",
+        "Grytekluter"
+      ],
+      "en": [
+        "Stand mixer (or large bowl)",
+        "Kitchen scale, measuring cup and teaspoon",
+        "Baking sheet (or baguette pan)",
+        "Parchment paper",
+        "Clean kitchen towel",
+        "Oven mitts"
+      ]
     },
     "steps": [
       {
@@ -375,14 +526,35 @@
   },
   "2021/04/hjemmelaget-pasta": {
     "level": "middels",
-    "help": ["plate", "maskin", "kniv", "voksen"],
+    "help": [
+      "plate",
+      "maskin",
+      "kniv",
+      "voksen"
+    ],
     "intro": {
       "nb": "Å lage egen pasta av bare mel og egg føles som å leke med deilig modellkitt – og så kan dere spise den etterpå!",
       "en": "Making fresh pasta from just flour and eggs feels like playing with delicious dough – and then you get to eat it!"
     },
     "tools": {
-      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Målebeger og teskje", "Plastfolie", "Kjevle (eller pastamaskin)", "Kniv eller pizzahjul (til å skjære strimler)", "Stor kjele til koking", "Dørslag (sil) og grytekluter"],
-      "en": ["Stand mixer (or large bowl)", "Measuring cup and teaspoon", "Plastic wrap", "Rolling pin (or pasta machine)", "Knife or pizza cutter (for slicing strips)", "Large pot for boiling", "Colander and oven mitts"]
+      "nb": [
+        "Kjøkkenmaskin (eller stor bakebolle)",
+        "Målebeger og teskje",
+        "Plastfolie",
+        "Kjevle (eller pastamaskin)",
+        "Kniv eller pizzahjul (til å skjære strimler)",
+        "Stor kjele til koking",
+        "Dørslag (sil) og grytekluter"
+      ],
+      "en": [
+        "Stand mixer (or large bowl)",
+        "Measuring cup and teaspoon",
+        "Plastic wrap",
+        "Rolling pin (or pasta machine)",
+        "Knife or pizza cutter (for slicing strips)",
+        "Large pot for boiling",
+        "Colander and oven mitts"
+      ]
     },
     "steps": [
       {
@@ -424,14 +596,32 @@
   },
   "2021/04/deig-som-passer-til-alt-fra-burgerbrd": {
     "level": "lett",
-    "help": ["ovn", "maskin", "voksen"],
+    "help": [
+      "ovn",
+      "maskin",
+      "voksen"
+    ],
     "intro": {
       "nb": "Én superenkel gjærdeig som kan bli både myke burgerbrød, pølsebrød og deilige pizzasnurrer!",
       "en": "One super easy yeast dough that makes soft burger buns, hot dog buns or yummy pizza rolls!"
     },
     "tools": {
-      "nb": ["Kjøkkenmaskin (eller stor bakebolle)", "Vekt, målebeger og teskje", "Kjevle (hvis dere lager pizzasnurrer)", "Stekebrett og bakepapir", "Rent kjøkkenhåndkle", "Grytekluter"],
-      "en": ["Stand mixer (or large bowl)", "Kitchen scale, measuring cup and teaspoon", "Rolling pin (if making pizza rolls)", "Baking sheet and parchment paper", "Clean kitchen towel", "Oven mitts"]
+      "nb": [
+        "Kjøkkenmaskin (eller stor bakebolle)",
+        "Vekt, målebeger og teskje",
+        "Kjevle (hvis dere lager pizzasnurrer)",
+        "Stekebrett og bakepapir",
+        "Rent kjøkkenhåndkle",
+        "Grytekluter"
+      ],
+      "en": [
+        "Stand mixer (or large bowl)",
+        "Kitchen scale, measuring cup and teaspoon",
+        "Rolling pin (if making pizza rolls)",
+        "Baking sheet and parchment paper",
+        "Clean kitchen towel",
+        "Oven mitts"
+      ]
     },
     "steps": [
       {
@@ -470,14 +660,31 @@
   },
   "2018/02/thai-omelett": {
     "level": "lett",
-    "help": ["plate", "voksen"],
+    "help": [
+      "plate",
+      "voksen"
+    ],
     "intro": {
       "nb": "Verdens raskeste, luftigste omelett med sprø kanter – klar på bare 10 minutter! Supergod over varm ris.",
       "en": "The fastest, fluffiest omelet with crispy edges – ready in just 10 minutes! Amazing over warm rice."
     },
     "tools": {
-      "nb": ["Liten bolle", "Gaffel eller visp", "Spiseskje", "Stekepanne", "Stekespade", "Tallerken"],
-      "en": ["Small bowl", "Fork or whisk", "Tablespoon", "Frying pan", "Spatula", "Plate"]
+      "nb": [
+        "Liten bolle",
+        "Gaffel eller visp",
+        "Spiseskje",
+        "Stekepanne",
+        "Stekespade",
+        "Tallerken"
+      ],
+      "en": [
+        "Small bowl",
+        "Fork or whisk",
+        "Tablespoon",
+        "Frying pan",
+        "Spatula",
+        "Plate"
+      ]
     },
     "steps": [
       {
