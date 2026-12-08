@@ -973,6 +973,45 @@ BARN_LEVEL = {
     'lett': ('Enkel', 'Easy'),
     'middels': ('Litt øvelse', 'A bit of practice'),
 }
+TOOL_IMGS = [
+    ('24_kjokkenmaskin.png', ('kjøkkenmaskin', 'stand mixer', 'håndmikser', 'hand mixer')),
+    ('25_stavmikser.png', ('stavmikser', 'immersion blender', 'blender')),
+    ('23_dorslag.png', ('dørslag', 'colander')),
+    ('22_sil.png', ('sil', 'sieve')),
+    ('21_rivjern.png', ('rivjern', 'grater')),
+    ('19_skjarebrett.png', ('skjærebrett', 'cutting board')),
+    ('20_kniv.png', ('kniv', 'knife', 'pizzahjul', 'pizza cutter')),
+    ('18_kjevle.png', ('kjevle', 'rolling pin')),
+    ('13_vekt.png', ('vekt', 'scale')),
+    ('11_malebeger.png', ('målebeger', 'measuring cup', 'measuring jug')),
+    ('16_sleiv.png', ('sleiv', 'wooden spoon')),
+    ('12_maleskjeer.png', ('måleskje', 'teskje', 'spiseskje', 'measuring spoon', 'teaspoon', 'tablespoon', 'spoons')),
+    ('14_visp.png', ('visp', 'whisk', 'gaffel', 'fork')),
+    ('15_slikkepott.png', ('slikkepott', 'smørkniv', 'spatula', 'butter knife')),
+    ('17_stekespade.png', ('stekespade', 'turner')),
+    ('03_ildfast-form.png', ('ildfast form', 'baking pan', 'baking dish')),
+    ('04_stekebrett.png', ('stekebrett', 'baking sheet', 'baguetteform', 'pizzastein')),
+    ('05_bakepapir.png', ('bakepapir', 'parchment', 'plastfolie', 'plastic wrap')),
+    ('06_rist.png', ('rist', 'cooling rack')),
+    ('07_tallerken.png', ('tallerken', 'plate')),
+    ('10_stekepanne.png', ('stekepanne', 'frying pan')),
+    ('09_kjele-stor.png', ('stor kjele', 'large pot')),
+    ('08_kjele-liten.png', ('kjele', 'saucepan', 'pot')),
+    ('02_liten-bolle.png', ('liten bolle', 'small bowl')),
+    ('01_bakebolle.png', ('bakebolle', 'bolle', 'mixing bowl', 'large bowl')),
+    ('26_grytekluter.png', ('gryteklut', 'oven mitt')),
+    ('27_kjokkenhandkle.png', ('kjøkkenhåndkle', 'kitchen towel', 'towel')),
+]
+_TOOL_V = {}
+def _tool_img(txt, depth):
+    low = txt.lower()
+    for fn, keys in TOOL_IMGS:
+        if any(k in low for k in keys):
+            p = ROOT / 'src/img/utstyr' / fn
+            if not p.exists(): return ''
+            v = _TOOL_V.setdefault(fn, hashlib.md5(p.read_bytes()).hexdigest()[:6])
+            return f'<img class="barn-tool-img" src="{aprefix(depth)}img/utstyr/{fn}?v={v}" alt="" width="48" height="48" loading="lazy" decoding="async">'
+    return ''
 
 def _barn_badges(help_list):
     out = ''
@@ -1090,7 +1129,7 @@ def page_barn_recipe(r):
     hero_img = f'<img {img_attrs(loc, 1200, depth, sizes="(max-width:900px) 100vw, 520px", eager=True, high=True)} alt="{E(r["title"])}">' if loc else (f'<img src="{E(big)}" alt="{E(r["title"])}" fetchpriority="high" decoding="async">' if big else '')
     lv_nb, lv_en = BARN_LEVEL.get(b['level'], ('Enkel', 'Easy'))
     lv_txt = lv_en if LANG == 'en' else lv_nb
-    tools_li = ''.join(f'<li><label><input type="checkbox" class="ing-cb"><span>{E(x)}</span></label></li>' for x in b['tools'][LANG])
+    tools_li = ''.join(f'<li><label><input type="checkbox" class="ing-cb">{_tool_img(x, depth)}<span>{E(x)}</span></label></li>' for x in b['tools'][LANG])
     groups = ''
     for g in r['groups']:
         groups += (f'<h3 class="ing-group">{E(g["name"])}</h3>' if g['name'] else '') + '<ul class="ing-list">' + ''.join(
@@ -1156,7 +1195,7 @@ def page_barn_recipe(r):
     <section class="ing-card barn-tools-card" aria-labelledby="tools-h">
       <div class="ing-head"><h2 class="serif" id="tools-h">🧰 {t('Utstyr du trenger','Equipment you need')}</h2><span class="small">{len(b['tools'][LANG])} {t('stk','items')}</span></div>
       <p class="barn-card-sub">{t('Finn frem alt dette på kjøkkenbenken før du starter og kryss av!', 'Gather everything on the counter before you start and tick it off!')}</p>
-      <ul class="ing-list">{tools_li}</ul>
+      <ul class="ing-list barn-tools-list">{tools_li}</ul>
     </section>
     <section class="ing-card" aria-labelledby="ing-h">
       <div class="ing-head"><h2 class="serif" id="ing-h">🥣 {t('Ingredienser','Ingredients')}</h2><span class="small">{len(r['flat'])} {t('stk','items')}</span></div>

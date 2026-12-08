@@ -484,6 +484,9 @@ body.cook .ad-slot{display:none!important}
 .barn-intro{font-size:16.5px;line-height:1.55;color:var(--ink)}
 .barn-prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:28px 0}
 .barn-tools-card{background:#F3FAF5;border-color:#CBE4D4}
+.barn-tools-list label{align-items:center;gap:10px}
+.barn-tool-img{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#FAF8F5;object-fit:contain;flex:none;transition:opacity .15s}
+.barn-tools-list input:checked+.barn-tool-img{opacity:.42}
 .barn-card-sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
 .barn-steps-card{margin-top:8px}
 .barn-step{align-items:flex-start}
