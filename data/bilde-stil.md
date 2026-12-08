@@ -14,14 +14,15 @@ Stil: fotografert litt ovenfra og fra siden, naturlig dagslys fra et vindu til h
 3. Legg `slug → <navn>` i `data/images.json`, bygg og push.
 
 ## Steg-for-steg-bilder i Barnekokeboken (konsistensregler)
-- **Format og plassering:** 4:3 liggende (`800 × 600`, JPEG kvalitet ~82, ca. 50–90 KB) i `src/img/barn/<navn>-<steg>.jpg`. Ingen tekst, tall, etiketter eller logoer.
-- **Fast kjøkken og utstyr (skal aldri bytte utseende i en oppskrift):**
-  - **Underlag og lys:** Lys, varm eikebenk, naturlig dagslys fra vindu på siden, ryddig nordisk kjøkken.
-  - **Bakebolle:** Stor, matt kremhvit keramikkbolle (glatt uten mønster).
-  - **Kjele:** Ren kjele i børstet rustfritt stål med rett stålskaft.
-  - **Ildfast form / bakeform:** Mørk grå/antrasitt rektangulær form (20 × 30 cm) kledd med lyst bakepapir.
-  - **Redskaper:** Stålvisp, lys grå/sage silikon-slikkepott med treskaft, enkel lys eikefjøl, metallsil og beige lin-grytekluter.
+- **Format og plassering:** 4:3 liggende (`800 × 600`, JPEG kvalitet ~82, ca. 50–90 KB) i `src/img/barn/<navn>-<steg>.jpg`. Ingen tekst, tall, etiketter, hender med feil anatomi eller logoer.
+- **Fast miljø og stil (samme som resten av bloggen – aldri moderne hvit benk eller fliser):**
+  - **Overflaten:** Gammelt, værbitt og rustikt trebord (grove treplanker med tydelig trestruktur, kvister og mørk patina).
+  - **Bakgrunnen:** Varm, dempet og helt ute av fokus (*shallow depth of field*) – ingen skarpe moderne kjøkkendetaljer, fliser eller hvite benkeplater.
+  - **Lyset:** Mykt, diffust naturlig dagslys fra et vindu på siden, myke skygger, aldri hardt taklys eller studiolys.
+  - **Fast utstyr og servise:** Samme store, rustikke spettete kremhvite keramikkbolle, små spettete skåler, sammenbrettet beige/naturfarget lin-klede, rustikk trefjøl, mørk grå/antrasitt rustikk bakeform (20 × 30 cm) / mørkt stekebrett med beige bakepapir, stålvisp, tresleiv/slikkepott og enkle lin-grytekluter.
+- **Fast stilblokk for prompter:**
+  > `Editorial food photography of [BESKRIV STEGET], using rustic speckled cream ceramic stoneware, set on a weathered, aged wooden table with visible wood grain, knots, and dark patina. Soft natural diffused daylight coming from a side window, creating gentle highlights and soft natural shadows. Shallow depth of field with sharp focus on the food and tools in the foreground and a soft, warm, out-of-focus background with no modern kitchen appliances, white countertops, tiles, or studio lighting. Minimalist tactile styling with a folded natural linen cloth.`
 - **Referansebilde-kjede (obligatorisk):**
-  1. Generer **Steg 1** først (oversikt med alt utstyret: bolle, form, kjele, redskaper på benken).
-  2. Send alltid **Steg 1-bildet som referansebilde** (og eventuelt forrige steg for kontinuitet i bolle/form) når Steg 2..N genereres, med tydelig krav om å gjenbruke **nøyaktig samme** bolle, ildfaste form, kjele, benkeplate og lys.
-- **Visuell kontroll før push:** Inspiser alle steg-bildene i serien mot hverandre før commit. Hvis bolle, form eller kjøkken skifter farge eller fasong, generer steget på nytt.
+  1. Generer **Steg 1** først (oversikt med bollen, formen og redskapene på det værbitte trebordet).
+  2. Send alltid **Steg 1-bildet som referansebilde** når Steg 2..N genereres, med eksplisitt krav om å gjenbruke **nøyaktig samme** spettete keramikkbolle, bakeform/stekebrett, trebord, lin-klede og lys.
+- **Visuell kontroll før push:** Sjekk alle steg-bildene i serien mot hverandre før commit. Hvis bolle, form eller bordflate skifter utseende, generer steget på nytt.
