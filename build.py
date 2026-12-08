@@ -234,8 +234,8 @@ def rating_box(slug):
             f'<p class="rating-meta" id="ratingMeta">{meta}</p></div>'
             f'<div class="stars" role="group" aria-label="{t("Gi 1 til 5 stjerner", "Rate 1 to 5 stars")}">{stars}</div></section>')
 
-def tracking():
-    ga, ad = CFG.get('ga_id', ''), CFG.get('adsense', '')
+def tracking(no_ads=False):
+    ga, ad = CFG.get('ga_id', ''), '' if no_ads else CFG.get('adsense', '')
     if not (ga or ad): return ''
     out = ''
     if ga:
@@ -249,7 +249,7 @@ def other_lang_url(depth):
     if p.endswith('index.html'): p = p[:-10] + DIRIDX
     return ('../' * (depth + 1) + p) if LANG == 'en' else ('../' * depth + 'en/' + p)
 
-def head(title, desc, path, depth, extra='', og_img=None, og_type='website', canon=None, noindex=False, no_track=False, abs_assets=False):
+def head(title, desc, path, depth, extra='', og_img=None, og_type='website', canon=None, noindex=False, no_track=False, abs_assets=False, no_ads=False):
     global CUR_PATH
     CUR_PATH = path
     def pub(L): return SITE + ('/en/' if L == 'en' else '/') + (path[:-10] if path.endswith('index.html') else path)
@@ -290,7 +290,7 @@ def head(title, desc, path, depth, extra='', og_img=None, og_type='website', can
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{ap}style.css?v={_av("style.css")}">
 {extra}
-{'' if no_track else tracking()}</head>'''
+{'' if no_track else tracking(no_ads=no_ads)}</head>'''
 
 def header(depth, active='overview'):
     ao = ' aria-current="page"' if active == 'overview' else ''
@@ -1013,7 +1013,7 @@ def page_barn():
     h = head(t('Barnekokebok – oppskrifter for barn å lage selv | ', "Kids' cookbook – step-by-step recipes for kids | ") + NAME,
              t(f'Barnevennlige oppskrifter med utstyrsliste, sikkerhetstips og enkel steg-for-steg-visning med timer. {n} oppskrifter for barn og familier.',
                f'Kid-friendly recipes with equipment checklists, safety tips and one-step-at-a-time mode with built-in timers. {n} recipes for kids and families.'),
-             'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
+             'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', no_ads=True)
     return h + f'''
 <body class="page-barn">
 {header(depth, 'barn')}
@@ -1078,7 +1078,7 @@ def page_barn_recipe(r):
         tm_html = f'<button type="button" class="btn btn-soft barn-timer-btn" data-timer-min="{tm}">⏱ {t(f"Start timer ({tm} min)", f"Start timer ({tm} min)")}</button>' if tm else ''
         steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{idx}</span><div class="barn-step-body"><p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
     h = head(f'{r["h1"]} – {t("barneoppskrift","kids recipe")} | {NAME}', b['intro'][LANG], path, depth,
-             og_img=bigabs, og_type='article', canon=f'{SITE}/{LANGDIR}{r["slug"]}.html', noindex=True)
+             og_img=bigabs, og_type='article', canon=f'{SITE}/{LANGDIR}{r["slug"]}.html', noindex=True, no_ads=True)
     steps_json = '<script id="barn-steps" type="application/json">' + json.dumps(steps_data, ensure_ascii=False) + '</script>'
     return h + f'''
 <body class="page-recipe page-barn-rec" data-slug="{E(r['slug'])}">
