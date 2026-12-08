@@ -36,3 +36,9 @@ Når du lager eller oppdaterer en festmeny i `data/fest.json`:
 6. **Nyttig `note` (unngå tynt innhold):** Skriv 2–4 korte, konkrete setninger per rett (råvaretips, erstatninger, forberedelse/timing) på både `nb` og `en`.
 7. **Flaskeforslag utløper etter 6 måneder:** Vintype i `wine` er permanent. Konkrete flasker (`bottle` på hver rett: produsent, vin og omtrentlig pris i formatet `Navn (ca. 450 kr)`, aldri årgang) er valgfritt og krever `bottles_checked: "ÅÅÅÅ-MM-DD"` på menyen, datoen flaskene sist ble sjekket mot vinmonopolet.no. `build.py` viser dem bare i 183 dager etter denne datoen. Etter det forsvinner de fra siden, og de må sjekkes på nytt og datoen oppdateres. Prisen er hentet fra vinmonopolet.no på `bottles_checked`-datoen. Se aldri `bottle` som erstatning for `wine`.
 8. **Verifiser før push:** Kjør `python build.py` (Python 3.11+ kompatibelt) og sjekk at alle rettene har bilde og gyldig `Recipe` JSON-LD.
+
+## Barnekokebok (`/barn/`)
+- Barneoppskrifter ligger i `data/barn.json` (slug → `level`, `help`, `intro`, `tools`, `steps` på `nb` og `en`) og må også finnes i `data/recipes.json`. Ingen annonser (AdSense) på `/barn/` og barnesidene.
+- **Kun for barn:** Sier Kristoffer at en oppskrift bare er for barn, sett `"only": true` på oppskriften i `data/barn.json`. Da vises den bare i Barnekokebok: ikke i `/feed.xml` og `/en/feed.xml` (RSS/Pinterest), forside, kategorier, søk, kokebok, relaterte oppskrifter eller vanlig sitemap-oppføring, og den vanlige oppskriftssiden bygges ikke. `/barn/<slug>.html` er da indekserbar, med egen `Recipe` JSON-LD og står i sitemap.
+- Uten `only` er det en vanlig oppskrift med knappen «Barnevisning»: den er med i feed, forside og kokebok som alle andre, og `/barn/<slug>.html` er `noindex` med canonical til den vanlige siden.
+- Ikke sett `"only": true` med mindre Kristoffer har sagt at oppskriften kun er for barn. Ikke lag Pinterest-pins for den (de lages automatisk i bygget, men brukes ikke i feeden).

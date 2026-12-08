@@ -292,7 +292,7 @@
   var km = $('#kidModal'), bstepsEl = $('#barn-steps');
   if (km && bstepsEl) (function () {
     var steps = JSON.parse(bstepsEl.textContent || '[]');
-    var idx = 0, wake = null, iv = null, rem = 0, tot = 0, running = false;
+    var idx = 0, wake = null, iv = null, rem = 0, tot = 0, running = false, endAt = 0;
     function fmtClock(s) {
       var m = Math.floor(s / 60), sc = s % 60;
       return (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc;
@@ -311,11 +311,14 @@
         });
       } catch (e) {}
     }
-    function stopTimer() { if (iv) { clearInterval(iv); iv = null; } running = false; $('#kmTimerToggle').textContent = L('Start timer', 'Start timer'); }
+    function stopTimer() { if (iv) { clearInterval(iv); iv = null; } if (running && endAt) rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); running = false; endAt = 0; $('#kmTimerToggle').textContent = L('Start timer', 'Start timer'); }
     function tick() {
-      if (rem <= 0) { stopTimer(); $('#kmClock').textContent = '00:00'; beep(); toast(L('Tiden er ute! 🔔', 'Time is up! 🔔')); return; }
-      rem -= 1; $('#kmClock').textContent = fmtClock(rem);
+      // Teller mot et sluttidspunkt, så timeren ikke går for sakte når skjermen låses eller fanen er i bakgrunnen
+      rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      $('#kmClock').textContent = fmtClock(rem);
+      if (rem <= 0) { stopTimer(); $('#kmClock').textContent = '00:00'; beep(); toast(L('Tiden er ute! 🔔', 'Time is up! 🔔')); }
     }
+    document.addEventListener('visibilitychange', function () { if (running && !document.hidden) tick(); });
     function renderStep() {
       stopTimer();
       var done = idx >= steps.length;
@@ -361,7 +364,7 @@
     $('#kmNext').addEventListener('click', function () { if (idx >= steps.length) closeModal(); else { idx += 1; renderStep(); } });
     $('#kmTimerToggle').addEventListener('click', function () {
       if (running) { stopTimer(); }
-      else { if (rem <= 0) rem = tot; running = true; $('#kmTimerToggle').textContent = L('Pause', 'Pause'); iv = setInterval(tick, 1000); }
+      else { if (rem <= 0) rem = tot; running = true; endAt = Date.now() + rem * 1000; $('#kmTimerToggle').textContent = L('Pause', 'Pause'); iv = setInterval(tick, 500); }
     });
     $('#kmTimerReset').addEventListener('click', function () { stopTimer(); rem = tot; $('#kmClock').textContent = fmtClock(rem); });
     document.addEventListener('keydown', function (e) {

@@ -112,8 +112,11 @@ def prep(lang):
         r['flat'] = [i for g in r['groups'] for i in g['items']]
         r['steps_text'] = [re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', x) for x in r['steps'] if isinstance(x, str)]
     by_slug = {r['slug']: r for r in recipes}
-    site_order = sorted(recipes, key=lambda r: (r['published'], r['title']))
-    new_first = sorted(reversed(recipes), key=lambda r: r['published'], reverse=True)  # nyeste først (ved lik dato: sist lagt til først)
+    # barn_only (data/barn.json: "only": true): oppskriften finnes bare i Barnekokebok. Ikke i feed/Pinterest, forside, kategorier, søk, kokebok eller sitemap.
+    for r in recipes: r['barn_only'] = bool(BARN.get(r['slug'], {}).get('only'))
+    _pub = [r for r in recipes if not r['barn_only']]
+    site_order = sorted(_pub, key=lambda r: (r['published'], r['title']))
+    new_first = sorted(reversed(_pub), key=lambda r: r['published'], reverse=True)  # nyeste først (ved lik dato: sist lagt til først)
     # Festretter med egen oppskrift (uten bloggduplikat) vises som kort på forsiden og i kategoriene, med lenke rett til Fest-siden
     fest_recs = []
     for _m in _fest_data()['menus']:
@@ -585,8 +588,8 @@ def page_kokebok():
             cards += f'''<article class="kb-card"><div class="kb-thumb img-box">{kb_im}</div>
   <div class="kb-card-body"><div class="kb-nr">{t('Nr.','No.')} {ROMAN[i]}.{k} · ⏱ {E(r['time'])}</div><h3><a class="stretch" href="{url('kokebok/' + r['slug'] + '.html', depth)}">{E(r['h1'])}</a></h3><p>{E(first)}</p><span class="kb-more">{len(r['flat'])} {t('ingredienser','ingredients')} · {t('Åpne bokoppslag →','Open book spread →')}</span></div></article>'''
         chaps += f'''<section id="kapittel-{ROMAN[i]}" class="kb-chapter"><div class="kb-chap-head"><div><span class="kb-eyebrow">{t('Kapittel','Chapter')} {ROMAN[i]}</span><h2 class="serif">{E(c[1])}</h2><p>{E(c[2])}</p></div><span class="kb-count">{len(items)} {t('oppskrifter','recipes')}</span></div><div class="kb-grid">{cards}</div></section>'''
-    n = len(recipes)
-    years = sorted({r['published'][:4] for r in recipes})
+    n = len(site_order)
+    years = sorted({r['published'][:4] for r in site_order})
     kb_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': t('Kokeboken', 'The cookbook'), 'numberOfItems': n, 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f"{SITE}/{LANGDIR}{r['slug']}.html"} for i, r in enumerate(site_order, 1)]}
     floc = LOCAL.get(feat['slug'])
     fimg_tag = f'<img {img_attrs(floc, 1200, depth, sizes="(max-width:900px) 100vw, 560px", eager=True, high=True)} alt="{E(feat["title"])}">' if floc else (f'<img src="{E(fimg)}" alt="{E(feat["title"])}" fetchpriority="high" decoding="async">' if fimg else '')
@@ -981,9 +984,32 @@ def _barn_badges(help_list):
         out += f'<span class="barn-badge{cls}">{ico} {E(lbl)}</span>'
     return out
 
+BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
+  <h2 class="serif">Slik lager barn mat trygt og gøy</h2>
+  <p>Her finner du enkle oppskrifter barn kan lage selv, eller sammen med en voksen. Hver oppskrift har en utstyrsliste du kan krysse av før du starter, tydelige merker for stekeovn, kokeplate og skarp kniv, og en steg-for-steg-visning med nedtellingstimer. Da kan barna følge ett steg om gangen uten å miste tråden.</p>
+  <h3>Vanlige spørsmål</h3>
+  <h4>Hvordan finner jeg oppskrifter som passer for små barn?</h4>
+  <p>Bruk filtrene «Uten stekeovn», «Uten kokeplate» og «Uten skarp kniv», og velg «Enkel» som vanskelighetsgrad. Da får du oppskrifter som passer kjøkkenet og alderen deres.</p>
+  <h4>Hvordan fungerer steg-for-steg-visningen?</h4>
+  <p>Trykk «Start steg-for-steg» på en oppskrift. Du får ett stort steg om gangen med tips og en timer der det trengs, og skjermen holdes våken mens du lager mat.</p>
+  <h4>Trenger barna hjelp av en voksen?</h4>
+  <p>Merket «Be en voksen om hjelp» viser hvilke oppskrifter som trenger det, for eksempel når det brukes ovn, kokeplate eller skarp kniv.</p>
+</section>''', 'en': '''<section class="wrap barn-about">
+  <h2 class="serif">How kids can cook safely and have fun</h2>
+  <p>Here you will find simple recipes kids can make themselves, or together with an adult. Every recipe has an equipment checklist to tick off before you start, clear labels for oven, stovetop and sharp knife, and a step-by-step mode with countdown timers, so kids can follow one step at a time without losing their place.</p>
+  <h3>Frequently asked questions</h3>
+  <h4>How do I find recipes for younger kids?</h4>
+  <p>Use the filters "No oven", "No stove" and "No sharp knife", and choose "Easy" as the difficulty. That gives you recipes that fit your kitchen and their age.</p>
+  <h4>How does the step-by-step mode work?</h4>
+  <p>Press "Start step-by-step" on a recipe. You get one big step at a time with tips and a timer where needed, and the screen stays awake while you cook.</p>
+  <h4>Do kids need help from an adult?</h4>
+  <p>The "Ask an adult for help" label shows which recipes need it, for example when using the oven, stovetop or a sharp knife.</p>
+</section>'''}
+
 def page_barn():
     depth = 1
-    items = [r for r in new_first if r['slug'] in BARN]
+    ABOUT_HTML = BARN_ABOUT[LANG]
+    items = sorted([r for r in reversed(recipes) if r['slug'] in BARN], key=lambda r: r['published'], reverse=True)
     n = len(items)
     cards = ''
     for i, r in enumerate(items):
@@ -1009,7 +1035,8 @@ def page_barn():
   </div>
 </article>'''
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Barnekokebok', "Kids' cookbook"), 'url': f'{SITE}/{LANGDIR}barn/',
-          'hasPart': [{'@type': 'Recipe', 'name': r['title'], 'url': f'{SITE}/{LANGDIR}{r["slug"]}.html'} for r in items]}
+          'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
+              {'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f'{SITE}/{LANGDIR}' + ('barn/' + r['slug'] + '.html' if r['barn_only'] else r['slug'] + '.html')} for i, r in enumerate(items, 1)]}}
     h = head(t('Barnekokebok – oppskrifter for barn å lage selv | ', "Kids' cookbook – step-by-step recipes for kids | ") + NAME,
              t(f'Barnevennlige oppskrifter med utstyrsliste, sikkerhetstips og enkel steg-for-steg-visning med timer. {n} oppskrifter for barn og familier.',
                f'Kid-friendly recipes with equipment checklists, safety tips and one-step-at-a-time mode with built-in timers. {n} recipes for kids and families.'),
@@ -1046,6 +1073,7 @@ def page_barn():
   <div class="grid" id="barnGrid">{cards}</div>
   <div class="empty" id="bEmpty" hidden><h2 class="serif">{t('Ingen oppskrifter passer filteret','No recipes match that filter')}</h2><p>{t('Prøv å fjerne et filter.','Try removing a filter.')}</p><button type="button" class="btn btn-primary" id="bEmptyReset">{t('Vis alle','Show all')}</button></div>
 </section>
+{ABOUT_HTML}
 </main>
 {footer(depth)}
 {index_json(depth)}
@@ -1076,9 +1104,20 @@ def page_barn_recipe(r):
         steps_data.append({'n': idx, 'text': txt, 'tip': tip, 'timer': tm})
         tip_html = f'<div class="barn-tip">💡 {E(tip)}</div>' if tip else ''
         tm_html = f'<button type="button" class="btn btn-soft barn-timer-btn" data-timer-min="{tm}">⏱ {t(f"Start timer ({tm} min)", f"Start timer ({tm} min)")}</button>' if tm else ''
-        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0" role="checkbox" aria-checked="false"><span class="num">{idx}</span><div class="barn-step-body"><p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
+        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0"><span class="num">{idx}</span><div class="barn-step-body"><p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
+    only = r['barn_only']
+    rld = ''
+    if only:
+        rec = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['h1'], 'description': b['intro'][LANG], 'inLanguage': LANG,
+               'author': {'@type': 'Person', 'name': AUTHOR}, 'datePublished': r['published'],
+               'recipeIngredient': r['flat'], 'tool': [{'@type': 'HowToTool', 'name': x} for x in b['tools'][LANG]],
+               'recipeInstructions': [{'@type': 'HowToStep', 'position': i, 'text': st[LANG]} for i, st in enumerate(b['steps'], 1)]}
+        if bigabs: rec['image'] = [bigabs]
+        if r.get('minutes'): rec['totalTime'] = f'PT{int(r["minutes"])}M'
+        if r.get('servings'): rec['recipeYield'] = r['servings']
+        rld = '<script type="application/ld+json">' + json.dumps(rec, ensure_ascii=False) + '</script>'
     h = head(f'{r["h1"]} – {t("barneoppskrift","kids recipe")} | {NAME}', b['intro'][LANG], path, depth,
-             og_img=bigabs, og_type='article', canon=f'{SITE}/{LANGDIR}{r["slug"]}.html', noindex=True, no_ads=True)
+             og_img=bigabs, og_type='article', canon=None if only else f'{SITE}/{LANGDIR}{r["slug"]}.html', noindex=not only, extra=rld, no_ads=True)
     steps_json = '<script id="barn-steps" type="application/json">' + json.dumps(steps_data, ensure_ascii=False) + '</script>'
     return h + f'''
 <body class="page-recipe page-barn-rec" data-slug="{E(r['slug'])}">
@@ -1096,7 +1135,7 @@ def page_barn_recipe(r):
       <div class="barn-badges">{_barn_badges(b.get('help', []))}</div>
       <div class="r-actions no-print">
         <button type="button" class="btn btn-barn-go" id="startKidsMode">▶ {t('Start steg-for-steg','Start step-by-step')}</button>
-        <a class="btn btn-outline" href="{url(r['slug'] + '.html', depth)}">{t('Vanlig visning','Regular view')}</a>
+        {'' if only else f'<a class="btn btn-outline" href="{url(r["slug"] + ".html", depth)}">' + t('Vanlig visning','Regular view') + '</a>'}
         {share_btn()}
         <button type="button" class="btn btn-outline" id="print">{t('Skriv ut','Print')}</button>
       </div>
@@ -1566,7 +1605,8 @@ for _lang in ('nb', 'en'):
     FMEM.clear(); FMEM.update(fest_membership())
     write('index.html', page_index())
     for c in CATS: write(f'kategori/{c[0]}/index.html', page_category(c))
-    for r in recipes: write(r['slug'] + '.html', page_recipe(r))
+    for r in recipes:
+        if not r['barn_only']: write(r['slug'] + '.html', page_recipe(r))
     write('personvern/index.html', page_privacy())
     write('kokebok/index.html', page_kokebok())
     write('barn/index.html', page_barn())
@@ -1577,7 +1617,8 @@ for _lang in ('nb', 'en'):
         write(f'fest/{_m["id"]}/index.html', page_fest_menu(_m))
         for _c in _m['courses']:
             if _c.get('recipe'): write(f'fest/{_m["id"]}/{_c["id"]}/index.html', page_fest_course(_m, _c))
-    for r in recipes: write('kokebok/' + r['slug'] + '.html', page_book(r))
+    for r in recipes:
+        if not r['barn_only']: write('kokebok/' + r['slug'] + '.html', page_book(r))
 prep('nb')
 if not PREVIEW:
     write('404.html', page_404())
@@ -1585,8 +1626,9 @@ if not PREVIEW:
     _gs = ROOT / 'data/google_stats.json'
     write('stats/google.json', _gs.read_text(encoding='utf-8') if _gs.exists() else '{}')
     _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
-    rel = ['', 'kokebok/', 'barn/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON]
+    rel = ['', 'kokebok/', 'barn/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON and not r['barn_only']] + [f'barn/{r["slug"]}.html' for r in recipes if r['barn_only']]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
+    dates.update({f'barn/{r["slug"]}.html': r['published'] for r in recipes if r['barn_only']})
     def entry(path, L):
         u = SITE + '/' + ('en/' if L == 'en' else '') + path
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{SITE}/{"en/" if x == "en" else ""}{path}"/>' for x in ('nb', 'en')) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{path}"/>'
