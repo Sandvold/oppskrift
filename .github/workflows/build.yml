@@ -34,6 +34,11 @@ jobs:
         run: |
           pip install --quiet google-auth requests
           python3 tools/fetch_google_stats.py || true
+      - name: Lag pin-bilder til Pinterest (norsk og engelsk)
+        run: |
+          pip install --quiet pillow
+          python3 -I tools/make_pins.py
+          python3 -I tools/make_pins_en.py
       - run: python3 build.py
       - uses: actions/upload-pages-artifact@v3
         with:

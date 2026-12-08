@@ -73,7 +73,7 @@ for m in fest:
     d = ImageDraw.Draw(canvas)
     d.rectangle((W // 2 - 2, 0, W // 2 + 2, ph), fill=(24, 32, 38)); d.rectangle((0, ph // 2 - 2, W, ph // 2 + 2), fill=(24, 32, 38))
     d.rectangle((60, ph + 30, 140, ph + 34), fill=(214, 150, 90))
-    d.text((60, ph + 50), 'MENU · 7 COURSES', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
+    d.text((60, ph + 50), f'MENU · {len(m["courses"])} COURSES', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
     title = m['title']['en']; size = 96
     while d.textlength(title, font=ImageFont.truetype(FONT, size)) > W - 120 and size > 40: size -= 4
     d.text((60, ph + 110), title, font=ImageFont.truetype(FONT, size), fill=(250, 246, 240))
@@ -82,3 +82,44 @@ for m in fest:
     canvas.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
     made += 1
 print('engelske festmeny-pins laget:', made)
+
+# --- Pins til festrettene (egen oppskrift i fest.json): rettbilde + rettens navn (src/pins{-en}/<bildenavn>.jpg) ---
+def _course_pin(n, title, dst):
+    src = ROOT / f'src/img/{n}-1200.jpg'
+    if not src.exists(): return False
+    im = Image.open(src).convert('RGB')
+    ph = H - BAND
+    s = max(W / im.width, ph / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    l, t = (im.width - W) // 2, (im.height - ph) // 2
+    canvas = Image.new('RGB', (W, H), (24, 32, 38))
+    canvas.paste(im.crop((l, t, l + W, t + ph)), (0, 0))
+    d = ImageDraw.Draw(canvas)
+    maxw = W - 120
+    size = 76
+    while True:
+        f = ImageFont.truetype(FONT, size)
+        lines, cur = [], ''
+        for w in title.split():
+            t2 = (cur + ' ' + w).strip()
+            if d.textlength(t2, font=f) <= maxw: cur = t2
+            else: lines.append(cur); cur = w
+        lines.append(cur)
+        if (len(lines) <= 3 and all(d.textlength(x, font=f) <= maxw for x in lines)) or size <= 40: break
+        size -= 4
+    y = ph + 50
+    d.rectangle((60, ph + 30, 140, ph + 34), fill=(214, 150, 90))
+    for ln in lines[:4]:
+        d.text((60, y + 20), ln, font=f, fill=(250, 246, 240)); y += size + 14
+    d.text((60, H - 70), 'oppskrift.sandvold.as', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
+    canvas.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
+    return True
+made = 0
+for m in fest:
+    for c in m['courses']:
+        n = c.get('image')
+        if not (c.get('recipe') and n): continue
+        dst = OUT / f'{n}.jpg'
+        if dst.exists(): continue
+        if _course_pin(n, re.sub(r'\s*\(.*?\)', '', c['name']['en']).strip(), dst): made += 1
+print('festrett-pins laget:', made)
