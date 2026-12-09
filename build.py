@@ -1093,8 +1093,11 @@ def page_barn():
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
               {'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f'{SITE}/{LANGDIR}' + ('barn/' + r['slug'] + '.html' if r['barn_only'] else r['slug'] + '.html')} for i, r in enumerate(items, 1)]}}
     h = head(t('Bake og lage mat med barn – enkle oppskrifter | ', 'Baking and cooking with kids – easy recipes | ') + NAME,
-             t(f'Enkle oppskrifter for å bake og lage mat med barn: julebaking, pizza og brød. Med utstyrsliste, sikkerhetstips og steg-for-steg-visning med timer.',
-               f'Easy recipes for baking and cooking with kids: Christmas baking, pizza and bread. With equipment lists, safety tips and a step-by-step mode with timers.'),
+             (t('Alternativ til MatStart, som legges ned: enkle oppskrifter for å bake og lage mat med barn. Med utstyrsliste, sikkerhetstips og steg-for-steg med timer.',
+                'An alternative to MatStart, which is closing: easy recipes for baking and cooking with kids, with equipment lists, safety tips and step-by-step timers.')
+               if datetime.date.today() <= datetime.date(2027, 3, 31) else
+               t('Enkle oppskrifter for å bake og lage mat med barn: julebaking, pizza og brød. Med utstyrsliste, sikkerhetstips og steg-for-steg-visning med timer.',
+                 'Easy recipes for baking and cooking with kids: Christmas baking, pizza and bread. With equipment lists, safety tips and a step-by-step mode with timers.')),
              'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', no_ads=True)
     return h + f'''
 <body class="page-barn">
