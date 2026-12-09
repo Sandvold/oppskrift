@@ -1026,8 +1026,11 @@ def _barn_badges(help_list):
 BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
   <h2 class="serif">Slik lager barn mat trygt og gøy</h2>
   <p>Her finner du enkle oppskrifter barn kan lage selv, eller sammen med en voksen. Hver oppskrift har en utstyrsliste du kan krysse av før du starter, tydelige merker for stekeovn, kokeplate og skarp kniv, og en steg-for-steg-visning med nedtellingstimer. Da kan barna følge ett steg om gangen uten å miste tråden.</p>
+  <p>Vil dere bake med barn, er <a href="@@KB@@">kanelboller</a>, <a href="@@BR@@">brownies</a> og <a href="@@PB@@">pitabrød</a> gode steder å begynne. Skal dere lage mat sammen med barn, er <a href="@@PD@@">pizzadeig</a> og thai-omelett enkle og lærerike.</p>
   <h3>Vanlige spørsmål</h3>
-  <h4>Hvordan finner jeg oppskrifter som passer for små barn?</h4>
+  <h4>Hva kan vi bake med barn til jul?</h4>
+  <p>Start med <a href="@@JK@@">julekjeks med appelsin og sjokolade</a>. Deigen er enkel å jobbe med, og barna kan stå for å kjevle, stikke ut og pynte. Kanelboller og brownies er også fine julebakst-prosjekter for hele familien.</p>
+  <h4>Hvordan finner jeg enkle oppskrifter barn kan lage selv?</h4>
   <p>Bruk filtrene «Uten stekeovn», «Uten kokeplate» og «Uten skarp kniv», og velg «Enkel» som vanskelighetsgrad. Da får du oppskrifter som passer kjøkkenet og alderen deres.</p>
   <h4>Hvordan fungerer steg-for-steg-visningen?</h4>
   <p>Trykk «Start steg-for-steg» på en oppskrift. Du får ett stort steg om gangen med tips og en timer der det trengs, og skjermen holdes våken mens du lager mat.</p>
@@ -1036,8 +1039,11 @@ BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
 </section>''', 'en': '''<section class="wrap barn-about">
   <h2 class="serif">How kids can cook safely and have fun</h2>
   <p>Here you will find simple recipes kids can make themselves, or together with an adult. Every recipe has an equipment checklist to tick off before you start, clear labels for oven, stovetop and sharp knife, and a step-by-step mode with countdown timers, so kids can follow one step at a time without losing their place.</p>
+  <p>If you want to bake with kids, <a href="@@KB@@">cinnamon rolls</a>, <a href="@@BR@@">brownies</a> and <a href="@@PB@@">pita bread</a> are good places to start. For cooking together, <a href="@@PD@@">pizza dough</a> and a Thai omelette are simple and instructive.</p>
   <h3>Frequently asked questions</h3>
-  <h4>How do I find recipes for younger kids?</h4>
+  <h4>What can we bake with kids for Christmas?</h4>
+  <p>Start with <a href="@@JK@@">orange and chocolate Christmas cookies</a>. The dough is easy to work with, and kids can roll, cut out and decorate. Cinnamon rolls and brownies are also good Christmas baking projects for the whole family.</p>
+  <h4>How do I find easy recipes kids can make themselves?</h4>
   <p>Use the filters "No oven", "No stove" and "No sharp knife", and choose "Easy" as the difficulty. That gives you recipes that fit your kitchen and their age.</p>
   <h4>How does the step-by-step mode work?</h4>
   <p>Press "Start step-by-step" on a recipe. You get one big step at a time with tips and a timer where needed, and the screen stays awake while you cook.</p>
@@ -1048,6 +1054,8 @@ BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
 def page_barn():
     depth = 1
     ABOUT_HTML = BARN_ABOUT[LANG]
+    for _k, _sl in (('JK', '2026/11/julekjeks-appelsin-sjokolade'), ('KB', '2021/04/kanelboller-fungerer-egentlig-for-alle'), ('BR', '2021/04/brownied'), ('PD', '2018/08/pizzadeig'), ('PB', '2021/04/pitabrd')):
+        ABOUT_HTML = ABOUT_HTML.replace('@@' + _k + '@@', url('barn/' + _sl + '.html', depth))
     items = sorted([r for r in reversed(recipes) if r['slug'] in BARN], key=lambda r: r['published'], reverse=True)
     n = len(items)
     cards = ''
@@ -1076,9 +1084,9 @@ def page_barn():
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Barnekokebok', "Kids' cookbook"), 'url': f'{SITE}/{LANGDIR}barn/',
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
               {'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f'{SITE}/{LANGDIR}' + ('barn/' + r['slug'] + '.html' if r['barn_only'] else r['slug'] + '.html')} for i, r in enumerate(items, 1)]}}
-    h = head(t('Barnekokebok – oppskrifter for barn å lage selv | ', "Kids' cookbook – step-by-step recipes for kids | ") + NAME,
-             t(f'Barnevennlige oppskrifter med utstyrsliste, sikkerhetstips og enkel steg-for-steg-visning med timer. {n} oppskrifter for barn og familier.',
-               f'Kid-friendly recipes with equipment checklists, safety tips and one-step-at-a-time mode with built-in timers. {n} recipes for kids and families.'),
+    h = head(t('Bake og lage mat med barn – enkle oppskrifter | ', 'Baking and cooking with kids – easy recipes | ') + NAME,
+             t(f'Enkle oppskrifter for å bake og lage mat med barn: julebaking, pizza og brød. Med utstyrsliste, sikkerhetstips og steg-for-steg-visning med timer.',
+               f'Easy recipes for baking and cooking with kids: Christmas baking, pizza and bread. With equipment lists, safety tips and a step-by-step mode with timers.'),
              'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', no_ads=True)
     return h + f'''
 <body class="page-barn">
