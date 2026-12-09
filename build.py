@@ -1059,8 +1059,8 @@ def page_barn():
     # Nøktern merknad mens MatStart.no stenger (31.12.2026); vises bare til og med 31.3.2027. Ingen tilknytning til MatStart.
     _ms = ''
     if datetime.date.today() <= datetime.date(2027, 3, 31):
-        _ms = t('<p>MatStart.no stenger 31. desember 2026. Savner du oppskrifter barn kan lage selv? Her er en gratis samling du kan bruke. Ønsker du en bestemt oppskrift for barn? Send en e-post til <a href="mailto:sandvold40@gmail.com">sandvold40@gmail.com</a>, så skal jeg forsøke å lage den og legge den ut.</p>',
-                '<p>MatStart.no closes on 31 December 2026. Looking for recipes kids can make themselves? This is a free collection you can use. Want a specific recipe for kids? Email <a href="mailto:sandvold40@gmail.com">sandvold40@gmail.com</a> and I will try to make it and publish it.</p>')
+        _ms = t('<p>MatStart.no stenger 31. desember 2026. Savner du oppskrifter barn kan lage selv? Her er en gratis samling du kan bruke. Ønsker du en bestemt oppskrift for barn? Send en e-post til <a href="mailto:sandvold40@gmail.com">meg</a>, så skal jeg forsøke å lage den og legge den ut.</p>',
+                '<p>MatStart.no closes on 31 December 2026. Looking for recipes kids can make themselves? This is a free collection you can use. Want a specific recipe for kids? Send <a href="mailto:sandvold40@gmail.com">me</a> an email and I will try to make it and publish it.</p>')
     ABOUT_HTML = ABOUT_HTML.replace('@@MS@@', _ms)
     for _k, _sl in (('JK', '2026/11/julekjeks-appelsin-sjokolade'), ('KB', '2021/04/kanelboller-fungerer-egentlig-for-alle'), ('BR', '2021/04/brownied'), ('PD', '2018/08/pizzadeig'), ('PB', '2021/04/pitabrd')):
         ABOUT_HTML = ABOUT_HTML.replace('@@' + _k + '@@', url('barn/' + _sl + '.html', depth))
