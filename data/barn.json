@@ -40,7 +40,8 @@
     "steps": [
       {
         "nb": "Vask hendene godt med såpe og vann. Finn frem alt utstyret og alle ingrediensene på kjøkkenbenken før du starter.",
-        "en": "Wash your hands well with soap and water. Lay out all the equipment and ingredients on the counter before you start."
+        "en": "Wash your hands well with soap and water. Lay out all the equipment and ingredients on the counter before you start.",
+        "img": "kanelboller-1"
       },
       {
         "nb": "Varm melken i en liten kjele til den er fingervarm (lunken, ikke varm!), og rør inn gjæren.",
@@ -48,11 +49,13 @@
         "tip": {
           "nb": "Kjenn med en ren finger – melken skal føles som lunkent badevann. Be en voksen hjelpe ved kokeplaten.",
           "en": "Test with a clean finger – it should feel like warm bath water. Ask an adult to help at the stove."
-        }
+        },
+        "img": "kanelboller-2"
       },
       {
         "nb": "Rør sammen sukker, egg, eggeplomme, mykt smør og salt i en liten bolle.",
-        "en": "Stir together the sugar, egg, egg yolk, soft butter and salt in a small bowl."
+        "en": "Stir together the sugar, egg, egg yolk, soft butter and salt in a small bowl.",
+        "img": "kanelboller-3"
       },
       {
         "nb": "Ha melet i kjøkkenmaskinen, hell i melkeblandingen og eggeblandingen, og elt i 10 minutter til deigen er glatt og myk.",
@@ -61,16 +64,19 @@
         "tip": {
           "nb": "Sitter deigen fast i bunnen? Tilsett litt ekstra mel, én spiseskje om gangen. Pass på fingrene når maskinen går!",
           "en": "Sticking to the bottom? Add a tablespoon of flour at a time. Keep fingers away while the mixer is running!"
-        }
+        },
+        "img": "kanelboller-4"
       },
       {
         "nb": "Legg et rent kjøkkenhåndkle over bollen og la deigen heve i 1 time til den blir dobbelt så stor.",
         "en": "Cover the bowl with a clean kitchen towel and let the dough rise for 1 hour until doubled in size.",
-        "timer": 60
+        "timer": 60,
+        "img": "kanelboller-5"
       },
       {
         "nb": "Strø litt mel på benken og kjevle deigen ut til et flatt rektangel (ca. 1 cm tykt). Smør mykt smør over hele deigen, og dryss over brunt sukker og kanel.",
-        "en": "Dust the counter with flour and roll the dough into a flat rectangle (about 1 cm thick). Spread soft butter all over, then sprinkle with brown sugar and cinnamon."
+        "en": "Dust the counter with flour and roll the dough into a flat rectangle (about 1 cm thick). Spread soft butter all over, then sprinkle with brown sugar and cinnamon.",
+        "img": "kanelboller-6"
       },
       {
         "nb": "Rull deigen sammen fra langsiden til en lang pølse. Skjær pølsen i 8 store biter (eller 16 mindre barneboller) og legg dem i en form med bakepapir.",
@@ -78,12 +84,14 @@
         "tip": {
           "nb": "Be en voksen hjelpe hvis du bruker skarp kniv til å skjære pølsen.",
           "en": "Ask an adult to help if using a sharp knife to slice the log."
-        }
+        },
+        "img": "kanelboller-7"
       },
       {
         "nb": "Legg kjøkkenhåndkleet over formen og la bollene etterheve i 1 time. Mot slutten: sett ovnen på 180 grader.",
         "en": "Cover the dish with the towel and let the rolls rise for 1 hour. Near the end, preheat the oven to 180 °C.",
-        "timer": 60
+        "timer": 60,
+        "img": "kanelboller-8"
       },
       {
         "nb": "Stek bollene midt i ovnen på 180 grader i 20–25 minutter (15–18 minutter hvis du lagde 16 små boller) til de er gyldne.",
@@ -92,12 +100,14 @@
         "tip": {
           "nb": "Pass på – ovnen er veldig varm! Bruk grytekluter eller be en voksen ta ut formen.",
           "en": "Careful – the oven is very hot! Use oven mitts or ask an adult to take the dish out."
-        }
+        },
+        "img": "kanelboller-9"
       },
       {
         "nb": "Mens bollene avkjøles i 10 minutter: visp sammen kremost, mykt smør, melis og vanilje til en luftig glasur, og smør den på de lune bollene!",
         "en": "While the rolls cool for 10 minutes, whisk cream cheese, soft butter, powdered sugar and vanilla until fluffy, then spread on the warm rolls!",
-        "timer": 10
+        "timer": 10,
+        "img": "kanelboller-10"
       }
     ]
   },
