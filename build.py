@@ -1027,6 +1027,7 @@ BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
   <h2 class="serif">Slik lager barn mat trygt og gøy</h2>
   <p>Her finner du enkle oppskrifter barn kan lage selv, eller sammen med en voksen. Hver oppskrift har en utstyrsliste du kan krysse av før du starter, tydelige merker for stekeovn, kokeplate og skarp kniv, og en steg-for-steg-visning med nedtellingstimer. Da kan barna følge ett steg om gangen uten å miste tråden.</p>
   <p>Vil dere bake med barn, er <a href="@@KB@@">kanelboller</a>, <a href="@@BR@@">brownies</a> og <a href="@@PB@@">pitabrød</a> gode steder å begynne. Skal dere lage mat sammen med barn, er <a href="@@PD@@">pizzadeig</a> og thai-omelett enkle og lærerike.</p>
+  @@MS@@
   <h3>Vanlige spørsmål</h3>
   <h4>Hva kan vi bake med barn til jul?</h4>
   <p>Start med <a href="@@JK@@">julekjeks med appelsin og sjokolade</a>. Deigen er enkel å jobbe med, og barna kan stå for å kjevle, stikke ut og pynte. Kanelboller og brownies er også fine julebakst-prosjekter for hele familien.</p>
@@ -1040,6 +1041,7 @@ BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
   <h2 class="serif">How kids can cook safely and have fun</h2>
   <p>Here you will find simple recipes kids can make themselves, or together with an adult. Every recipe has an equipment checklist to tick off before you start, clear labels for oven, stovetop and sharp knife, and a step-by-step mode with countdown timers, so kids can follow one step at a time without losing their place.</p>
   <p>If you want to bake with kids, <a href="@@KB@@">cinnamon rolls</a>, <a href="@@BR@@">brownies</a> and <a href="@@PB@@">pita bread</a> are good places to start. For cooking together, <a href="@@PD@@">pizza dough</a> and a Thai omelette are simple and instructive.</p>
+  @@MS@@
   <h3>Frequently asked questions</h3>
   <h4>What can we bake with kids for Christmas?</h4>
   <p>Start with <a href="@@JK@@">orange and chocolate Christmas cookies</a>. The dough is easy to work with, and kids can roll, cut out and decorate. Cinnamon rolls and brownies are also good Christmas baking projects for the whole family.</p>
@@ -1054,6 +1056,12 @@ BARN_ABOUT = {'nb': '''<section class="wrap barn-about">
 def page_barn():
     depth = 1
     ABOUT_HTML = BARN_ABOUT[LANG]
+    # Nøktern merknad mens MatStart.no stenger (31.12.2026); vises bare til og med 31.3.2027. Ingen tilknytning til MatStart.
+    _ms = ''
+    if datetime.date.today() <= datetime.date(2027, 3, 31):
+        _ms = t('<p>MatStart.no stenger 31. desember 2026. Savner du oppskrifter barn kan lage selv? Her er en gratis samling du kan bruke. Ønsker du en bestemt oppskrift for barn? Send en e-post til <a href="mailto:sandvold40@gmail.com">sandvold40@gmail.com</a>, så skal jeg forsøke å lage den og legge den ut.</p>',
+                '<p>MatStart.no closes on 31 December 2026. Looking for recipes kids can make themselves? This is a free collection you can use. Want a specific recipe for kids? Email <a href="mailto:sandvold40@gmail.com">sandvold40@gmail.com</a> and I will try to make it and publish it.</p>')
+    ABOUT_HTML = ABOUT_HTML.replace('@@MS@@', _ms)
     for _k, _sl in (('JK', '2026/11/julekjeks-appelsin-sjokolade'), ('KB', '2021/04/kanelboller-fungerer-egentlig-for-alle'), ('BR', '2021/04/brownied'), ('PD', '2018/08/pizzadeig'), ('PB', '2021/04/pitabrd')):
         ABOUT_HTML = ABOUT_HTML.replace('@@' + _k + '@@', url('barn/' + _sl + '.html', depth))
     items = sorted([r for r in reversed(recipes) if r['slug'] in BARN], key=lambda r: r['published'], reverse=True)
