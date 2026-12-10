@@ -1185,7 +1185,7 @@ def page_barn_recipe(r):
         if r.get('minutes'): rec['totalTime'] = f'PT{int(r["minutes"])}M'
         if r.get('servings'): rec['recipeYield'] = r['servings']
         rld = '<script type="application/ld+json">' + json.dumps(rec, ensure_ascii=False) + '</script>'
-    h = head(f'{r["h1"]} {t("for barn","for kids")} | {NAME}', b['intro'][LANG], path, depth,
+    h = head(f'{r["h1"].split(" – ")[0]} {t("for barn","for kids")} | {NAME}', b['intro'][LANG], path, depth,
              og_img=bigabs, og_type='article', canon=None, noindex=False, extra=rld, no_ads=True)
     steps_json = '<script id="barn-steps" type="application/json">' + json.dumps(steps_data, ensure_ascii=False) + '</script>'
     return h + f'''
