@@ -380,7 +380,8 @@
         "tip": {
           "nb": "Bruk en voksen som hjelper hvis kniven er skarp – løk kan også svi litt i øynene!",
           "en": "Ask an adult to help with the sharp knife – onions can sting your eyes too!"
-        }
+        },
+        "img": "pizzasaus-1"
       },
       {
         "nb": "Varm opp en stor panne eller kjele med en god klunk olje. Ha i cherrytomatene og la dem frese i 2 minutter.",
@@ -389,21 +390,25 @@
         "tip": {
           "nb": "Pass på! Pannen er varm og oljen kan sprute litt – be en voksen stå sammen med deg.",
           "en": "Watch out! The pan is hot and oil can splatter – have an adult stand with you."
-        }
+        },
+        "img": "pizzasaus-2"
       },
       {
         "nb": "Ha i hele hvitløksfedd, løk og litt chiliflakes (dropp chili hvis du vil ha helt mild saus). Rør rundt til cherrytomatene blir myke, og ha i de store tomatene.",
-        "en": "Add the garlic cloves, onion and a pinch of chili flakes (skip chili for a mild sauce). Stir until the cherry tomatoes soften, then add the big tomatoes."
+        "en": "Add the garlic cloves, onion and a pinch of chili flakes (skip chili for a mild sauce). Stir until the cherry tomatoes soften, then add the big tomatoes.",
+        "img": "pizzasaus-3"
       },
       {
         "nb": "Skru ned varmen når tomatene er myke. Ha i halvparten av basilikum/oregano, laurbærblad, spisskummen (cumin) og litt pepper. La sausen småputre i 25 minutter.",
         "en": "Turn down the heat once the tomatoes soften. Add half the herbs, bay leaves, cumin and pepper. Let the sauce simmer gently for 25 minutes.",
-        "timer": 25
+        "timer": 25,
+        "img": "pizzasaus-4"
       },
       {
         "nb": "Ha i resten av urtene og en klype salt, og la det putre i 5 minutter til.",
         "en": "Add the remaining herbs and a pinch of salt, and simmer for 5 more minutes.",
-        "timer": 5
+        "timer": 5,
+        "img": "pizzasaus-5"
       },
       {
         "nb": "Ta kjelen av varmen. Plukk ut løkbitene, hvitløksfeddene og laurbærbladene med en skje. Kjør resten helt glatt med en stavmikser – tilsett litt vann hvis den er tykk!",
@@ -411,7 +416,8 @@
         "tip": {
           "nb": "Stavmikseren har skarpt blad og sausen er varm – be en voksen hjelpe med å kjøre sausen glatt.",
           "en": "The blender blade is sharp and the sauce is hot – ask an adult to help blend it smooth."
-        }
+        },
+        "img": "pizzasaus-6"
       }
     ]
   },
