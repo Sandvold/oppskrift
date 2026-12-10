@@ -314,15 +314,18 @@
     "steps": [
       {
         "nb": "Vask hendene godt og finn frem alt utstyret og ingrediensene.",
-        "en": "Wash your hands well and lay out all the equipment and ingredients."
+        "en": "Wash your hands well and lay out all the equipment and ingredients.",
+        "img": "pizzadeig-1"
       },
       {
         "nb": "Ha mel, gjær, sukker, salt (og litt hvitløkspulver hvis du vil) i bollen, og rør det tørre godt sammen.",
-        "en": "Put the flour, yeast, sugar, salt (and garlic powder if using) into the bowl and stir the dry ingredients together."
+        "en": "Put the flour, yeast, sugar, salt (and garlic powder if using) into the bowl and stir the dry ingredients together.",
+        "img": "pizzadeig-2"
       },
       {
         "nb": "Mål opp lunkent vann fra springen (kjenn med en finger at det er lunkent, ikke varmt) og hell i bollen sammen med oljen.",
-        "en": "Measure lukewarm tap water (test with a finger so it is warm, not hot) and pour it into the bowl with the oil."
+        "en": "Measure lukewarm tap water (test with a finger so it is warm, not hot) and pour it into the bowl with the oil.",
+        "img": "pizzadeig-3"
       },
       {
         "nb": "Elt deigen godt i ca. 15 minutter for hånd (eller 10 minutter i kjøkkenmaskin). Den er litt klissete i starten, men blir glatt og fin etter hvert!",
@@ -331,12 +334,14 @@
         "tip": {
           "nb": "Hvis du bruker kjøkkenmaskin, hold fingrene unna bollen mens den går.",
           "en": "If using a stand mixer, keep your fingers away from the bowl while it runs."
-        }
+        },
+        "img": "pizzadeig-4"
       },
       {
         "nb": "Dekk bollen med et kjøkkenhåndkle og la deigen heve i minst 40 minutter (eller i kjøleskap over natten). Så er den klar til å bakes ut med pizzasaus og favorittfyllet ditt!",
         "en": "Cover the bowl with a towel and let the dough rise for at least 40 minutes (or overnight in the fridge). Then shape and top with pizza sauce and your favorite toppings!",
-        "timer": 40
+        "timer": 40,
+        "img": "pizzadeig-5"
       }
     ]
   },
