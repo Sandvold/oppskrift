@@ -1091,7 +1091,7 @@ def page_barn():
 </article>'''
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t('Barnekokebok', "Kids' cookbook"), 'url': f'{SITE}/{LANGDIR}barn/',
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
-              {'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f'{SITE}/{LANGDIR}' + ('barn/' + r['slug'] + '.html' if r['barn_only'] else r['slug'] + '.html')} for i, r in enumerate(items, 1)]}}
+              {'@type': 'ListItem', 'position': i, 'name': r['h1'], 'url': f'{SITE}/{LANGDIR}barn/' + r['slug'] + '.html'} for i, r in enumerate(items, 1)]}}
     h = head(t('Bake og lage mat med barn – enkle oppskrifter | ', 'Baking and cooking with kids – easy recipes | ') + NAME,
              (t('Alternativ til MatStart, som legges ned: enkle oppskrifter for å bake og lage mat med barn. Med utstyrsliste, sikkerhetstips og steg-for-steg med timer.',
                 'An alternative to MatStart, which is closing: easy recipes for baking and cooking with kids, with equipment lists, safety tips and step-by-step timers.')
@@ -1176,7 +1176,7 @@ def page_barn_recipe(r):
         steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0"><span class="num">{idx}</span><div class="barn-step-body">{im_html}<p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
     only = r['barn_only']
     rld = ''
-    if only:
+    if True:  # alle barnesider er indekserbare med egen Recipe JSON-LD (egne barnetekster og steg)
         rec = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['h1'], 'description': b['intro'][LANG], 'inLanguage': LANG,
                'author': {'@type': 'Person', 'name': AUTHOR}, 'datePublished': r['published'],
                'recipeIngredient': r['flat'], 'tool': [{'@type': 'HowToTool', 'name': x} for x in b['tools'][LANG]],
@@ -1185,8 +1185,8 @@ def page_barn_recipe(r):
         if r.get('minutes'): rec['totalTime'] = f'PT{int(r["minutes"])}M'
         if r.get('servings'): rec['recipeYield'] = r['servings']
         rld = '<script type="application/ld+json">' + json.dumps(rec, ensure_ascii=False) + '</script>'
-    h = head(f'{r["h1"]} – {t("barneoppskrift","kids recipe")} | {NAME}', b['intro'][LANG], path, depth,
-             og_img=bigabs, og_type='article', canon=None if only else f'{SITE}/{LANGDIR}{r["slug"]}.html', noindex=not only, extra=rld, no_ads=True)
+    h = head(f'{r["h1"]} {t("for barn","for kids")} | {NAME}', b['intro'][LANG], path, depth,
+             og_img=bigabs, og_type='article', canon=None, noindex=False, extra=rld, no_ads=True)
     steps_json = '<script id="barn-steps" type="application/json">' + json.dumps(steps_data, ensure_ascii=False) + '</script>'
     return h + f'''
 <body class="page-recipe page-barn-rec" data-slug="{E(r['slug'])}">
@@ -1696,9 +1696,9 @@ if not PREVIEW:
     _gs = ROOT / 'data/google_stats.json'
     write('stats/google.json', _gs.read_text(encoding='utf-8') if _gs.exists() else '{}')
     _fest_rel = ['fest/'] + [f'fest/{_m["id"]}/' for _m in _fest_data()['menus']] + [f'fest/{_m["id"]}/{_c["id"]}/' for _m in _fest_data()['menus'] for _c in _m['courses'] if _c.get('recipe')]
-    rel = ['', 'kokebok/', 'barn/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON and not r['barn_only']] + [f'barn/{r["slug"]}.html' for r in recipes if r['barn_only']]
+    rel = ['', 'kokebok/', 'barn/', 'personvern/'] + [f'kategori/{c[0]}/' for c in CATS] + _fest_rel + [r['slug'] + '.html' for r in recipes if r['slug'] not in FCANON and not r['barn_only']] + [f'barn/{r["slug"]}.html' for r in recipes if r['slug'] in BARN]
     dates = {r['slug'] + '.html': r['published'] for r in recipes}
-    dates.update({f'barn/{r["slug"]}.html': r['published'] for r in recipes if r['barn_only']})
+    dates.update({f'barn/{r["slug"]}.html': r['published'] for r in recipes if r['slug'] in BARN})
     def entry(path, L):
         u = SITE + '/' + ('en/' if L == 'en' else '') + path
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{SITE}/{"en/" if x == "en" else ""}{path}"/>' for x in ('nb', 'en')) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{path}"/>'
