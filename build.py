@@ -1180,7 +1180,10 @@ def page_barn_recipe(r):
         rec = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['h1'], 'description': b['intro'][LANG], 'inLanguage': LANG,
                'author': {'@type': 'Person', 'name': AUTHOR}, 'datePublished': r['published'],
                'recipeIngredient': r['flat'], 'tool': [{'@type': 'HowToTool', 'name': x} for x in b['tools'][LANG]],
-               'recipeInstructions': [{'@type': 'HowToStep', 'position': i, 'text': st[LANG]} for i, st in enumerate(b['steps'], 1)]}
+               'recipeInstructions': [dict({'@type': 'HowToStep', 'position': i, 'name': t(f'Steg {i}', f'Step {i}'), 'text': st[LANG], 'url': f'{SITE}/{LANGDIR}barn/{r["slug"]}.html#steg-{i}'},
+                                          **({'image': f'{SITE}/img/barn/{st["img"]}.jpg'} if st.get('img') and (ROOT / f'src/img/barn/{st["img"]}.jpg').exists() else {})) for i, st in enumerate(b['steps'], 1)]}
+        _cu = cuisine_of(r['tags_nb'], r['cats'], r['slug'])
+        if _cu: rec['recipeCuisine'] = _cu
         if bigabs: rec['image'] = [bigabs]
         if r.get('minutes'): rec['totalTime'] = f'PT{int(r["minutes"])}M'
         if r.get('servings'): rec['recipeYield'] = r['servings']
