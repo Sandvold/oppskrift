@@ -814,6 +814,7 @@
         "nb": "Server på nybakt eller ristet brød, for eksempel [mitt grytebrød](2026/12/grytebrod). Smør på et tykt lag dulce de leche og nyt!",
         "en": "Serve on fresh or toasted bread, for example [my pot bread](2026/12/grytebrod). Spread on a thick layer of dulce de leche and enjoy!"
       }
-    ]
+    ],
+    "only": true
   }
 }
