@@ -453,17 +453,20 @@
     "steps": [
       {
         "nb": "Vask hendene og finn frem alt utstyret og ingrediensene.",
-        "en": "Wash your hands and gather all equipment and ingredients."
+        "en": "Wash your hands and gather all equipment and ingredients.",
+        "img": "pitabrod-1"
       },
       {
         "nb": "Ha mel, gjær, salt, sukker og lunkent vann i bollen. Elt alt sammen i ca. 10 minutter til deigen er glatt og myk.",
         "en": "Put flour, yeast, salt, sugar and lukewarm water in the bowl. Knead for about 10 minutes until smooth and soft.",
-        "timer": 10
+        "timer": 10,
+        "img": "pitabrod-2"
       },
       {
         "nb": "Legg et kjøkkenhåndkle over bollen og la deigen heve i 30 minutter.",
         "en": "Cover the bowl with a kitchen towel and let the dough rise for 30 minutes.",
-        "timer": 30
+        "timer": 30,
+        "img": "pitabrod-3"
       },
       {
         "nb": "Sett ovnen på 220 grader med et tomt stekebrett inni, så brettet blir skikkelig varmt!",
@@ -484,7 +487,8 @@
         "tip": {
           "nb": "Titt gjennom ovnsglasset – det er kjempegøy å se dem blåse seg opp! Bruk grytekluter og pakk de ferdige brødene i et rent kjøkkenhåndkle så de holder seg myke.",
           "en": "Peek through the oven window – it's awesome watching them puff up! Use oven mitts and wrap finished pitas in a clean towel to keep them soft."
-        }
+        },
+        "img": "pitabrod-6"
       }
     ]
   },
@@ -775,11 +779,13 @@
     "steps": [
       {
         "nb": "Vask hendene og finn frem alt utstyret og ingrediensene.",
-        "en": "Wash your hands and lay out all equipment and ingredients."
+        "en": "Wash your hands and lay out all equipment and ingredients.",
+        "img": "skimmerskiver-1"
       },
       {
         "nb": "Mål opp 5 dl melk, 150 g sukker og ½ teskje bakepulver. Ha alt i kjelen og rør godt sammen.",
-        "en": "Measure 5 dl (500 ml) milk, 150 g sugar and ½ teaspoon baking powder. Put everything in the pot and stir well."
+        "en": "Measure 5 dl (500 ml) milk, 150 g sugar and ½ teaspoon baking powder. Put everything in the pot and stir well.",
+        "img": "skimmerskiver-2"
       },
       {
         "nb": "Be en voksen sette kjelen på komfyren og koke opp blandingen.",
@@ -787,12 +793,14 @@
         "tip": {
           "nb": "Melk kan koke over, og kokende sukker er veldig varmt. En voksen tar all jobb ved komfyren.",
           "en": "Milk can boil over, and boiling sugar is very hot. An adult does all the work at the stove."
-        }
+        },
+        "img": "skimmerskiver-3"
       },
       {
         "nb": "La det putre uten lokk i ca. 2 timer, og rør av og til. Det skal bli tykkere og få en gyllen farge.",
         "en": "Let it simmer without a lid for about 2 hours, stirring now and then. It will thicken and turn golden.",
-        "timer": 120
+        "timer": 120,
+        "img": "skimmerskiver-4"
       },
       {
         "nb": "Jo lenger det koker, jo oftere må du røre, ellers kan det brenne seg fast. Det er ferdig når det minner om en myk karamell.",
@@ -800,7 +808,8 @@
         "tip": {
           "nb": "Bruk tresleiv og la en voksen flytte kjelen. Karamellen er svært varm.",
           "en": "Use a wooden spoon and let an adult move the pot. The caramel is very hot."
-        }
+        },
+        "img": "skimmerskiver-5"
       },
       {
         "nb": "Når den er tykk nok, rører du inn 1 teskje vaniljeekstrakt.",
