@@ -1170,17 +1170,17 @@ def page_barn_recipe(r):
                 im_u = aprefix(depth) + f'img/barn/{im_name}.jpg?v={iv}'
                 dim = f' width="{iw}" height="{ih}"' if iw and ih else ''
                 im_html = f'<img class="barn-step-img" src="{E(im_u)}" alt=""{dim} loading="lazy" decoding="async">'
-        steps_data.append({'n': idx, 'text': txt, 'tip': tip, 'timer': tm, 'img': im_u})
+        steps_data.append({'n': idx, 'text': LINKRE.sub(r'\1', txt), 'tip': tip, 'timer': tm, 'img': im_u})
         tip_html = f'<div class="barn-tip">💡 {E(tip)}</div>' if tip else ''
         tm_html = f'<button type="button" class="btn btn-soft barn-timer-btn" data-timer-min="{tm}">⏱ {t(f"Start timer ({tm} min)", f"Start timer ({tm} min)")}</button>' if tm else ''
-        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0"><span class="num">{idx}</span><div class="barn-step-body">{im_html}<p>{E(txt)}</p>{tip_html}{tm_html}</div></li>'
+        steps_li += f'<li class="step barn-step" id="steg-{idx}" tabindex="0"><span class="num">{idx}</span><div class="barn-step-body">{im_html}<p>{LK(txt, depth)}</p>{tip_html}{tm_html}</div></li>'
     only = r['barn_only']
     rld = ''
     if True:  # alle barnesider er indekserbare med egen Recipe JSON-LD (egne barnetekster og steg)
         rec = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['h1'], 'description': b['intro'][LANG], 'inLanguage': LANG,
                'author': {'@type': 'Person', 'name': AUTHOR}, 'datePublished': r['published'],
                'recipeIngredient': r['flat'], 'tool': [{'@type': 'HowToTool', 'name': x} for x in b['tools'][LANG]],
-               'recipeInstructions': [dict({'@type': 'HowToStep', 'position': i, 'name': t(f'Steg {i}', f'Step {i}'), 'text': st[LANG], 'url': f'{SITE}/{LANGDIR}barn/{r["slug"]}.html#steg-{i}'},
+               'recipeInstructions': [dict({'@type': 'HowToStep', 'position': i, 'name': t(f'Steg {i}', f'Step {i}'), 'text': LINKRE.sub(r'\1', st[LANG]), 'url': f'{SITE}/{LANGDIR}barn/{r["slug"]}.html#steg-{i}'},
                                           **({'image': f'{SITE}/img/barn/{st["img"]}.jpg'} if st.get('img') and (ROOT / f'src/img/barn/{st["img"]}.jpg').exists() else {})) for i, st in enumerate(b['steps'], 1)]}
         _cu = cuisine_of(r['tags_nb'], r['cats'], r['slug'])
         if _cu: rec['recipeCuisine'] = _cu

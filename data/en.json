@@ -1744,5 +1744,39 @@
       "t": "Dutch oven bread in a Le Creuset – no kneading",
       "d": "No-knead Dutch oven bread from wheat and barley flour, risen 12 hours and baked with the lid on in a Le Creuset. Moist loaf, crisp crust, 50 min baking."
     }
+  },
+  "2026/12/skimmerskiver-dulce-de-leche": {
+    "title": "Skimmerskiver with homemade dulce de leche",
+    "time": "about 2 hours",
+    "servings": "1 small bowl",
+    "note": "Skimmerskiver is fresh or toasted bread with homemade dulce de leche, a soft caramel slowly cooked from milk and sugar. The recipe is from NRK's Christmas calendar. Serve on [my pot bread](2026/12/grytebrod).",
+    "tags": [
+      "Dessert",
+      "Dulce de leche",
+      "Caramel",
+      "Christmas"
+    ],
+    "groups": [
+      {
+        "name": "",
+        "items": [
+          "5 dl (500 ml) milk",
+          "150 g sugar",
+          "½ tsp baking powder",
+          "1 tsp vanilla extract"
+        ]
+      }
+    ],
+    "steps": [
+      "Put the milk, sugar and baking powder in a pot and mix well. Bring to a boil.",
+      "Let it simmer without a lid for about 2 hours, until it resembles a soft caramel. Stir now and then. The longer it cooks, the more often you need to stir.",
+      "When it is thick enough, stir in the vanilla extract.",
+      "Pour it into a bowl and let it cool.",
+      "Serve on fresh or toasted bread, for example [my pot bread](2026/12/grytebrod)."
+    ],
+    "seo": {
+      "t": "Skimmerskiver with homemade dulce de leche",
+      "d": "Skimmerskiver: fresh or toasted bread with homemade dulce de leche from milk and sugar. A soft caramel simmered for about 2 hours. From NRK's Christmas calendar."
+    }
   }
 }

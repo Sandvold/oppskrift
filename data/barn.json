@@ -741,5 +741,79 @@
         "timer": 2
       }
     ]
+  },
+  "2026/12/skimmerskiver-dulce-de-leche": {
+    "level": "middels",
+    "help": [
+      "plate",
+      "voksen"
+    ],
+    "intro": {
+      "nb": "Skimmerskiver er nybakt eller ristet brød med hjemmelaget dulce de leche – en myk karamell du lager av bare melk og sukker. Oppskriften er fra julekalenderen på NRK. Voksne må hjelpe med varmen.",
+      "en": "Skimmerskiver is fresh or toasted bread with homemade dulce de leche – a soft caramel made from just milk and sugar. The recipe is from NRK's Christmas calendar. Adults help with the heat."
+    },
+    "tools": {
+      "nb": [
+        "Stor kjele",
+        "Måleglass",
+        "Vekt",
+        "Måleskje",
+        "Tresleiv",
+        "Bolle",
+        "Brødskjærer eller brødrister"
+      ],
+      "en": [
+        "Large pot",
+        "Measuring jug",
+        "Kitchen scale",
+        "Measuring spoons",
+        "Wooden spoon",
+        "Bowl",
+        "Bread knife or toaster"
+      ]
+    },
+    "steps": [
+      {
+        "nb": "Vask hendene og finn frem alt utstyret og ingrediensene.",
+        "en": "Wash your hands and lay out all equipment and ingredients."
+      },
+      {
+        "nb": "Mål opp 5 dl melk, 150 g sukker og ½ teskje bakepulver. Ha alt i kjelen og rør godt sammen.",
+        "en": "Measure 5 dl (500 ml) milk, 150 g sugar and ½ teaspoon baking powder. Put everything in the pot and stir well."
+      },
+      {
+        "nb": "Be en voksen sette kjelen på komfyren og koke opp blandingen.",
+        "en": "Ask an adult to put the pot on the stove and bring the mixture to a boil.",
+        "tip": {
+          "nb": "Melk kan koke over, og kokende sukker er veldig varmt. En voksen tar all jobb ved komfyren.",
+          "en": "Milk can boil over, and boiling sugar is very hot. An adult does all the work at the stove."
+        }
+      },
+      {
+        "nb": "La det putre uten lokk i ca. 2 timer, og rør av og til. Det skal bli tykkere og få en gyllen farge.",
+        "en": "Let it simmer without a lid for about 2 hours, stirring now and then. It will thicken and turn golden.",
+        "timer": 120
+      },
+      {
+        "nb": "Jo lenger det koker, jo oftere må du røre, ellers kan det brenne seg fast. Det er ferdig når det minner om en myk karamell.",
+        "en": "The longer it cooks, the more often you need to stir, or it can stick and burn. It is ready when it looks like a soft caramel.",
+        "tip": {
+          "nb": "Bruk tresleiv og la en voksen flytte kjelen. Karamellen er svært varm.",
+          "en": "Use a wooden spoon and let an adult move the pot. The caramel is very hot."
+        }
+      },
+      {
+        "nb": "Når den er tykk nok, rører du inn 1 teskje vaniljeekstrakt.",
+        "en": "When it is thick enough, stir in 1 teaspoon vanilla extract."
+      },
+      {
+        "nb": "La en voksen helle karamellen over i en bolle. Sett den kaldt og la den kjøle seg ned.",
+        "en": "Let an adult pour the caramel into a bowl. Put it somewhere cold and let it cool down."
+      },
+      {
+        "nb": "Server på nybakt eller ristet brød, for eksempel [mitt grytebrød](2026/12/grytebrod). Smør på et tykt lag dulce de leche og nyt!",
+        "en": "Serve on fresh or toasted bread, for example [my pot bread](2026/12/grytebrod). Spread on a thick layer of dulce de leche and enjoy!"
+      }
+    ]
   }
 }

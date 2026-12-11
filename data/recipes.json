@@ -1741,5 +1741,39 @@
       "Stek med lokk i 35 minutter.",
       "Ta av lokket og stek i 15 minutter på 200 grader."
     ]
+  },
+  {
+    "slug": "2026/12/skimmerskiver-dulce-de-leche",
+    "title": "Skimmerskiver med hjemmelaget dulce de leche",
+    "published": "2026-12-11",
+    "tags": [
+      "Dessert",
+      "Dulce de leche",
+      "Karamell",
+      "Jul"
+    ],
+    "image": "",
+    "time": "ca. 2 timer",
+    "minutes": 120,
+    "servings": "1 liten bolle",
+    "note": "Skimmerskiver er nybakt eller ristet brød med hjemmelaget dulce de leche, en myk karamell som koker sakte fra melk og sukker. Oppskriften er fra julekalenderen på NRK. Server på [mitt grytebrød](2026/12/grytebrod).",
+    "groups": [
+      {
+        "name": "",
+        "items": [
+          "5 dl melk",
+          "150 g sukker",
+          "½ ts bakepulver",
+          "1 ts vaniljeekstrakt"
+        ]
+      }
+    ],
+    "steps": [
+      "Ha melk, sukker og bakepulver i en kjele og bland alt sammen. Kok opp.",
+      "La det putre uten lokk i ca. 2 timer, til det minner om en myk karamell. Rør av og til. Jo lenger du koker, jo oftere må du røre.",
+      "Når den er tykk nok, rører du inn vaniljeekstrakten.",
+      "Ha den i en bolle og kjøl ned.",
+      "Server på nybakt eller ristet brød, for eksempel [mitt grytebrød](2026/12/grytebrod)."
+    ]
   }
 ]
