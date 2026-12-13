@@ -213,12 +213,12 @@ TODAY = __import__('datetime').date.today().isoformat()
 def share_btn():
     return f'<button type="button" class="btn btn-outline share-btn" id="shareBtn">{ICON_SHARE}<span>{t("Del", "Share")}</span></button>'
 
-def ad_slot(key):
+def ad_slot(key, child=False):
     ad, slot = CFG.get('adsense', ''), CFG.get(key, '')
     if PREVIEW or not (ad and slot): return ''
     lbl = t('Annonse', 'Advertisement')
     return (f'<aside class="ad-slot no-print" aria-label="{lbl}"><span class="ad-label">{lbl}</span>'
-            f'<ins class="adsbygoogle" style="display:block" data-ad-client="{E(ad)}" data-ad-slot="{E(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            f'<ins class="adsbygoogle" style="display:block" data-ad-client="{E(ad)}" data-ad-slot="{E(slot)}" data-ad-format="auto" data-full-width-responsive="true"{' data-tag-for-age-treatment="child"' if child else ''}></ins>'
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></aside>')
 
 def rating_box(slug):
@@ -1098,7 +1098,7 @@ def page_barn():
                if datetime.date.today() <= datetime.date(2027, 3, 31) else
                t('Enkle oppskrifter for å bake og lage mat med barn: julebaking, pizza og brød. Med utstyrsliste, sikkerhetstips og steg-for-steg-visning med timer.',
                  'Easy recipes for baking and cooking with kids: Christmas baking, pizza and bread. With equipment lists, safety tips and a step-by-step mode with timers.')),
-             'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', no_ads=True)
+             'barn/index.html', depth, extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
     return h + f'''
 <body class="page-barn">
 {header(depth, 'barn')}
@@ -1131,6 +1131,7 @@ def page_barn():
   <div class="grid" id="barnGrid">{cards}</div>
   <div class="empty" id="bEmpty" hidden><h2 class="serif">{t('Ingen oppskrifter passer filteret','No recipes match that filter')}</h2><p>{t('Prøv å fjerne et filter.','Try removing a filter.')}</p><button type="button" class="btn btn-primary" id="bEmptyReset">{t('Vis alle','Show all')}</button></div>
 </section>
+{ad_slot('ad_slot_bottom', child=True)}
 {ABOUT_HTML}
 </main>
 {footer(depth)}
@@ -1189,7 +1190,7 @@ def page_barn_recipe(r):
         if r.get('servings'): rec['recipeYield'] = r['servings']
         rld = '<script type="application/ld+json">' + json.dumps(rec, ensure_ascii=False) + '</script>'
     h = head(f'{r["h1"].split(" – ")[0]} {t("for barn","for kids")} | {NAME}', b['intro'][LANG], path, depth,
-             og_img=bigabs, og_type='article', canon=None, noindex=False, extra=rld, no_ads=True)
+             og_img=bigabs, og_type='article', canon=None, noindex=False, extra=rld)
     steps_json = '<script id="barn-steps" type="application/json">' + json.dumps(steps_data, ensure_ascii=False) + '</script>'
     return h + f'''
 <body class="page-recipe page-barn-rec" data-slug="{E(r['slug'])}">
@@ -1232,6 +1233,7 @@ def page_barn_recipe(r):
     <ol class="steps">{steps_li}</ol>
   </section>
   </article>
+  {ad_slot('ad_slot_bottom', child=True)}
   <p class="fest-back-course no-print"><a href="{url('barn/', depth)}">← {t('Tilbake til alle barneoppskriftene','Back to all kids recipes')}</a></p>
 </main>
 <div id="kidModal" class="kid-modal no-print" role="dialog" aria-modal="true" aria-labelledby="kmTitle" hidden>
