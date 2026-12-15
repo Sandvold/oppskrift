@@ -1185,6 +1185,8 @@ def page_barn_recipe(r):
                                           **({'image': f'{SITE}/img/barn/{st["img"]}.jpg'} if st.get('img') and (ROOT / f'src/img/barn/{st["img"]}.jpg').exists() else {})) for i, st in enumerate(b['steps'], 1)]}
         _cu = cuisine_of(r['tags_nb'], r['cats'], r['slug'])
         if _cu: rec['recipeCuisine'] = _cu
+        rec['recipeCategory'] = CATMAP[r['cat']][1]
+        rec['keywords'] = ', '.join(list(r['tags']) + [t('barn', 'kids'), t('barnekokebok', 'kids cooking')])
         if bigabs: rec['image'] = [bigabs]
         if r.get('minutes'): rec['totalTime'] = f'PT{int(r["minutes"])}M'
         if r.get('servings'): rec['recipeYield'] = r['servings']
