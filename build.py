@@ -242,7 +242,7 @@ def tracking(no_ads=False):
     if not (ga or ad): return ''
     out = ''
     if ga:
-        out += '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>\n'
+        out += '<script>try{if(localStorage.getItem("oppskrift_no_track")==="1")window["ga-disable-' + ga + '"]=true;}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>\n'
         out += '<script async src="https://www.googletagmanager.com/gtag/js?id=' + ga + '"></script>\n<script>gtag("js",new Date());gtag("config","' + ga + '");</script>\n'
     if ad: out += f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ad}" crossorigin="anonymous"></script>\n'
     return out
