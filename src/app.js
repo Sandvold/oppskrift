@@ -396,7 +396,7 @@
     var html = document.documentElement, api = html.dataset.api, key = html.dataset.key;
     if (!api || location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
     if (/^\/stats(\/|$)/.test(location.pathname)) return;
-    if (/bot|crawl|spider|slurp|lighthouse|headless|google|bing|yandex|duckduck|pinterest|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+    if (/bot|crawl|spider|slurp|lighthouse|headless|google|bing|yandex|duckduck|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
     try { if (localStorage.getItem('oppskrift_no_track') === '1') return; } catch (e) {}
     var ref = (document.referrer || '').toLowerCase(), src = 'direct';
     if (ref) {
