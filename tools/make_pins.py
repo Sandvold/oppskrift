@@ -13,6 +13,12 @@ W, H, BAND = 1000, 1500, 430
 recipes = json.loads((ROOT / 'data/recipes.json').read_text(encoding='utf-8'))
 images = json.loads((ROOT / 'data/images.json').read_text(encoding='utf-8'))
 force = '--force' in sys.argv
+_BUILD = (ROOT / 'build.py').read_text(encoding='utf-8')
+def fest_title(m, lang):
+    """Menyens søkbare navn fra FEST_SEO (f.eks. «Nyttårsmeny»), ellers menyens egen tittel."""
+    mm = re.search(r"'%s':\s*\{\s*'nb':\s*\('((?:[^'\\]|\\.)*)'.*?'en':\s*\('((?:[^'\\]|\\.)*)'" % re.escape(m['id']), _BUILD, re.S)
+    if mm: return mm.group(1 if lang == 'nb' else 2).replace("\\'", "'").split(' – ')[0].strip()
+    return m['title'][lang]
 made = 0
 for r in recipes:
     n = images.get(r['slug'])
@@ -30,10 +36,11 @@ for r in recipes:
     d = ImageDraw.Draw(canvas)
     import re
     title = re.sub(r'\s*\(.*?\)', '', r['title']).strip()
+    main, _sep, sub = title.partition(' – ')
     maxw = W - 120
     def wrap(f):
         lines, cur = [], ''
-        for w in title.split():
+        for w in main.split():
             t = (cur + ' ' + w).strip()
             if d.textlength(t, font=f) <= maxw: cur = t
             else: lines.append(cur); cur = w
@@ -41,13 +48,22 @@ for r in recipes:
     size = 76
     while True:
         f = ImageFont.truetype(FONT, size); lines = wrap(f)
-        if (len(lines) <= 3 and all(d.textlength(l, font=f) <= maxw for l in lines)) or size <= 40: break
+        if (len(lines) <= (2 if sub else 3) and all(d.textlength(l, font=f) <= maxw for l in lines)) or size <= 40: break
         size -= 4
     lh = size + 14
     y = ph + 50
     d.rectangle((60, ph + 30, 140, ph + 34), fill=(214, 150, 90))
     for ln in lines[:4]:
         d.text((60, y + 20), ln, font=f, fill=(250, 246, 240)); y += lh
+    if sub:  # undertittel (etter « – ») i mindre skrift under hovedtittelen
+        sf = ImageFont.truetype(SMALL, 34); sl, cur = [], ''
+        for w in sub.split():
+            t3 = (cur + ' ' + w).strip()
+            if d.textlength(t3, font=sf) <= maxw: cur = t3
+            else: sl.append(cur); cur = w
+        sl.append(cur)
+        for ln in sl[:2]:
+            d.text((60, y + 28), ln, font=sf, fill=(235, 228, 218)); y += 44
     d.text((60, H - 70), 'oppskrift.sandvold.as', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
     canvas.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
     made += 1
@@ -75,7 +91,7 @@ for m in fest:
     d.rectangle((W // 2 - 2, 0, W // 2 + 2, ph), fill=(24, 32, 38)); d.rectangle((0, ph // 2 - 2, W, ph // 2 + 2), fill=(24, 32, 38))
     d.rectangle((60, ph + 30, 140, ph + 34), fill=(214, 150, 90))
     d.text((60, ph + 50), f'FESTMENY · {len(m["courses"])} RETTER', font=ImageFont.truetype(SMALL, 30), fill=(214, 150, 90))
-    title = m['title']['nb']; size = 96
+    title = fest_title(m, 'nb'); size = 96
     while d.textlength(title, font=ImageFont.truetype(FONT, size)) > W - 120 and size > 40: size -= 4
     d.text((60, ph + 110), title, font=ImageFont.truetype(FONT, size), fill=(250, 246, 240))
     d.text((60, ph + 250), 'Oppskrifter og vintype til hver rett', font=ImageFont.truetype(SMALL, 34), fill=(235, 228, 218))
