@@ -526,26 +526,31 @@
     "steps": [
       {
         "nb": "Vask hendene godt og finn frem utstyr og ingredienser.",
-        "en": "Wash your hands well and lay out all equipment and ingredients."
+        "en": "Wash your hands well and lay out all equipment and ingredients.",
+        "img": "baguette-1"
       },
       {
         "nb": "Bland mel, sukker, salt og gjær i bollen. Hell i lunkent vann og elt deigen godt i ca. 10 minutter til den er smidig.",
         "en": "Mix flour, sugar, salt and yeast in the bowl. Pour in lukewarm water and knead for about 10 minutes until elastic.",
-        "timer": 10
+        "timer": 10,
+        "img": "baguette-2"
       },
       {
         "nb": "Legg et kjøkkenhåndkle over bollen og la deigen heve i 45 minutter.",
         "en": "Cover the bowl with a kitchen towel and let the dough rise for 45 minutes.",
-        "timer": 45
+        "timer": 45,
+        "img": "baguette-3"
       },
       {
         "nb": "Del deigen i tre like store biter på en melet benk. Rull hver bit ut til en lang baguette-pølse og legg dem på et stekebrett med bakepapir.",
-        "en": "Divide the dough into three equal pieces on a floured counter. Roll each into a long baguette shape and place on a parchment-lined baking sheet."
+        "en": "Divide the dough into three equal pieces on a floured counter. Roll each into a long baguette shape and place on a parchment-lined baking sheet.",
+        "img": "baguette-4"
       },
       {
         "nb": "Legg håndkleet over og la baguettene etterheve i 30 minutter. Sett ovnen på 200 grader mens de hever.",
         "en": "Cover with the towel and let rise for 30 minutes. Preheat the oven to 200 °C while they rise.",
-        "timer": 30
+        "timer": 30,
+        "img": "baguette-5"
       },
       {
         "nb": "Stek baguettene midt i ovnen på 200 grader i 20 minutter til de er gyldne og sprø!",
@@ -554,7 +559,8 @@
         "tip": {
           "nb": "Bruk grytekluter eller be en voksen ta ut brettet. La baguettene kjøle seg litt før dere skjærer i dem.",
           "en": "Use oven mitts or ask an adult to take out the tray. Let the baguettes cool a few minutes before slicing."
-        }
+        },
+        "img": "baguette-6"
       }
     ]
   },
