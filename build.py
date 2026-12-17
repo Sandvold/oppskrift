@@ -1466,9 +1466,11 @@ def page_stats():
   function bars(el, arr, keyName, label){{
     if(!arr||!arr.length){{el.textContent='Ingen data ennå.';return;}}
     var max=1; arr.forEach(function(r){{if(r[keyName]>max)max=r[keyName];}});
-    el.innerHTML=arr.map(function(r){{
+    var mid=max>=2?Math.round(max/2):'';
+    var axis='<div class="stat-y" aria-hidden="true"><span>'+max+'</span><span>'+mid+'</span><span>0</span></div>';
+    el.innerHTML=axis+arr.map(function(r){{
       var v=r[keyName]||0, pct=Math.round((v/max)*100);
-      return '<div class="stat-bar-col" title="'+esc(String(r.day).slice(0,10))+': '+v+' '+label+'"><div class="stat-bar" style="height:'+Math.max(pct,v?4:0)+'%"></div><span>'+esc(String(r.day).slice(8,10))+'</span></div>';
+      return '<div class="stat-bar-col" title="'+esc(String(r.day).slice(0,10))+': '+v+' '+label+'"><div class="stat-bar-area"><div class="stat-bar" style="height:'+Math.max(pct,v?4:0)+'%">'+(v?'<em class="stat-val">'+v+'</em>':'')+'</div></div><span>'+esc(String(r.day).slice(8,10))+'</span></div>';
     }}).join('');
   }}
   function loadSupa(d){{
