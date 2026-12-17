@@ -1361,14 +1361,19 @@ def page_stats():
       </div>
     </div>
     <div class="stats-kpis">
-      <div class="stat-card"><span>I dag</span><strong id="stToday">–</strong></div>
-      <div class="stat-card"><span>I går</span><strong id="stYest">–</strong></div>
+      <div class="stat-card"><span>I dag</span><strong id="stToday">–</strong><small id="stTodayU" style="display:block;opacity:.7"></small></div>
+      <div class="stat-card"><span>I går</span><strong id="stYest">–</strong><small id="stYestU" style="display:block;opacity:.7"></small></div>
       <div class="stat-card"><span id="stPerLbl">Siste 30 dager</span><strong id="stTotal">–</strong></div>
       <div class="stat-card"><span>Stjernevurderinger</span><strong id="stRateTot">–</strong></div>
     </div>
     <div class="stat-panel">
       <h3 class="serif">Sidevisninger per dag</h3>
       <div class="stat-bars" id="stBars">Laster …</div>
+    </div>
+    <div class="stat-panel">
+      <h3 class="serif">Unike besøkende per dag</h3>
+      <p class="muted" style="margin:0 0 .5rem">Uten cookies: en daglig skiftende hash av IP og nettleser, som aldri lagres i klartekst. Telles fra 17. des 2026. Samme person telles på nytt hver dag.</p>
+      <div class="stat-bars" id="stUBars">Laster …</div>
     </div>
     <div class="stats-grid">
       <div class="stat-panel"><h3 class="serif">Trafikkkilder</h3><table class="stat-tbl"><thead><tr><th>Kilde</th><th>Visninger</th></tr></thead><tbody id="stSources"></tbody></table></div>
@@ -1474,8 +1479,11 @@ def page_stats():
       .then(function(x){{
         document.getElementById('stToday').textContent=x.today;
         document.getElementById('stYest').textContent=x.yesterday;
+        document.getElementById('stTodayU').textContent=(x.uniques_today||0)+' unike';
+        document.getElementById('stYestU').textContent=(x.uniques_yesterday||0)+' unike';
         document.getElementById('stTotal').textContent=x.total;
         bars(document.getElementById('stBars'), x.by_day, 'views', 'visninger');
+        bars(document.getElementById('stUBars'), x.by_day, 'uniques', 'unike');
         document.getElementById('stSources').innerHTML=(x.by_source||[]).length?(x.by_source||[]).map(function(r){{
           return '<tr><td>'+esc(NAMES[r.source]||r.source)+'</td><td>'+r.views+'</td></tr>';
         }}).join(''):'<tr><td colspan="2">Ingen data ennå</td></tr>';
