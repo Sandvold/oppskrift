@@ -1761,6 +1761,16 @@ if not PREVIEW:
                 pfile = cpin if cpin.exists() else (ROOT / f'src/img/{img}-1200.jpg')
                 iu = f'{SITE}/{pin_dir}/{img}.jpg' if cpin.exists() else f'{SITE}/img/{img}-1200.jpg'
                 entries.append((pub, c['name'][lang], f'{SITE}/{LANGDIR}fest/{m["id"]}/{c["id"]}/', c['desc'][lang], pfile, iu))
+        # Pin-varianter fra kø (data/pin-queue.json): én ny variant per dato; egen lenke (utm) gir egen pin og sporing i GA4
+        _qf = ROOT / 'data/pin-queue.json'
+        if lang == 'nb' and _qf.exists():
+            for q in json.loads(_qf.read_text(encoding='utf-8')):
+                if q['date'] > TODAY: continue
+                r = by_slug.get(q['slug']); n = LOCAL.get(q['slug'])
+                vpin = ROOT / f'src/pins/{n}-{q["variant"]}.jpg' if n else None
+                if not r or not vpin or not vpin.exists(): continue
+                entries.append((q['date'], r['title'], f'{SITE}/{r["slug"]}.html?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign={q["variant"]}',
+                                SEO.get(r['slug'], {}).get('d') or r.get('note', ''), vpin, f'{SITE}/pins/{n}-{q["variant"]}.jpg'))
         entries.sort(key=lambda x: x[0], reverse=True)
         items = ''
         for pub, ttl, link, sd, pfile, iu in entries[:30]:

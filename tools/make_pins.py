@@ -140,3 +140,49 @@ for m in fest:
         if dst.exists(): continue
         if _course_pin(n, re.sub(r'\s*\(.*?\)', '', c['name']['nb']).strip(), dst): made += 1
 print('festrett-pins laget:', made)
+
+# --- Pin-varianter (kø i data/pin-queue.json): variant «fakta» = helbilde + tittel + tid/porsjoner (src/pins/<bildenavn>-fakta.jpg) ---
+qfile = ROOT / 'data/pin-queue.json'
+made = 0
+if qfile.exists():
+    by_slug = {r['slug']: r for r in recipes}
+    for q in json.loads(qfile.read_text(encoding='utf-8')):
+        r = by_slug.get(q['slug']); n = images.get(q['slug'])
+        if not r or not n or q.get('variant') != 'fakta': continue
+        src = ROOT / f'src/img/{n}-1200.jpg'
+        dst = OUT / f'{n}-fakta.jpg'
+        if not src.exists() or (dst.exists() and not force): continue
+        im = Image.open(src).convert('RGB')
+        s = max(W / im.width, H / im.height)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        l, t = (im.width - W) // 2, (im.height - H) // 2
+        canvas = im.crop((l, t, l + W, t + H))
+        grad = Image.new('L', (1, H), 0)
+        for y in range(H):
+            a = 0 if y < H - 760 else min(235, int(235 * ((y - (H - 760)) / 560) ** 1.3))
+            grad.putpixel((0, y), a)
+        shade = Image.new('RGB', (W, H), (18, 24, 28))
+        canvas = Image.composite(shade, canvas, grad.resize((W, H)))
+        d = ImageDraw.Draw(canvas)
+        main = re.sub(r'\s*\(.*?\)', '', r['title']).split(' – ')[0].strip()
+        maxw = W - 120; size = 88
+        while True:
+            f = ImageFont.truetype(FONT, size); lines, cur = [], ''
+            for w in main.split():
+                t2 = (cur + ' ' + w).strip()
+                if d.textlength(t2, font=f) <= maxw: cur = t2
+                else: lines.append(cur); cur = w
+            lines.append(cur)
+            if (len(lines) <= 3 and all(d.textlength(x, font=f) <= maxw for x in lines)) or size <= 44: break
+            size -= 4
+        facts = ' · '.join(x for x in (r.get('time'), r.get('servings')) if x)
+        y = H - 120 - (size + 14) * len(lines[:3]) - (70 if facts else 0)
+        d.rectangle((60, y - 28, 140, y - 24), fill=(214, 150, 90))
+        for ln in lines[:3]:
+            d.text((60, y), ln, font=f, fill=(250, 246, 240)); y += size + 14
+        if facts:
+            d.text((60, y + 10), facts.upper(), font=ImageFont.truetype(SMALL, 34), fill=(214, 150, 90))
+        d.text((60, H - 70), 'oppskrift.sandvold.as', font=ImageFont.truetype(SMALL, 30), fill=(235, 228, 218))
+        canvas.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
+        made += 1
+print('pin-varianter laget:', made)
