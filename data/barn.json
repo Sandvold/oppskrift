@@ -474,11 +474,13 @@
         "tip": {
           "nb": "Husk at stekebrettet inni ovnen blir kjempevarmt – be en voksen hjelpe når dere skal legge på brødene.",
           "en": "Remember the tray inside the oven gets scorching hot – ask an adult to help when placing the dough on it."
-        }
+        },
+        "img": "pitabrod-4"
       },
       {
         "nb": "Strø litt mel på benken, del deigen i 8 like store biter, og kjevle hver bit ut til en runding som er ca. 1 cm tykk.",
-        "en": "Dust the counter with flour, divide the dough into 8 equal pieces, and roll each into a round about 1 cm thick."
+        "en": "Dust the counter with flour, divide the dough into 8 equal pieces, and roll each into a round about 1 cm thick.",
+        "img": "pitabrod-5"
       },
       {
         "nb": "Legg pitabrødene forsiktig over på det varme brettet og stek i ca. 3 minutter til de blåser seg opp og får litt farge i kantene.",
@@ -813,15 +815,18 @@
       },
       {
         "nb": "Når den er tykk nok, rører du inn 1 teskje vaniljeekstrakt.",
-        "en": "When it is thick enough, stir in 1 teaspoon vanilla extract."
+        "en": "When it is thick enough, stir in 1 teaspoon vanilla extract.",
+        "img": "skimmerskiver-6"
       },
       {
         "nb": "La en voksen helle karamellen over i en bolle. Sett den kaldt og la den kjøle seg ned.",
-        "en": "Let an adult pour the caramel into a bowl. Put it somewhere cold and let it cool down."
+        "en": "Let an adult pour the caramel into a bowl. Put it somewhere cold and let it cool down.",
+        "img": "skimmerskiver-7"
       },
       {
         "nb": "Server på nybakt eller ristet brød, for eksempel [mitt grytebrød](2026/12/grytebrod). Smør på et tykt lag dulce de leche og nyt!",
-        "en": "Serve on fresh or toasted bread, for example [my pot bread](2026/12/grytebrod). Spread on a thick layer of dulce de leche and enjoy!"
+        "en": "Serve on fresh or toasted bread, for example [my pot bread](2026/12/grytebrod). Spread on a thick layer of dulce de leche and enjoy!",
+        "img": "skimmerskiver-8"
       }
     ],
     "only": true

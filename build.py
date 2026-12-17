@@ -217,8 +217,9 @@ def ad_slot(key, child=False):
     ad, slot = CFG.get('adsense', ''), CFG.get(key, '')
     if PREVIEW or not (ad and slot): return ''
     lbl = t('Annonse', 'Advertisement')
+    tfat = ' data-tag-for-age-treatment="child"' if child else ''
     return (f'<aside class="ad-slot no-print" aria-label="{lbl}"><span class="ad-label">{lbl}</span>'
-            f'<ins class="adsbygoogle" style="display:block" data-ad-client="{E(ad)}" data-ad-slot="{E(slot)}" data-ad-format="auto" data-full-width-responsive="true"{' data-tag-for-age-treatment="child"' if child else ''}></ins>'
+            f'<ins class="adsbygoogle" style="display:block" data-ad-client="{E(ad)}" data-ad-slot="{E(slot)}" data-ad-format="auto" data-full-width-responsive="true"{tfat}></ins>'
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></aside>')
 
 def rating_box(slug):
